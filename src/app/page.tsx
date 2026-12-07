@@ -12,10 +12,10 @@ import { loadSiteData } from "@/lib/load";
 import { DEFAULT_RULE } from "@/lib/survival";
 
 const CREATOR_LABEL: Record<CreatorStatus, string> = {
-  holds: "Creator still holds their launch buy",
-  "sold-some": "Creator sold part of it",
-  "sold-all": "Creator sold all of it",
-  "no-buy": "Creator made no launch buy",
+  holds: "Still holds their launch buy",
+  "sold-some": "Sold part of it",
+  "sold-all": "Sold all of it",
+  "no-buy": "Made no launch buy",
   unknown: "Creator unknown",
 };
 
@@ -34,6 +34,9 @@ export default async function Home() {
   const board = buildBoard(cohorts);
   const ages = [...new Set(board.rows.flatMap((r) => r.points.map((p) => p.ageDays)))].sort((a, b) => a - b);
   const latestChain = chain[chain.length - 1];
+  const creatorTotal = latestChain?.creatorSplit
+    ? Object.values(latestChain.creatorSplit).reduce((sum, r) => sum + r.total, 0)
+    : 0;
 
   return (
     <PageStage>
@@ -179,26 +182,27 @@ export default async function Home() {
         {latestChain?.creatorSplit && (
           <Reveal at={5}>
             <Card>
-              <h2 className="text-xl font-semibold text-[var(--ink-1)]">Does the creator&apos;s behaviour matter?</h2>
+              <h2 className="text-xl font-semibold text-[var(--ink-1)]">What creators did</h2>
               <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
-                Pump.fun launches from {shortDate(latestChain.launchDate)} ({latestChain.ageDays} days ago), sampled straight from
-                Solana blocks. Creator status is their position when scored, so this shows association, not cause.
+                {int(creatorTotal)} pump.fun launches from {shortDate(latestChain.launchDate)} ({latestChain.ageDays} days ago), sampled
+                straight from Solana blocks. Bars show each group&apos;s share of launches; the right column shows how many are still
+                alive. Creator status is their position when scored, so this shows association, not cause.
               </p>
               <ul className="flex flex-col gap-3">
                 {CREATOR_STATUSES.map((s) => {
                   const r = latestChain.creatorSplit![s];
                   if (!r?.total) return null;
+                  const share = r.total / creatorTotal;
                   return (
-                    <li key={s} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 sm:grid-cols-[18rem_1fr_auto]">
-                      <span className="text-[var(--ink-1)]">{CREATOR_LABEL[s]}</span>
-                      <span className="col-span-2 row-start-2 mt-1 h-2 overflow-hidden rounded-full bg-[var(--track)] sm:col-span-1 sm:row-start-auto sm:mt-0">
-                        <span
-                          className="block h-full rounded-full bg-[var(--series-1)]"
-                          style={{ width: `${Math.max(1, (r.rate ?? 0) * 100)}%` }}
-                        />
+                    <li key={s} className="grid grid-cols-[1fr_auto] items-baseline gap-x-4 sm:grid-cols-[18rem_1fr_8rem]">
+                      <span className="text-[var(--ink-1)]">
+                        {CREATOR_LABEL[s]} <span className="tabular-nums text-[var(--ink-2)]">· {pct(share)}</span>
                       </span>
-                      <span className="tabular-nums text-[var(--ink-1)]">
-                        {pct(r.rate)} <span className="text-[var(--ink-2)]">of {int(r.total)}</span>
+                      <span className="col-span-2 row-start-2 mt-1 h-2 overflow-hidden rounded-full bg-[var(--track)] sm:col-span-1 sm:row-start-auto sm:mt-0">
+                        <span className="block h-full rounded-full bg-[var(--series-1)]" style={{ width: `${Math.max(1, share * 100)}%` }} />
+                      </span>
+                      <span className="text-right tabular-nums text-[var(--ink-1)]">
+                        {int(r.alive)} of {int(r.total)} alive
                       </span>
                     </li>
                   );
