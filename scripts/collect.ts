@@ -10,16 +10,15 @@ import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { createClient } from "../src/lib/client";
 import { COHORT_AGES } from "../src/lib/cohort";
 import { collectCohort, summarize, type CohortResult } from "../src/lib/collect";
+import { parseList } from "../src/lib/env";
 import { LAUNCHPADS } from "../src/lib/launchpads";
 import { DEFAULT_RULE } from "../src/lib/survival";
-
-const list = (v: string | undefined) => v?.split(",").map((s) => s.trim()).filter(Boolean);
 
 async function main() {
   const client = createClient({ apiKey: process.env.COINGECKO_API_KEY ?? "" });
   const pagesPerWindow = Number(process.env.PAGES_PER_WINDOW ?? 3);
-  const launchpads = list(process.env.LAUNCHPADS) ?? LAUNCHPADS.map((l) => l.id);
-  const ages = list(process.env.AGES)?.map(Number) ?? [...COHORT_AGES];
+  const launchpads = parseList(process.env.LAUNCHPADS) ?? LAUNCHPADS.map((l) => l.id);
+  const ages = parseList(process.env.AGES)?.map(Number) ?? [...COHORT_AGES];
 
   const results: CohortResult[] = [];
   for (const launchpad of launchpads) {
@@ -33,6 +32,8 @@ async function main() {
       );
     }
   }
+
+  if (results.length === 0) throw new Error("No cohorts collected; check LAUNCHPADS and AGES");
 
   await mkdir("data", { recursive: true });
   await writeFile("data/latest.json", JSON.stringify({ generatedAt: new Date().toISOString(), cohorts: results }));
