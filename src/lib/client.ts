@@ -49,13 +49,14 @@ export function createClient({
         res = await fetchFn(url, {
           headers: { accept: "application/json", "x-cg-pro-api-key": apiKey },
         });
+        // Read the body inside the try: a connection can also drop mid-body ("terminated").
+        if (res.ok) return (await res.json()) as T;
       } catch (err) {
         // Dropped connection or DNS hiccup: retry like a 5xx.
         if (attempt >= maxRetries) throw err;
         await sleep(1_000 * 2 ** attempt);
         continue;
       }
-      if (res.ok) return (await res.json()) as T;
 
       const retryable = res.status === 429 || res.status >= 500;
       if (!retryable || attempt >= maxRetries) {

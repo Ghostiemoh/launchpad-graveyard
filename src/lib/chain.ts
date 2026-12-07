@@ -186,24 +186,27 @@ export function createRpc(url: string, opts: RpcOptions = {}): Rpc {
   async function call<T>(method: string, params: unknown[]): Promise<T | null> {
     for (let attempt = 0; ; attempt++) {
       await acquire();
-      let res: RpcResponse;
+      let status: number;
+      let body: { result?: T; error?: { code: number; message: string } } | undefined;
       try {
-        res = await fetchFn(url, {
+        const res = await fetchFn(url, {
           method: "POST",
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
         });
+        status = res.status;
+        // Read the body inside the try: big getBlock bodies can drop mid-read ("terminated").
+        if (status !== 429 && status < 500) body = (await res.json()) as typeof body;
       } catch (err) {
         if (attempt >= maxRetries) throw err;
         await sleep(2_000 * 2 ** attempt);
         continue;
       }
-      if (res.status === 429 || res.status >= 500) {
-        if (attempt >= maxRetries) throw new Error(`RPC ${res.status} on ${method}`);
+      if (!body) {
+        if (attempt >= maxRetries) throw new Error(`RPC ${status} on ${method}`);
         await sleep(2_000 * 2 ** attempt);
         continue;
       }
-      const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };
       if (body.error) {
         if (SKIPPED.has(body.error.code)) return null;
         throw new Error(`RPC ${method}: ${body.error.message}`);

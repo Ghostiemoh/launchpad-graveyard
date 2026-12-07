@@ -141,6 +141,24 @@ describe("createRpc", () => {
     expect(n).toBe(3);
   });
 
+  it("retries when the body read is cut off (terminated)", async () => {
+    let n = 0;
+    const cut = async () => {
+      n++;
+      return {
+        ok: true,
+        status: 200,
+        json: async () => {
+          if (n < 2) throw new TypeError("terminated");
+          return { result: 7 };
+        },
+      };
+    };
+    const rpc = createRpc("http://rpc", { fetch: cut, sleep: async () => {}, perMinute: 1_000 });
+    await expect(rpc.getSlot()).resolves.toBe(7);
+    expect(n).toBe(2);
+  });
+
   it("returns null for skipped slots", async () => {
     const skipped = async () => ({ ok: true, status: 200, json: async () => ({ error: { code: -32007, message: "skipped" } }) });
     const rpc = createRpc("http://rpc", { fetch: skipped, sleep: async () => {}, perMinute: 1_000 });

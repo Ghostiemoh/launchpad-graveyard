@@ -73,6 +73,25 @@ describe("createClient", () => {
     expect(n).toBe(3);
   });
 
+  it("retries when the body read is cut off (terminated)", async () => {
+    let n = 0;
+    const cut = async () => {
+      n++;
+      return {
+        ok: true,
+        status: 200,
+        json: async () => {
+          if (n < 2) throw new TypeError("terminated");
+          return { data: [9] };
+        },
+        text: async () => "",
+      };
+    };
+    const client = createClient({ apiKey: "k", fetch: cut, acquire: noWait, sleep: noWait });
+    await expect(client.get("/x")).resolves.toEqual({ data: [9] });
+    expect(n).toBe(2);
+  });
+
   it("gives up on dropped connections after maxRetries", async () => {
     const dead = async (): Promise<never> => {
       throw new TypeError("fetch failed");
