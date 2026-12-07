@@ -1,0 +1,50 @@
+name: Collect cohorts
+
+# Registers new launch days while megafilter still lists every pool, then
+# re-scores every saved cohort. Commits the data, which triggers a site rebuild.
+on:
+  schedule:
+    - cron: "15 0,12 * * *" # 00:15 and 12:15 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Test
+        run: npm test
+
+      - name: Collect
+        run: npm run collect
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+
+      - name: Commit data
+        run: |
+          git config user.name "launchpad-graveyard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+            exit 0
+          fi
+          git commit -m "data: collect $(date -u +%Y-%m-%dT%H:%MZ)"
+          git pull --rebase origin main
+          git push
