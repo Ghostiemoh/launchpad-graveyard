@@ -37,7 +37,23 @@ The track lens asks whether the insight is original, accurate and shareable. Tha
 
 **Sampling.** Megafilter returns 20 pools per page and only sorts newest first. pump.fun launches tens of thousands of tokens a day, so counting every one is out. For each launchpad and each cohort day we query 24 one-hour windows using `pool_created_hour_min/max` and take the first N pages of each window. This gives a sample spread across the whole day rather than just its last hour. The site shows the sample size and a confidence interval next to every rate.
 
-**Why the cohort windows work from day one.** We don't need to have watched a token at launch. A query for pools created 168 to 192 hours ago, scored on their current state, *is* the day-7 survival of that cohort. On day one of the build we can already publish 1, 7 and 30 day rates. After that, each daily run adds a point to the time series.
+**Megafilter drops dead pools after about a week (found 7 Dec).** The first draft assumed that querying pools created 7 or 30 days ago would give a fair cohort. It doesn't. Pools found in one hour window, for pump.fun:
+
+| Pool age | 72h | 108h | 156h | 168h | 180h | 14d | 30d |
+|---|---|---|---|---|---|---|---|
+| Pools found | 1,199 | 3,022 | 2,200 | 402 | 194 | 25 | 5 |
+
+Meteora DBC drops the same way (about 100 an hour at day 3, 3 at day 7). To check the cause, we took pump.fun tokens created about 300 hours ago straight from Solana blocks (`getBlock`, create instruction on the pump.fun program). Megafilter no longer listed them, but `tokens/multi` still returned both, and both were dead. So after about 160 hours megafilter keeps the survivors and drops the dead. Any day-7 or day-30 rate read off megafilter is survivorship-biased. The first live run showed it: pump.fun day-30 "survival" of 2.7% against 0.3% at day 7.
+
+**Revised method: register launches while they're still listed, then re-score them.**
+
+1. **Registry.** Each run samples launches aged 0 to 6 days from megafilter (still complete then) and saves the token lists to `data/registry/<launch-date>/<launchpad>.json`. This list is the fixed denominator for that cohort.
+2. **Re-score.** Each run looks up every registered token through `tokens/multi`, which still returns tokens that megafilter has dropped, and scores it at its current age. Day 1 and day 3 rates are available at once. Day 7 rates start arriving tomorrow, because launches from 1 Dec are still listed today.
+3. **Day 30 needs a different source.** We can't wait 30 days. Options are in "Open decision" below.
+
+Rule of thumb for the site: only publish a rate whose denominator came from the registry or from the chain, never from an old megafilter query.
+
+**Open decision: day 30.** (a) Sample pump.fun launches from Solana blocks around 30 days ago, then score them through `tokens/multi`. This gives an unbiased sample and real Solana integration, but the public RPC manages about 1 block every 2 seconds and only about 1 block in 15 has a launch, so about 300 launches takes 2 to 3 hours per cohort day. A free RPC key (Helius or similar) would cut that to minutes. pump.fun only, unless we add other launchpads' program ids. (b) Drop day 30 and report days 1, 3 and 7, plus a day-14 point from the registry if time allows.
 
 ## Data plan (CoinGecko, Analyst key)
 

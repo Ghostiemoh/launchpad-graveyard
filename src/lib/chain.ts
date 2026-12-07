@@ -1,0 +1,176 @@
+/**
+ * Samples token launches straight from Solana blocks. This is the unbiased
+ * denominator for old cohorts: CoinGecko's megafilter stops listing dead
+ * pools after about a week, but the chain keeps every launch.
+ */
+import { createLimiter } from "./limiter";
+
+export const PUMP_PROGRAM = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
+
+const CREATE_LOGS = new Set(["Program log: Instruction: Create", "Program log: Instruction: CreateV2"]);
+
+interface TokenBalance {
+  mint: string;
+}
+
+export interface SolTx {
+  meta: {
+    err: unknown;
+    logMessages?: string[] | null;
+    preTokenBalances?: TokenBalance[] | null;
+    postTokenBalances?: TokenBalance[] | null;
+  } | null;
+}
+
+export interface SolBlock {
+  blockTime: number | null;
+  transactions: SolTx[];
+}
+
+const INVOKE = /^Program (\S+) invoke \[\d+\]$/;
+const EXIT = /^Program (\S+) (success|failed)/;
+
+/** True when `program` itself logged a create instruction (tracks the CPI stack). */
+function programCreated(logs: string[], program: string): boolean {
+  const stack: string[] = [];
+  for (const line of logs) {
+    const inv = INVOKE.exec(line);
+    if (inv) {
+      stack.push(inv[1]);
+      continue;
+    }
+    if (EXIT.test(line)) {
+      stack.pop();
+      continue;
+    }
+    if (CREATE_LOGS.has(line) && stack[stack.length - 1] === program) return true;
+  }
+  return false;
+}
+
+/** Mints created by `program` in this block. A mint is new if it has a balance after but none before. */
+export function findLaunches(block: SolBlock, program: string): string[] {
+  const out = new Set<string>();
+  for (const tx of block.transactions) {
+    const meta = tx.meta;
+    if (!meta || meta.err) continue;
+    if (!programCreated(meta.logMessages ?? [], program)) continue;
+    const before = new Set((meta.preTokenBalances ?? []).map((b) => b.mint));
+    for (const b of meta.postTokenBalances ?? []) if (!before.has(b.mint)) out.add(b.mint);
+  }
+  return [...out];
+}
+
+/** n evenly spaced, unique slots in [from, to). */
+export function sampleSlots(from: number, to: number, n: number): number[] {
+  const span = to - from;
+  const count = Math.min(n, span);
+  const out = new Set<number>();
+  for (let i = 0; i < count; i++) out.add(from + Math.floor((i * span) / count));
+  return [...out];
+}
+
+export interface Rpc {
+  getSlot(): Promise<number>;
+  getBlockTime(slot: number): Promise<number | null>;
+  getBlock(slot: number): Promise<SolBlock | null>;
+}
+
+/** Nearest produced slot at or after `slot` (skipped slots have no time). */
+async function timeNear(rpc: Rpc, slot: number, dir: 1 | -1 = 1): Promise<{ slot: number; time: number }> {
+  for (let i = 0; i < 50; i++) {
+    const s = slot + i * dir;
+    const t = await rpc.getBlockTime(s);
+    if (t !== null) return { slot: s, time: t };
+  }
+  throw new Error(`No block time found near slot ${slot}`);
+}
+
+/** Finds a slot whose block time is within ~30s of `target` (unix seconds), by secant search. */
+export async function slotForTime(rpc: Rpc, target: number): Promise<number> {
+  let a = await timeNear(rpc, (await rpc.getSlot()) - 100, -1);
+  let b = await timeNear(rpc, Math.max(0, a.slot - Math.round((a.time - target) / 0.4)));
+  for (let i = 0; i < 8 && Math.abs(b.time - target) > 30; i++) {
+    const slotsPerSec = (b.slot - a.slot) / (b.time - a.time || 1);
+    const next = Math.max(0, Math.round(b.slot + (target - b.time) * slotsPerSec));
+    a = b;
+    b = await timeNear(rpc, next);
+  }
+  return b.slot;
+}
+
+export interface Launch {
+  mint: string;
+  slot: number;
+  blockTime: number | null;
+}
+
+export interface SampleOptions {
+  fromSlot: number;
+  toSlot: number;
+  blocks: number;
+  program: string;
+  onBlock?: (done: number, total: number) => void;
+}
+
+export async function sampleLaunches(rpc: Rpc, o: SampleOptions) {
+  const slots = sampleSlots(o.fromSlot, o.toSlot, o.blocks);
+  const seen = new Set<string>();
+  const launches: Launch[] = [];
+  let blocksRead = 0;
+  let blocksSkipped = 0;
+
+  for (const [i, slot] of slots.entries()) {
+    const block = await rpc.getBlock(slot);
+    o.onBlock?.(i + 1, slots.length);
+    if (!block) {
+      blocksSkipped++;
+      continue;
+    }
+    blocksRead++;
+    for (const mint of findLaunches(block, o.program)) {
+      if (seen.has(mint)) continue;
+      seen.add(mint);
+      launches.push({ mint, slot, blockTime: block.blockTime });
+    }
+  }
+  return { launches, blocksRead, blocksSkipped };
+}
+
+/** JSON-RPC client. Skipped or unavailable slots come back as null. */
+export function createRpc(url: string, perMinute = 100): Rpc {
+  const acquire = createLimiter({ perMinute });
+  const SKIPPED = new Set([-32004, -32007, -32009]);
+
+  async function call<T>(method: string, params: unknown[]): Promise<T | null> {
+    for (let attempt = 0; ; attempt++) {
+      await acquire();
+      const res = await fetch(url, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+      });
+      if (res.status === 429 || res.status >= 500) {
+        if (attempt >= 5) throw new Error(`RPC ${res.status} on ${method}`);
+        await new Promise((r) => setTimeout(r, 2_000 * 2 ** attempt));
+        continue;
+      }
+      const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };
+      if (body.error) {
+        if (SKIPPED.has(body.error.code)) return null;
+        throw new Error(`RPC ${method}: ${body.error.message}`);
+      }
+      return body.result ?? null;
+    }
+  }
+
+  return {
+    getSlot: async () => (await call<number>("getSlot", [])) ?? 0,
+    getBlockTime: (slot) => call<number>("getBlockTime", [slot]),
+    getBlock: (slot) =>
+      call<SolBlock>("getBlock", [
+        slot,
+        { maxSupportedTransactionVersion: 1, transactionDetails: "full", rewards: false },
+      ]),
+  };
+}
