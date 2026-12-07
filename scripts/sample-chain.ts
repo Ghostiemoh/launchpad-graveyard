@@ -12,12 +12,13 @@
  *      RPC_URL (default public mainnet RPC), RPC_PER_MINUTE (default 60)
  */
 import { existsSync } from "node:fs";
-import { appendFile, mkdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { mkdir, readFile, unlink, writeFile } from "node:fs/promises";
 import { PUMP_PROGRAM, createRpc, sampleLaunches, slotForTime, type SampleState } from "../src/lib/chain";
 import { createClient } from "../src/lib/client";
-import { buildResult, scoreTokens, summarize } from "../src/lib/collect";
+import { finalizeChainCohort } from "../src/lib/chainCohort";
 import { cohortAgeDays } from "../src/lib/registry";
 import { DEFAULT_RULE } from "../src/lib/survival";
+import { writeChainCohort } from "./chain-output";
 
 const DAY = 86_400;
 const log = (s: string) => process.stdout.write(`${s}\n`);
@@ -65,19 +66,15 @@ async function main() {
   });
   log(`read ${sample.blocksRead} blocks (${sample.blocksSkipped} skipped), found ${sample.launches.length} launches`);
 
-  const tokens = await scoreTokens(client, sample.launches.map((l) => l.mint));
-  const result = buildResult({ launchpad: "pump-fun", launchDate: date, ageDays, source: "chain", rule: DEFAULT_RULE, tokens });
-
-  const s = result.survival;
-  const pct = (v: number | null) => (v === null ? "n/a" : `${(v * 100).toFixed(1)}%`);
-  log(`pump-fun ${date} d${ageDays} (chain): ${s.alive}/${s.total} alive (${pct(s.rate)}, 95% CI ${pct(s.low)}..${pct(s.high)})`);
-  log(`graduated ${result.graduation.count}`);
-
-  await writeFile(
-    `data/chain/pump-fun-${date}.json`,
-    JSON.stringify({ ...result, blocksRead: sample.blocksRead, blocksSkipped: sample.blocksSkipped, launches: sample.launches }),
-  );
-  await appendFile("data/history.jsonl", JSON.stringify(summarize(result)) + "\n");
+  const cohort = await finalizeChainCohort({
+    client,
+    rpc,
+    launches: sample.launches,
+    launchDate: date,
+    ageDays,
+    rule: DEFAULT_RULE,
+  });
+  await writeChainCohort(cohort, { blocksRead: sample.blocksRead, blocksSkipped: sample.blocksSkipped });
   await unlink(progressFile);
 }
 

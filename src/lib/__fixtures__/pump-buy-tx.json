@@ -1,52 +1,86 @@
 {
+ "transaction": {
+  "message": {
+   "accountKeys": [
+    "Gygj9QQby4j2jryqyqBHvLP7ctv2SaANgh4sCb69BUpA",
+    "8qv1jQHVUt9d2rcnae97wECXYtk97eZNFVHNGyyfXFcv",
+    "BVXR1fmWXSzaQNmnMJs2oHNmieCjutWVRVR557vGhfTc"
+   ]
+  }
+ },
  "meta": {
   "err": null,
   "logMessages": [
-   "Program 11111111111111111111111111111111 invoke [1]",
-   "Program 11111111111111111111111111111111 success",
    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
    "Program ComputeBudget111111111111111111111111111111 success",
    "Program ComputeBudget111111111111111111111111111111 invoke [1]",
    "Program ComputeBudget111111111111111111111111111111 success",
-   "Program ComputeBudget111111111111111111111111111111 invoke [1]",
-   "Program ComputeBudget111111111111111111111111111111 success",
-   "Program 11111111111111111111111111111111 invoke [1]",
-   "Program 11111111111111111111111111111111 success",
-   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [1]",
-   "Program log: Instruction: InitializeAccount3",
-   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 3064 of 51282 compute units",
-   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
-   "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [1]",
-   "Program log: Instruction: BuyExactQuoteInV3",
-   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [2]",
-   "Program log: Instruction: TransferChecked",
-   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 2857 of 18432 compute units",
-   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
-   "Program 11111111111111111111111111111111 invoke [2]",
-   "Program 11111111111111111111111111111111 success",
-   "Program data: vdt/007mYe701PLE7CHYAucBQD+eooij9E2w2+dg+NGrEEUI3EJBf+lSRQAAAAAAXjeVZe8JAAAB5RMDU+n2pe6GjwWbYk7ZtutgIc9AilM4KyKmmlyUih7IjBZrAAAAAD+L+A8AAAAAb28LqANAAgDMwnEFAAAAAG/X+FtyQQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAABfAAAAAAAAAJmoAAAAAAAAJ2MR1HrHs62Raol22Sy+2eAXaBMRp+xpCs2Mtn3B6jMeAAAAAAAAAD41AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEgAAAGJ1eV9leGFjdF9xdW90ZV9pbgEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOlSRQAAAAAAP4v4DwAAAADMwnEFAAAAAAAAAAAAAAAAAAAAAAAAAAALjyIAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "Program MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e invoke [1]",
+   "Program log: Instruction: Buy",
    "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [2]",
-   "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 2197 of 5432 compute units",
+   "Program log: Instruction: Buy",
+   "Program pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ invoke [3]",
+   "Program log: Instruction: GetFeesWithQuoteMint",
+   "Program pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ consumed 3363 of 307684 compute units",
+   "Program return: pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ AAAAAAAAAABfAAAAAAAAAB4AAAAAAAAA",
+   "Program pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ success",
+   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb invoke [3]",
+   "Program log: Instruction: TransferChecked",
+   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb consumed 2977 of 300780 compute units",
+   "Program TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb success",
+   "Program 11111111111111111111111111111111 invoke [3]",
+   "Program 11111111111111111111111111111111 success",
+   "Program data: vdt/007mYe76j3tpOjgpEoE+aS2Chvtl8f7Wz6jOq8TV1656reteD0+u/gAAAAAAtxUb7CYGAAABootf0mq0eaapzGy/awsj62GIWjceASCsqRO+7z0Ting7mhZrAAAAACllecgAAAAACLjiUinJAwD/wnUEAAAAAAgg0AaYygIA6JMUH7GOnxV02BDheOGeMGBOMXWqLkoy38hgByfRBwkAAAAAAAAAAAAAAAAAAAAAJ2MR1HrHs62Raol22Sy+2eAXaBMRp+xpCs2Mtn3B6jMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAwAAAGJ1eQEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAE+u/gAAAAAAKWV5yAAAAAD/wnUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+   "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P invoke [3]",
+   "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 2197 of 287265 compute units",
    "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P success",
-   "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 47397 of 48218 compute units",
+   "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P consumed 66087 of 348717 compute units",
    "Program 6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P success",
-   "Program 11111111111111111111111111111111 invoke [1]",
-   "Program 11111111111111111111111111111111 success"
+   "Program data: MUh7LW5AsIUAootf0mq0eaapzGy/awsj62GIWjceASCsqRO+7z0Tinj6j3tpOjgpEoE+aS2Chvtl8f7Wz6jOq8TV1656reteD0+u/gAAAAAAtxUb7CYGAAAEUA8NEkkAALatxFYrfgMAdX3b9f///////////////0rSAU5TDwAAAAAAAAAAAAApZXnIAAAAAAi44lIpyQMA+HylxREaAAAAAAAAAAAAADuaFmsAAAAAp+sXawAAAAD/wnUEAAAAAAgg0AaYygIACgAAANkbT67+AAAAAAAEUA8NEkkAAHV92/X///////////////8pZXnIAAAAAPh8pcURGgAAAAAAAAAAAAD/wnUEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA",
+   "Program MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e invoke [2]",
+   "Program MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e consumed 518 of 274812 compute units",
+   "Program MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e success",
+   "Program MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e consumed 128137 of 399700 compute units",
+   "Program MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e success"
   ],
   "preTokenBalances": [
    {
+    "accountIndex": 2,
+    "mint": "Hs5pbtCkx1WzSSWHtsbJXpMzxsNr37kC1sa9vWBupump",
+    "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+    "uiTokenAmount": {
+     "amount": "976385294833663",
+     "decimals": 6
+    }
+   },
+   {
     "accountIndex": 4,
-    "mint": "HUip2chkiGZTy9FtAQECYMC9p9LHk4XMUxi655Gvpump"
+    "mint": "Hs5pbtCkx1WzSSWHtsbJXpMzxsNr37kC1sa9vWBupump",
+    "owner": "Af3BQNtNFoiCEts57FZj7yJKSgFYpLvFAsPXnHgzRxPm",
+    "uiTokenAmount": {
+     "amount": "999368491285951",
+     "decimals": 6
+    }
    }
   ],
   "postTokenBalances": [
    {
     "accountIndex": 2,
-    "mint": "HUip2chkiGZTy9FtAQECYMC9p9LHk4XMUxi655Gvpump"
+    "mint": "Hs5pbtCkx1WzSSWHtsbJXpMzxsNr37kC1sa9vWBupump",
+    "owner": "BwWK17cbHxwWBKZkUYvzxLcNQ1YVyaFezduWbtm2de6s",
+    "uiTokenAmount": {
+     "amount": "983149534555574",
+     "decimals": 6
+    }
    },
    {
     "accountIndex": 4,
-    "mint": "HUip2chkiGZTy9FtAQECYMC9p9LHk4XMUxi655Gvpump"
+    "mint": "Hs5pbtCkx1WzSSWHtsbJXpMzxsNr37kC1sa9vWBupump",
+    "owner": "Af3BQNtNFoiCEts57FZj7yJKSgFYpLvFAsPXnHgzRxPm",
+    "uiTokenAmount": {
+     "amount": "992604251564040",
+     "decimals": 6
+    }
    }
   ]
  }

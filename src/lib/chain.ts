@@ -11,9 +11,22 @@ const CREATE_LOGS = new Set(["Program log: Instruction: Create", "Program log: I
 
 interface TokenBalance {
   mint: string;
+  owner?: string;
+  uiTokenAmount?: { amount: string };
 }
 
+/** Quote mints a launch transaction can open accounts for; never the launched token. */
+export const QUOTE_MINTS = new Set([
+  "So11111111111111111111111111111111111111112", // wSOL
+  "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", // USDC
+  "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", // USDT
+  "USD1ttGY1N17NEEHLmELoaybftRBUSErhqYiQzvEmuB", // USD1
+]);
+
+type AccountKey = string | { pubkey: string };
+
 export interface SolTx {
+  transaction?: { message?: { accountKeys?: AccountKey[] } };
   meta: {
     err: unknown;
     logMessages?: string[] | null;
@@ -48,17 +61,39 @@ function programCreated(logs: string[], program: string): boolean {
   return false;
 }
 
-/** Mints created by `program` in this block. A mint is new if it has a balance after but none before. */
-export function findLaunches(block: SolBlock, program: string): string[] {
-  const out = new Set<string>();
+export interface LaunchFound {
+  mint: string;
+  /** Fee payer of the create transaction. */
+  creator: string | null;
+  /** Raw token amount the creator held right after launch ("0" if no launch buy). */
+  creatorBuy: string;
+}
+
+const keyOf = (k: AccountKey | undefined) => (typeof k === "string" ? k : (k?.pubkey ?? null));
+
+/**
+ * Launches created by `program` in this block. The launched mint is the
+ * non-quote mint that has a balance after the transaction but none before.
+ */
+export function findLaunches(block: SolBlock, program: string): LaunchFound[] {
+  const out = new Map<string, LaunchFound>();
   for (const tx of block.transactions) {
     const meta = tx.meta;
     if (!meta || meta.err) continue;
     if (!programCreated(meta.logMessages ?? [], program)) continue;
+
+    const creator = keyOf(tx.transaction?.message?.accountKeys?.[0]);
     const before = new Set((meta.preTokenBalances ?? []).map((b) => b.mint));
-    for (const b of meta.postTokenBalances ?? []) if (!before.has(b.mint)) out.add(b.mint);
+    const post = meta.postTokenBalances ?? [];
+    for (const b of post) {
+      if (before.has(b.mint) || QUOTE_MINTS.has(b.mint) || out.has(b.mint)) continue;
+      const buy = post
+        .filter((x) => x.mint === b.mint && creator !== null && x.owner === creator)
+        .reduce((sum, x) => sum + BigInt(x.uiTokenAmount?.amount ?? "0"), BigInt(0));
+      out.set(b.mint, { mint: b.mint, creator, creatorBuy: buy.toString() });
+    }
   }
-  return [...out];
+  return [...out.values()];
 }
 
 /** n evenly spaced, unique slots in [from, to). */
@@ -99,8 +134,7 @@ export async function slotForTime(rpc: Rpc, target: number): Promise<number> {
   return b.slot;
 }
 
-export interface Launch {
-  mint: string;
+export interface Launch extends LaunchFound {
   slot: number;
   blockTime: number | null;
 }
@@ -143,10 +177,10 @@ export async function sampleLaunches(rpc: Rpc, o: SampleOptions): Promise<Sample
       state.blocksSkipped++;
     } else {
       state.blocksRead++;
-      for (const mint of findLaunches(block, o.program)) {
-        if (seen.has(mint)) continue;
-        seen.add(mint);
-        state.launches.push({ mint, slot, blockTime: block.blockTime });
+      for (const found of findLaunches(block, o.program)) {
+        if (seen.has(found.mint)) continue;
+        seen.add(found.mint);
+        state.launches.push({ ...found, slot, blockTime: block.blockTime });
       }
     }
     done.add(slot);
@@ -173,7 +207,7 @@ export interface RpcOptions {
 }
 
 /** JSON-RPC client. Skipped or unavailable slots come back as null. Retries 429, 5xx and dropped connections. */
-export function createRpc(url: string, opts: RpcOptions = {}): Rpc {
+export function createRpc(url: string, opts: RpcOptions = {}): Rpc & { tokenBalance(owner: string, mint: string): Promise<string> } {
   const {
     perMinute = 100,
     maxRetries = 6,
@@ -215,6 +249,8 @@ export function createRpc(url: string, opts: RpcOptions = {}): Rpc {
     }
   }
 
+  type TokenAccounts = { value: Array<{ account: { data: { parsed: { info: { tokenAmount: { amount: string } } } } } }> };
+
   return {
     getSlot: async () => (await call<number>("getSlot", [])) ?? 0,
     getBlockTime: (slot) => call<number>("getBlockTime", [slot]),
@@ -223,5 +259,13 @@ export function createRpc(url: string, opts: RpcOptions = {}): Rpc {
         slot,
         { maxSupportedTransactionVersion: 1, transactionDetails: "full", rewards: false },
       ]),
+    tokenBalance: async (owner, mint) => {
+      const res = await call<TokenAccounts>("getTokenAccountsByOwner", [owner, { mint }, { encoding: "jsonParsed" }]);
+      const total = (res?.value ?? []).reduce(
+        (sum, a) => sum + BigInt(a.account.data.parsed.info.tokenAmount.amount),
+        BigInt(0),
+      );
+      return total.toString();
+    },
   };
 }

@@ -10,7 +10,8 @@
     "test": "vitest run",
     "collect": "tsx --env-file-if-exists=.env scripts/collect.ts",
     "smoke": "tsx scripts/smoke.ts",
-    "sample-chain": "tsx --env-file-if-exists=.env scripts/sample-chain.ts"
+    "sample-chain": "tsx --env-file-if-exists=.env scripts/sample-chain.ts",
+    "finalize-chain": "tsx --env-file-if-exists=.env scripts/finalize-chain.ts"
   },
   "dependencies": {
     "next": "16.5.0",

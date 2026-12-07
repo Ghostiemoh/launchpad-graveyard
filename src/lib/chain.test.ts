@@ -3,18 +3,40 @@ import createTx from "./__fixtures__/pump-create-tx.json";
 import buyTx from "./__fixtures__/pump-buy-tx.json";
 import { createRpc, findLaunches, PUMP_PROGRAM, sampleLaunches, sampleSlots, slotForTime, type Rpc, type SolBlock } from "./chain";
 
-const CREATED_MINT = "8fTCxZN1Tc8C3YWSWoeYsPgt1mukY5XBM8KP6uhk8VHg";
+// Real pump.fun CreateV2 with a creator buy (slot 478572178).
+const CREATED_MINT = "BjQzRu63ngyPA8FrNkZLbBuimUopkbSiz3nLGbtEpump";
+const CREATOR = "NMgfqcn6BoS1k6yZoYfureFGPChTdUAgJAQpuhzdLBZ";
+const CREATOR_BUY = "30435301918445";
+const LAUNCH = { mint: CREATED_MINT, creator: CREATOR, creatorBuy: CREATOR_BUY };
 
 const block = (txs: unknown[], blockTime = 1_796_639_942): SolBlock => ({ blockTime, transactions: txs as SolBlock["transactions"] });
 
 describe("findLaunches", () => {
-  it("finds the new mint in a real pump.fun CreateV2 transaction", () => {
-    expect(findLaunches(block([createTx]), PUMP_PROGRAM)).toEqual([CREATED_MINT]);
+  it("finds the new mint, its creator and the creator's launch buy", () => {
+    expect(findLaunches(block([createTx]), PUMP_PROGRAM)).toEqual([LAUNCH]);
+  });
+
+  it("never reports wrapped SOL opened in the same transaction as a launch", () => {
+    const mints = findLaunches(block([createTx]), PUMP_PROGRAM).map((l) => l.mint);
+    expect(createTx.meta.postTokenBalances.some((b) => b.mint.startsWith("So1111"))).toBe(true);
+    expect(mints).not.toContain("So11111111111111111111111111111111111111112");
   });
 
   it("does not require a vanity 'pump' suffix", () => {
-    expect(CREATED_MINT.endsWith("pump")).toBe(false);
-    expect(findLaunches(block([createTx]), PUMP_PROGRAM)).toHaveLength(1);
+    const plain = JSON.parse(JSON.stringify(createTx).replaceAll(CREATED_MINT, "8fTCxZN1Tc8C3YWSWoeYsPgt1mukY5XBM8KP6uhk8VHg"));
+    expect(findLaunches(block([plain]), PUMP_PROGRAM).map((l) => l.mint)).toEqual(["8fTCxZN1Tc8C3YWSWoeYsPgt1mukY5XBM8KP6uhk8VHg"]);
+  });
+
+  it("reports a zero creator buy when the creator got no tokens", () => {
+    const noBuy = JSON.parse(JSON.stringify(createTx));
+    noBuy.meta.postTokenBalances = noBuy.meta.postTokenBalances.filter((b: { owner: string }) => b.owner !== CREATOR);
+    expect(findLaunches(block([noBuy]), PUMP_PROGRAM)[0]).toEqual({ ...LAUNCH, creatorBuy: "0" });
+  });
+
+  it("reads the creator from jsonParsed-style account keys too", () => {
+    const parsed = JSON.parse(JSON.stringify(createTx));
+    parsed.transaction.message.accountKeys = parsed.transaction.message.accountKeys.map((k: string) => ({ pubkey: k, signer: true }));
+    expect(findLaunches(block([parsed]), PUMP_PROGRAM)[0].creator).toBe(CREATOR);
   });
 
   it("ignores a buy on an existing token", () => {
@@ -37,7 +59,7 @@ describe("findLaunches", () => {
   });
 
   it("handles a block with several transactions and dedupes", () => {
-    expect(findLaunches(block([buyTx, createTx, createTx]), PUMP_PROGRAM)).toEqual([CREATED_MINT]);
+    expect(findLaunches(block([buyTx, createTx, createTx]), PUMP_PROGRAM)).toEqual([LAUNCH]);
   });
 });
 
@@ -95,7 +117,7 @@ describe("sampleLaunches", () => {
     // slots 1000..1007; 1001 is skipped by the fake chain (1001 = 7 * 143)
     expect(r.blocksRead).toBe(7);
     expect(r.blocksSkipped).toBe(1);
-    expect(r.launches).toEqual([{ mint: CREATED_MINT, slot: 1002, blockTime: 123 }]);
+    expect(r.launches).toEqual([{ ...LAUNCH, slot: 1002, blockTime: 123 }]);
   });
 });
 
@@ -118,7 +140,7 @@ describe("sampleLaunches checkpointing", () => {
 
   it("skips slots already done and keeps their launches", async () => {
     const rpc = fakeRpc();
-    const prior = { doneSlots: [1000, 1001, 1002], launches: [{ mint: "Prev", slot: 1002, blockTime: 1 }], blocksRead: 2, blocksSkipped: 1 };
+    const prior = { doneSlots: [1000, 1001, 1002], launches: [{ mint: "Prev", creator: "C", creatorBuy: "1", slot: 1002, blockTime: 1 }], blocksRead: 2, blocksSkipped: 1 };
     const r = await sampleLaunches(rpc, { fromSlot: 1000, toSlot: 1008, blocks: 8, program: PUMP_PROGRAM, resume: prior });
     expect(rpc.calls).toBe(5); // only 1003..1007 fetched
     expect(r.launches).toEqual(prior.launches);
@@ -157,6 +179,27 @@ describe("createRpc", () => {
     const rpc = createRpc("http://rpc", { fetch: cut, sleep: async () => {}, perMinute: 1_000 });
     await expect(rpc.getSlot()).resolves.toBe(7);
     expect(n).toBe(2);
+  });
+
+  it("sums a wallet's raw balance of one mint across its token accounts", async () => {
+    const sent: unknown[] = [];
+    const accounts = async (_url: string, init: { body: string }) => {
+      sent.push(JSON.parse(init.body));
+      const acct = (amount: string) => ({ account: { data: { parsed: { info: { tokenAmount: { amount } } } } } });
+      return { ok: true, status: 200, json: async () => ({ result: { value: [acct("30435301918445123"), acct("1")] } }) };
+    };
+    const rpc = createRpc("http://rpc", { fetch: accounts, sleep: async () => {}, perMinute: 1_000 });
+    await expect(rpc.tokenBalance("Dev", "Mint")).resolves.toBe("30435301918445124");
+    expect(sent[0]).toMatchObject({
+      method: "getTokenAccountsByOwner",
+      params: ["Dev", { mint: "Mint" }, { encoding: "jsonParsed" }],
+    });
+  });
+
+  it("returns 0 when the wallet has no account for the mint", async () => {
+    const none = async () => ({ ok: true, status: 200, json: async () => ({ result: { value: [] } }) });
+    const rpc = createRpc("http://rpc", { fetch: none, sleep: async () => {}, perMinute: 1_000 });
+    await expect(rpc.tokenBalance("Dev", "Mint")).resolves.toBe("0");
   });
 
   it("returns null for skipped slots", async () => {
