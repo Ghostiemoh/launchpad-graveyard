@@ -13,10 +13,11 @@ import { appendFile, mkdir, readdir, readFile, writeFile } from "node:fs/promise
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "../src/lib/client";
-import { buildResult, gatherMints, scoreTokens, summarize, type CohortResult } from "../src/lib/collect";
+import { buildResult, scoreTokens, summarize, type CohortResult } from "../src/lib/collect";
 import { parseList } from "../src/lib/env";
 import { LAUNCHPADS } from "../src/lib/launchpads";
 import { cohortAgeDays, launchDatesToRegister, utcDayWindows } from "../src/lib/registry";
+import { gatherHours, weightedSurvival, type HourStratum, type WeightedSurvival } from "../src/lib/strata";
 import { DEFAULT_RULE } from "../src/lib/survival";
 
 const REGISTRY = "data/registry";
@@ -27,6 +28,8 @@ interface RegistryFile {
   launchDate: string;
   registeredAt: string;
   pagesPerWindow: number;
+  /** Sample per UTC launch hour with the hour's true launch count (absent in early files). */
+  hours?: HourStratum[];
   mints: string[];
 }
 
@@ -42,23 +45,26 @@ async function main() {
   for (const date of launchDatesToRegister(now)) {
     for (const launchpad of launchpads) {
       const file = join(REGISTRY, date, `${launchpad}.json`);
-      if (existsSync(file)) continue;
-      const mints = await gatherMints({ client, launchpad, windows: utcDayWindows(date, now), pagesPerWindow });
+      // Re-capture files saved before hour strata existed, while the day is still fully listed.
+      if (existsSync(file) && (JSON.parse(await readFile(file, "utf8")) as RegistryFile).hours) continue;
+      const hours = await gatherHours({ client, launchpad, windows: utcDayWindows(date, now), pagesPerWindow });
       const entry: RegistryFile = {
         launchpad,
         launchDate: date,
         registeredAt: new Date(now * 1000).toISOString(),
         pagesPerWindow,
-        mints,
+        hours,
+        mints: [...new Set(hours.flatMap((h) => h.mints))],
       };
       await mkdir(join(REGISTRY, date), { recursive: true });
       await writeFile(file, JSON.stringify(entry));
-      log(`registered ${launchpad} ${date}: ${mints.length} launches`);
+      const population = hours.reduce((sum, h) => sum + h.total, 0);
+      log(`registered ${launchpad} ${date}: sampled ${entry.mints.length} of ${population} launches`);
     }
   }
 
   // 2. Re-score every tracked cohort.
-  const results: CohortResult[] = [];
+  const results: Array<CohortResult & { weighted?: WeightedSurvival }> = [];
   const dates = existsSync(REGISTRY) ? (await readdir(REGISTRY)).sort() : [];
   for (const date of dates) {
     const ageDays = cohortAgeDays(date, now);
@@ -75,16 +81,20 @@ async function main() {
         rule: DEFAULT_RULE,
         tokens,
       });
-      results.push(r);
-      const pct = r.survival.rate === null ? "n/a" : `${(r.survival.rate * 100).toFixed(1)}%`;
-      log(`${entry.launchpad} ${date} (d${ageDays}): ${r.survival.alive}/${r.survival.total} alive (${pct})`);
+      const weighted = entry.hours ? weightedSurvival(entry.hours, tokens, DEFAULT_RULE) : undefined;
+      results.push({ ...r, weighted });
+      const pct = (v: number | null | undefined) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(1)}%`);
+      log(
+        `${entry.launchpad} ${date} (d${ageDays}): ${r.survival.alive}/${r.survival.total} alive (${pct(r.survival.rate)})` +
+          (weighted ? `, hour-weighted ${pct(weighted.rate)} of ${weighted.population} launches` : ""),
+      );
     }
   }
 
   if (results.length === 0) throw new Error("No cohorts scored; check LAUNCHPADS and the registry");
 
   await writeFile("data/latest.json", JSON.stringify({ generatedAt: new Date().toISOString(), cohorts: results }));
-  await appendFile("data/history.jsonl", results.map((r) => JSON.stringify(summarize(r))).join("\n") + "\n");
+  await appendFile("data/history.jsonl", results.map((r) => JSON.stringify({ ...summarize(r), weighted: r.weighted })).join("\n") + "\n");
 }
 
 main().catch((err: unknown) => {
