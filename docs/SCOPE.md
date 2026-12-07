@@ -35,7 +35,9 @@ The track lens asks whether the insight is original, accurate and shareable. Tha
 
 **Follow the token, not the pool.** A pump.fun token that graduates moves its liquidity to a new pool (PumpSwap or Raydium) and the bonding curve pool goes dead. If we scored pools, every graduate would count as a death. So we take the launch pool's base token and score that token's total liquidity across all its pools.
 
-**Sampling.** Megafilter returns 20 pools per page and only sorts newest first. pump.fun launches tens of thousands of tokens a day, so counting every one is out. For each launchpad and each cohort day we query 24 one-hour windows using `pool_created_hour_min/max` and take the first N pages of each window. This gives a sample spread across the whole day rather than just its last hour. The site shows the sample size and a confidence interval next to every rate.
+**Sampling.** Megafilter returns 20 pools per page and only sorts newest first. pump.fun launches tens of thousands of tokens a day, so counting every one is out. For each launchpad and each UTC launch day we query its 24 hours as one-hour windows using `pool_created_hour_min/max` and take the first 3 pages (60 launches) of each. Each hour also gets its exact launch count, found by binary search over pages (about 8 calls an hour for pump.fun). Survival is the hour-weighted average of the per-hour rates (stratified sampling), with a 95% interval from Agresti-adjusted per-hour variance and a finite-population correction. The site shows the weighted rate, the sample size and the number of launches it stands for.
+
+Why the weighting matters: letsbonk launched 1,029 tokens on 2 Dec, and 600 of them came in two hours (02:00 and 03:00 UTC). With a flat 60-per-hour cap, those two hours counted the same as hours with 2 launches.
 
 **Megafilter drops dead pools after about a week (found 7 Dec).** The first draft assumed that querying pools created 7 or 30 days ago would give a fair cohort. It doesn't. Pools found in one hour window, for pump.fun:
 
