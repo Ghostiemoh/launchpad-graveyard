@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { chunk, collectCohort, summarize, type ApiClient } from "./collect";
-import { DEFAULT_RULE } from "./survival";
+import { buildResult, chunk, gatherMints, scoreTokens, summarize, type ApiClient } from "./collect";
+import { cohortWindows } from "./cohort";
+import { DEFAULT_RULE, type TokenSnapshot } from "./survival";
 
 const pool = (token: string) => ({
   id: `solana_pool_${token}`,
@@ -28,7 +29,11 @@ const topPool = (addr: string, trades: number) => ({
 });
 
 /** Fake API: window hourMin decides which tokens come back; full pages are 20 long. */
-function fakeClient(pagesByWindow: Record<number, string[][]>, liveTokens: Set<string>, grads = new Set<string>()) {
+function fakeClient(
+  pagesByWindow: Record<number, string[][]>,
+  liveTokens = new Set<string>(),
+  unknownTokens = new Set<string>(),
+) {
   const calls: Array<{ path: string; params?: Record<string, string | number> }> = [];
   const client: ApiClient = {
     get: async (path, params) => {
@@ -38,9 +43,9 @@ function fakeClient(pagesByWindow: Record<number, string[][]>, liveTokens: Set<s
         const page = pages[Number(params!.page) - 1] ?? [];
         return { data: page.map(pool) };
       }
-      const addrs = path.split("/").pop()!.split(",");
+      const addrs = path.split("/").pop()!.split(",").filter((a) => !unknownTokens.has(a));
       return {
-        data: addrs.map((a) => tokenRes(a, grads.has(a))),
+        data: addrs.map((a) => tokenRes(a)),
         included: addrs.map((a) => topPool(a, liveTokens.has(a) ? 50 : 0)),
       };
     },
@@ -49,6 +54,7 @@ function fakeClient(pagesByWindow: Record<number, string[][]>, liveTokens: Set<s
 }
 
 const full = (prefix: string) => Array.from({ length: 20 }, (_, i) => `${prefix}${i}`);
+const mf = (calls: ReturnType<typeof fakeClient>["calls"]) => calls.filter((c) => c.path === "/onchain/pools/megafilter");
 
 describe("chunk", () => {
   it("splits into groups of at most n", () => {
@@ -57,75 +63,99 @@ describe("chunk", () => {
   });
 });
 
-describe("collectCohort", () => {
-  it("queries all 24 windows and pages until a short page", async () => {
-    const { client, calls } = fakeClient({ 24: [full("a"), ["b0", "b1"]] }, new Set());
-    await collectCohort({ client, launchpad: "pump-fun", ageDays: 1, pagesPerWindow: 3, rule: DEFAULT_RULE, now: () => 0 });
-    const mf = calls.filter((c) => c.path === "/onchain/pools/megafilter");
-    // window at hour 24 takes 2 pages (second is short); the other 23 windows return empty on page 1
-    expect(mf).toHaveLength(2 + 23);
-    expect(mf.every((c) => c.params!.dexes === "pump-fun")).toBe(true);
+describe("gatherMints", () => {
+  it("queries every window and pages until a short page", async () => {
+    const { client, calls } = fakeClient({ 24: [full("a"), ["b0", "b1"]] });
+    const mints = await gatherMints({ client, launchpad: "pump-fun", windows: cohortWindows(1), pagesPerWindow: 3 });
+    // window 24 takes 2 pages (the second is short); the other 23 return empty on page 1
+    expect(mf(calls)).toHaveLength(2 + 23);
+    expect(mf(calls).every((c) => c.params!.dexes === "pump-fun")).toBe(true);
+    expect(mints).toHaveLength(22);
   });
 
   it("stops at pagesPerWindow even when pages stay full", async () => {
-    const { client, calls } = fakeClient({ 24: [full("a"), full("b"), full("c")] }, new Set());
-    await collectCohort({ client, launchpad: "pump-fun", ageDays: 1, pagesPerWindow: 2, rule: DEFAULT_RULE, now: () => 0 });
-    const win = calls.filter((c) => c.path === "/onchain/pools/megafilter" && c.params!.pool_created_hour_min === 24);
-    expect(win).toHaveLength(2);
+    const { client, calls } = fakeClient({ 24: [full("a"), full("b"), full("c")] });
+    await gatherMints({ client, launchpad: "pump-fun", windows: [{ hourMin: 24, hourMax: 25 }], pagesPerWindow: 2 });
+    expect(mf(calls)).toHaveLength(2);
   });
 
-  it("dedupes tokens and batches lookups 30 at a time", async () => {
-    const tokens = [...full("a"), ...full("b"), ...full("c")]; // 60 unique
-    const { client, calls } = fakeClient(
-      { 24: [full("a")], 25: [full("b")], 26: [full("c")], 27: [full("a").slice(0, 5)] },
-      new Set(),
-    );
-    const r = await collectCohort({ client, launchpad: "pump-fun", ageDays: 1, pagesPerWindow: 1, rule: DEFAULT_RULE, now: () => 0 });
-    expect(r.tokens).toHaveLength(tokens.length);
+  it("dedupes tokens seen in several windows", async () => {
+    const { client } = fakeClient({ 24: [full("a")], 25: [full("a").slice(0, 5)] });
+    const mints = await gatherMints({ client, launchpad: "pump-fun", windows: cohortWindows(1), pagesPerWindow: 1 });
+    expect(mints).toHaveLength(20);
+  });
+});
+
+describe("scoreTokens", () => {
+  it("looks tokens up 30 at a time with top pools included", async () => {
+    const { client, calls } = fakeClient({});
+    const mints = [...full("a"), ...full("b"), ...full("c")];
+    const tokens = await scoreTokens(client, mints);
+    expect(tokens).toHaveLength(60);
     const batches = calls.filter((c) => c.path.startsWith("/onchain/networks/solana/tokens/multi/"));
     expect(batches).toHaveLength(2);
     expect(batches.every((c) => c.params!.include === "top_pools")).toBe(true);
   });
 
-  it("scores survival and graduation for the cohort", async () => {
-    const { client } = fakeClient(
-      { 168: [["x0", "x1", "x2", "x3"]] },
-      new Set(["x0"]),
-      new Set(["x0", "x1"]),
-    );
-    const r = await collectCohort({
-      client,
+  it("counts tokens CoinGecko does not return as dead, never drops them", async () => {
+    const { client } = fakeClient({}, new Set(["x0"]), new Set(["x2"]));
+    const tokens = await scoreTokens(client, ["x0", "x1", "x2"]);
+    expect(tokens.map((t) => t.address).sort()).toEqual(["x0", "x1", "x2"]);
+    expect(tokens.find((t) => t.address === "x2")).toMatchObject({ trades24h: 0, totalReserveUsd: 0, volume24hUsd: 0 });
+  });
+});
+
+describe("buildResult", () => {
+  const t = (over: Partial<TokenSnapshot>): TokenSnapshot => ({
+    address: "a",
+    totalReserveUsd: 5000,
+    volume24hUsd: 2000,
+    trades24h: 50,
+    graduated: false,
+    ...over,
+  });
+
+  it("scores survival and graduation for a cohort", () => {
+    const r = buildResult({
       launchpad: "meteora-dbc",
+      launchDate: "2026-12-01",
       ageDays: 7,
-      pagesPerWindow: 1,
+      source: "registry",
       rule: DEFAULT_RULE,
-      now: () => Date.UTC(2026, 11, 8, 6),
+      tokens: [t({ graduated: true }), t({ trades24h: 0, graduated: true }), t({ trades24h: 0 }), t({ trades24h: 0 })],
+      now: Date.UTC(2026, 11, 8, 6),
     });
-    expect(r.launchpad).toBe("meteora-dbc");
-    expect(r.ageDays).toBe(7);
+    expect(r).toMatchObject({ launchpad: "meteora-dbc", launchDate: "2026-12-01", ageDays: 7, source: "registry" });
     expect(r.collectedAt).toBe("2026-12-08T06:00:00.000Z");
     expect(r.survival.alive).toBe(1);
     expect(r.survival.total).toBe(4);
     expect(r.graduation).toEqual({ count: 2, rate: 0.5 });
   });
 
-  it("returns an empty cohort cleanly", async () => {
-    const { client } = fakeClient({}, new Set());
-    const r = await collectCohort({ client, launchpad: "heaven", ageDays: 30, pagesPerWindow: 1, rule: DEFAULT_RULE, now: () => 0 });
-    expect(r.tokens).toEqual([]);
+  it("handles an empty cohort", () => {
+    const r = buildResult({ launchpad: "heaven", launchDate: "2026-12-01", ageDays: 6, source: "registry", rule: DEFAULT_RULE, tokens: [], now: 0 });
     expect(r.survival.rate).toBeNull();
     expect(r.graduation).toEqual({ count: 0, rate: null });
   });
 });
 
 describe("summarize", () => {
-  it("drops the token list but keeps the scores", async () => {
-    const { client } = fakeClient({ 24: [["t0", "t1"]] }, new Set(["t0"]));
-    const r = await collectCohort({ client, launchpad: "pump-fun", ageDays: 1, pagesPerWindow: 1, rule: DEFAULT_RULE, now: () => 0 });
+  it("drops the token list but keeps the scores", () => {
+    const r = buildResult({
+      launchpad: "pump-fun",
+      launchDate: "2026-12-06",
+      ageDays: 1,
+      source: "registry",
+      rule: DEFAULT_RULE,
+      tokens: [
+        { address: "t0", totalReserveUsd: 5000, volume24hUsd: 2000, trades24h: 50, graduated: false },
+        { address: "t1", totalReserveUsd: 0, volume24hUsd: 0, trades24h: 0, graduated: false },
+      ],
+      now: 0,
+    });
     const s = summarize(r);
     expect(s).not.toHaveProperty("tokens");
     expect(s.sampled).toBe(2);
     expect(s.survival.alive).toBe(1);
-    expect(s.launchpad).toBe("pump-fun");
   });
 });

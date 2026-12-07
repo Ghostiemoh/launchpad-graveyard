@@ -10,9 +10,8 @@
 import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { PUMP_PROGRAM, createRpc, sampleLaunches, slotForTime } from "../src/lib/chain";
 import { createClient } from "../src/lib/client";
-import { chunk, summarize, type CohortResult } from "../src/lib/collect";
-import { parseTokenMulti, type TokenMultiResponse } from "../src/lib/parse";
-import { DEFAULT_RULE, survivalRate, type TokenSnapshot } from "../src/lib/survival";
+import { buildResult, scoreTokens, summarize } from "../src/lib/collect";
+import { DEFAULT_RULE } from "../src/lib/survival";
 
 const DAY = 86_400;
 
@@ -43,43 +42,25 @@ async function main() {
   });
   log(`read ${sample.blocksRead} blocks (${sample.blocksSkipped} skipped), found ${sample.launches.length} launches`);
 
-  const tokens: TokenSnapshot[] = [];
-  for (const batch of chunk(sample.launches.map((l) => l.mint), 30)) {
-    const res = (await client.get(`/onchain/networks/solana/tokens/multi/${batch.join(",")}`, {
-      include: "top_pools",
-    })) as TokenMultiResponse;
-    tokens.push(...parseTokenMulti(res));
-  }
-  // Launches CoinGecko doesn't know about never traded: count them as dead, not missing.
-  const known = new Set(tokens.map((t) => t.address));
-  for (const l of sample.launches) {
-    if (!known.has(l.mint)) {
-      tokens.push({ address: l.mint, totalReserveUsd: 0, volume24hUsd: 0, trades24h: 0, graduated: false });
-    }
-  }
-
-  const graduated = tokens.filter((t) => t.graduated).length;
-  const result: CohortResult & { source: string; untracked: number; blocksRead: number } = {
+  const tokens = await scoreTokens(client, sample.launches.map((l) => l.mint));
+  const day = new Date(dayStart * 1000).toISOString().slice(0, 10);
+  const result = buildResult({
     launchpad: "pump-fun",
+    launchDate: day,
     ageDays,
-    collectedAt: new Date().toISOString(),
-    rule: DEFAULT_RULE,
-    survival: survivalRate(tokens, DEFAULT_RULE),
-    graduation: { count: graduated, rate: tokens.length ? graduated / tokens.length : null },
-    tokens,
     source: "chain",
-    untracked: sample.launches.length - known.size,
-    blocksRead: sample.blocksRead,
-  };
+    rule: DEFAULT_RULE,
+    tokens,
+  });
+  const graduated = result.graduation.count;
 
   const s = result.survival;
   const pct = (v: number | null) => (v === null ? "n/a" : `${(v * 100).toFixed(1)}%`);
   log(`pump-fun d${ageDays} (chain): ${s.alive}/${s.total} alive (${pct(s.rate)}, 95% CI ${pct(s.low)}..${pct(s.high)})`);
-  log(`graduated ${graduated}, unknown to CoinGecko ${result.untracked}`);
+  log(`graduated ${graduated}`);
 
   await mkdir("data/chain", { recursive: true });
-  const day = new Date(dayStart * 1000).toISOString().slice(0, 10);
-  await writeFile(`data/chain/pump-fun-${day}.json`, JSON.stringify({ ...result, launches: sample.launches }));
+  await writeFile(`data/chain/pump-fun-${day}.json`, JSON.stringify({ ...result, blocksRead: sample.blocksRead, blocksSkipped: sample.blocksSkipped, launches: sample.launches }));
   await appendFile("data/history.jsonl", JSON.stringify(summarize(result)) + "\n");
 }
 

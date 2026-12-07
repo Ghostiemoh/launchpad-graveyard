@@ -1,5 +1,5 @@
 import { megafilterParams, type Params } from "./client";
-import { cohortWindows } from "./cohort";
+import type { AgeWindow } from "./cohort";
 import { parseTokenMulti, type TokenMultiResponse } from "./parse";
 import { survivalRate, type AliveRule, type SurvivalResult, type TokenSnapshot } from "./survival";
 
@@ -23,36 +23,20 @@ export function chunk<T>(items: T[], n: number): T[][] {
 /** "solana_<mint>" -> "<mint>" */
 const mintFromId = (id: string) => id.replace(/^solana_/, "");
 
-export interface CohortResult {
-  launchpad: string;
-  ageDays: number;
-  collectedAt: string;
-  rule: AliveRule;
-  survival: SurvivalResult;
-  graduation: { count: number; rate: number | null };
-  tokens: TokenSnapshot[];
-}
-
-export interface CollectOptions {
+export interface GatherOptions {
   client: ApiClient;
   launchpad: string;
-  ageDays: number;
+  windows: AgeWindow[];
   pagesPerWindow: number;
-  rule: AliveRule;
-  now?: () => number;
 }
 
-export async function collectCohort({
-  client,
-  launchpad,
-  ageDays,
-  pagesPerWindow,
-  rule,
-  now = Date.now,
-}: CollectOptions): Promise<CohortResult> {
+/**
+ * Samples launch mints from megafilter across the given age windows.
+ * Only valid for pools under ~150h old: past that, megafilter drops dead pools.
+ */
+export async function gatherMints({ client, launchpad, windows, pagesPerWindow }: GatherOptions): Promise<string[]> {
   const mints = new Set<string>();
-
-  for (const w of cohortWindows(ageDays)) {
+  for (const w of windows) {
     for (let page = 1; page <= pagesPerWindow; page++) {
       const res = (await client.get(
         "/onchain/pools/megafilter",
@@ -65,20 +49,57 @@ export async function collectCohort({
       if (res.data.length < PAGE_SIZE) break;
     }
   }
+  return [...mints];
+}
 
+/**
+ * Scores mints through tokens/multi. A mint CoinGecko does not return has no
+ * market, so it counts as dead rather than dropping out of the denominator.
+ */
+export async function scoreTokens(client: ApiClient, mints: string[]): Promise<TokenSnapshot[]> {
   const tokens: TokenSnapshot[] = [];
-  for (const batch of chunk([...mints], BATCH_SIZE)) {
+  for (const batch of chunk(mints, BATCH_SIZE)) {
     const res = (await client.get(`/onchain/networks/solana/tokens/multi/${batch.join(",")}`, {
       include: "top_pools",
     })) as TokenMultiResponse;
     tokens.push(...parseTokenMulti(res));
   }
+  const known = new Set(tokens.map((t) => t.address));
+  for (const m of mints) {
+    if (!known.has(m)) tokens.push({ address: m, totalReserveUsd: 0, volume24hUsd: 0, trades24h: 0, graduated: false });
+  }
+  return tokens;
+}
 
+export type CohortSource = "registry" | "chain";
+
+export interface CohortResult {
+  launchpad: string;
+  launchDate: string;
+  ageDays: number;
+  source: CohortSource;
+  collectedAt: string;
+  rule: AliveRule;
+  survival: SurvivalResult;
+  graduation: { count: number; rate: number | null };
+  tokens: TokenSnapshot[];
+}
+
+export interface BuildOptions {
+  launchpad: string;
+  launchDate: string;
+  ageDays: number;
+  source: CohortSource;
+  rule: AliveRule;
+  tokens: TokenSnapshot[];
+  now?: number;
+}
+
+export function buildResult({ tokens, rule, now = Date.now(), ...meta }: BuildOptions): CohortResult {
   const graduated = tokens.filter((t) => t.graduated).length;
   return {
-    launchpad,
-    ageDays,
-    collectedAt: new Date(now()).toISOString(),
+    ...meta,
+    collectedAt: new Date(now).toISOString(),
     rule,
     survival: survivalRate(tokens, rule),
     graduation: { count: graduated, rate: tokens.length ? graduated / tokens.length : null },
