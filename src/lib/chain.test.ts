@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import createTx from "./__fixtures__/pump-create-tx.json";
 import buyTx from "./__fixtures__/pump-buy-tx.json";
-import { createRpc, findLaunches, PUMP_PROGRAM, sampleLaunches, sampleSlots, slotForTime, type Rpc, type SolBlock } from "./chain";
+import { createRpc, findLaunches, PUMP_LAUNCH_SUPPLY, PUMP_PROGRAM, revalidateLaunches, sampleLaunches, sampleSlots, slotForTime, type Rpc, type SolBlock } from "./chain";
 
 // Real pump.fun CreateV2 with a creator buy (slot 478572178).
 const CREATED_MINT = "BjQzRu63ngyPA8FrNkZLbBuimUopkbSiz3nLGbtEpump";
@@ -14,6 +14,26 @@ const block = (txs: unknown[], blockTime = 1_796_639_942): SolBlock => ({ blockT
 describe("findLaunches", () => {
   it("finds the new mint, its creator and the creator's launch buy", () => {
     expect(findLaunches(block([createTx]), PUMP_PROGRAM)).toEqual([LAUNCH]);
+  });
+
+  it("ignores an existing token bought in the same bundled create transaction", () => {
+    // Real 7 Nov case: create bundles that also bought established tokens (e.g. PUMP) were
+    // counted as launches, showing up as "survivors" with millions in liquidity.
+    const bundled = JSON.parse(JSON.stringify(createTx));
+    bundled.meta.postTokenBalances.push({
+      accountIndex: 30,
+      mint: "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn",
+      owner: CREATOR,
+      uiTokenAmount: { amount: "5000000000", decimals: 6 },
+    });
+    expect(findLaunches(block([bundled]), PUMP_PROGRAM)).toEqual([LAUNCH]);
+  });
+
+  it("requires the full launch supply to be minted in the transaction", () => {
+    expect(PUMP_LAUNCH_SUPPLY).toBe(BigInt("1000000000000000"));
+    const partial = JSON.parse(JSON.stringify(createTx));
+    partial.meta.postTokenBalances = partial.meta.postTokenBalances.filter((b: { owner: string }) => b.owner === CREATOR);
+    expect(findLaunches(block([partial]), PUMP_PROGRAM)).toEqual([]);
   });
 
   it("never reports wrapped SOL opened in the same transaction as a launch", () => {
@@ -118,6 +138,19 @@ describe("sampleLaunches", () => {
     expect(r.blocksRead).toBe(7);
     expect(r.blocksSkipped).toBe(1);
     expect(r.launches).toEqual([{ ...LAUNCH, slot: 1002, blockTime: 123 }]);
+  });
+});
+
+describe("revalidateLaunches", () => {
+  it("keeps only launches the current parser confirms in their block, one read per slot", async () => {
+    const rpc = fakeRpc({ 1002: block([createTx], 123) });
+    const saved = [
+      { ...LAUNCH, slot: 1002, blockTime: 123 },
+      { mint: "pumpCmXqMfrsAkQ5r49WcJnRayYRqmXz6ae8H7H9Dfn", creator: "x", creatorBuy: "0", slot: 1002, blockTime: 123 },
+    ];
+    const kept = await revalidateLaunches(rpc, saved, PUMP_PROGRAM);
+    expect(kept).toEqual([{ ...LAUNCH, slot: 1002, blockTime: 123 }]);
+    expect(rpc.calls).toBe(1);
   });
 });
 

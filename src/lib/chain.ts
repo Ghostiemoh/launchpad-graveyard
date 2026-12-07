@@ -10,6 +10,11 @@ export const PUMP_PROGRAM = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
 
 const CREATE_LOGS = new Set(["Program log: Instruction: Create", "Program log: Instruction: CreateV2"]);
 
+/** pump.fun mints exactly 1,000,000,000 tokens at 6 decimals on launch. */
+export const PUMP_LAUNCH_SUPPLY = BigInt("1000000000000000");
+
+const LAUNCH_SUPPLY: Record<string, bigint> = { [PUMP_PROGRAM]: PUMP_LAUNCH_SUPPLY };
+
 interface TokenBalance {
   mint: string;
   owner?: string;
@@ -86,8 +91,15 @@ export function findLaunches(block: SolBlock, program: string): LaunchFound[] {
     const creator = keyOf(tx.transaction?.message?.accountKeys?.[0]);
     const before = new Set((meta.preTokenBalances ?? []).map((b) => b.mint));
     const post = meta.postTokenBalances ?? [];
+    const minted = new Map<string, bigint>();
+    for (const b of post) minted.set(b.mint, (minted.get(b.mint) ?? BigInt(0)) + BigInt(b.uiTokenAmount?.amount ?? "0"));
+    const supply = LAUNCH_SUPPLY[program];
     for (const b of post) {
       if (before.has(b.mint) || QUOTE_MINTS.has(b.mint) || out.has(b.mint)) continue;
+      // A launch mints its whole fixed supply in this transaction (CreateV2 even shows it twice:
+      // a full-supply account plus the curve after the creator's buy). An existing token bought
+      // in the same bundle (e.g. PUMP) shows up as a "new" balance but comes nowhere near it.
+      if (supply !== undefined && (minted.get(b.mint) ?? BigInt(0)) < supply) continue;
       const buy = post
         .filter((x) => x.mint === b.mint && creator !== null && x.owner === creator)
         .reduce((sum, x) => sum + BigInt(x.uiTokenAmount?.amount ?? "0"), BigInt(0));
@@ -95,6 +107,24 @@ export function findLaunches(block: SolBlock, program: string): LaunchFound[] {
     }
   }
   return [...out.values()];
+}
+
+/**
+ * Re-checks saved launches against their blocks with the current parser, so a
+ * detection fix can be applied to data sampled before it. One block read per slot.
+ */
+export async function revalidateLaunches<L extends { mint: string; slot: number }>(
+  rpc: Pick<Rpc, "getBlock">,
+  launches: L[],
+  program: string,
+): Promise<Array<L & LaunchFound>> {
+  const slots = [...new Set(launches.map((l) => l.slot))];
+  const found = new Map<string, LaunchFound>();
+  for (const slot of slots) {
+    const b = await rpc.getBlock(slot);
+    if (b) for (const f of findLaunches(b, program)) found.set(f.mint, f);
+  }
+  return launches.filter((l) => found.has(l.mint)).map((l) => ({ ...l, ...found.get(l.mint)! }));
 }
 
 /** n evenly spaced, unique slots in [from, to). */
