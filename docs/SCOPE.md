@@ -71,8 +71,10 @@ Rule of thumb for the site: only publish a rate whose denominator came from the 
 
 The listing requires it, and judges score it. Two pieces:
 
-1. **Onchain safety check (core).** For each sampled token, read the mint account over Solana RPC with `getAccountInfo` and record whether mint and freeze authority have been revoked. This becomes a survival factor: do tokens with revoked authority live longer? It's real onchain data, it's cheap to fetch, and it adds an insight that CoinGecko data alone doesn't give.
-2. **Wallet check-in (stretch).** Connect a Solana wallet and see which of your held tokens fall in a dead cohort. Read only, so nothing gets signed.
+1. **Chain-sampled denominators (core, built).** Old cohorts come from Solana blocks, not from an index that drops dead tokens. See "Revised method" above.
+2. **~~Onchain safety check~~ (dropped 7 Dec).** We checked mint and freeze authority with `getMultipleAccounts` on 485 registry tokens across 7 launchpads (2 Dec launches). None had a live mint or freeze authority, because every launchpad revokes both at launch. A factor that never varies can't explain survival.
+3. **Creator behaviour (proposed replacement).** The create transaction names the creator (fee payer) and their launch buy. One `getTokenAccountsByOwner` call later shows whether they still hold. Split survival by "creator still holds" vs "creator sold out". Works on chain-sampled cohorts, where we already read the create transaction.
+4. **Wallet check-in (stretch).** Connect a Solana wallet and see which of your held tokens fall in a dead cohort. Read only, so nothing gets signed.
 
 ## Product
 
