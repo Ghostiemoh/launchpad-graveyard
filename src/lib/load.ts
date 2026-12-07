@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import type { BoardCohort } from "./board";
 import type { CreatorStatus } from "./creator";
+import { measureTransitions, parseFollowups, type FollowupLine, type Transition } from "./followups";
 import type { SurvivalResult } from "./survival";
 
 export interface ChainSummary {
@@ -27,6 +28,21 @@ export interface SiteReport {
   facts: string[];
   thread: string[];
   generatedAt: string;
+}
+
+/** Measured transitions from every saved cohort's follow-up records. */
+export async function loadTransitions(): Promise<Transition[]> {
+  "use cache";
+  cacheLife("max");
+  const root = join(DATA, "followups");
+  if (!existsSync(root)) return [];
+  const cohorts: Array<{ launchpad: string; lines: FollowupLine[] }> = [];
+  for (const date of await readdir(root)) {
+    for (const f of (await readdir(join(root, date))).filter((n) => n.endsWith(".jsonl"))) {
+      cohorts.push({ launchpad: f.replace(/\.jsonl$/, ""), lines: parseFollowups(await readFile(join(root, date, f), "utf8")) });
+    }
+  }
+  return measureTransitions(cohorts);
 }
 
 /** The latest daily report, if the report step has run. */

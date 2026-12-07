@@ -1,6 +1,6 @@
 import { buildBoard } from "@/lib/board";
 import { createClient } from "@/lib/client";
-import { loadSiteData } from "@/lib/load";
+import { loadSiteData, loadTransitions } from "@/lib/load";
 import { isMint } from "@/lib/odds";
 import { DEFAULT_RULE } from "@/lib/survival";
 import { assessToken } from "@/lib/wallet";
@@ -22,7 +22,7 @@ export async function GET(request: Request) {
 
   try {
     // Few retries: a person is waiting on this.
-    const token = await assessToken(createClient({ apiKey, maxRetries: 1 }), mint, rows);
+    const token = await assessToken(createClient({ apiKey, maxRetries: 1 }), mint, rows, Date.now(), await loadTransitions());
     return Response.json(
       {
         token: { ...token, odds: undefined, tracked: undefined },

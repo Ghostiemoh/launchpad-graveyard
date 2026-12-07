@@ -105,8 +105,8 @@ describe("tokenOdds", () => {
     expect(o.basis).toBe("given-alive-now");
     // Alive at day 2 (rate 0.02): day 3 = 0.01/0.02, day 5 = 0.005/0.02
     expect(o.curve).toEqual([
-      { day: 3, probability: 0.5 },
-      { day: 5, probability: 0.25 },
+      { day: 3, probability: 0.5, source: "curve" },
+      { day: 5, probability: 0.25, source: "curve" },
     ]);
   });
 
@@ -123,8 +123,8 @@ describe("tokenOdds", () => {
     };
     const o = tokenOdds({ ageDays: 3.1, alive: true }, noisy);
     expect(o.curve).toEqual([
-      { day: 4, probability: 1 },
-      { day: 5, probability: 1 },
+      { day: 4, probability: 1, source: "curve" },
+      { day: 5, probability: 1, source: "curve" },
     ]);
     expect(o.flatTail).toBe(true);
 
@@ -140,6 +140,28 @@ describe("tokenOdds", () => {
     const o = tokenOdds({ ageDays: 3.5, alive: false }, row);
     expect(o.basis).toBe("already-dead");
     expect(o.curve).toEqual([]);
+  });
+
+  it("prefers measured follow-ups of the same tokens when enough back them", () => {
+    const measured = [
+      { launchpad: "pump-fun", from: 2, to: 3, aliveAtFrom: 120, stillAlive: 60, cohorts: 3, rate: 0.5, low: 0.41, high: 0.59 },
+      // too few tokens: falls back to the curve
+      { launchpad: "pump-fun", from: 2, to: 5, aliveAtFrom: 12, stillAlive: 3, cohorts: 1, rate: 0.25, low: 0.09, high: 0.53 },
+      // other launchpad: ignored
+      { launchpad: "meteora-dbc", from: 2, to: 3, aliveAtFrom: 500, stillAlive: 5, cohorts: 3, rate: 0.01, low: 0, high: 0.02 },
+    ];
+    const o = tokenOdds({ ageDays: 2.4, alive: true }, row, measured);
+    expect(o.curve).toEqual([
+      { day: 3, probability: 0.5, source: "measured", tokens: 120 },
+      { day: 5, probability: 0.25, source: "curve" },
+    ]);
+    expect(o.measuredAny).toBe(true);
+  });
+
+  it("marks curve-only odds as such", () => {
+    const o = tokenOdds({ ageDays: 2.5, alive: true }, row, []);
+    expect(o.measuredAny).toBe(false);
+    expect(o.curve.every((c) => c.source === "curve")).toBe(true);
   });
 
   it("returns an empty curve past the oldest tracked day", () => {

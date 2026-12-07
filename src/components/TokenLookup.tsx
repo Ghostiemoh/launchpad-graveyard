@@ -162,15 +162,23 @@ function Odds({ r, odds }: { r: Result; odds: TokenOdds | null }) {
       </p>
       <ul className="flex flex-col gap-2">
         {odds.curve.map((c) => (
-          <li key={c.day} className="grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-3 text-sm">
+          <li key={c.day} className="grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-x-3 gap-y-0.5 text-sm sm:grid-cols-[4.5rem_1fr_3.5rem_9rem]">
             <span className="text-[var(--ink-2)]">Day {c.day}</span>
             <span className="h-2 overflow-hidden rounded-full bg-[var(--track)]">
               <span className="block h-full rounded-full bg-[var(--series-1)]" style={{ width: `${Math.max(1, c.probability * 100)}%` }} />
             </span>
             <span className="text-right tabular-nums text-[var(--ink-1)]">{pct(c.probability)}</span>
+            <span className="col-span-3 text-xs text-[var(--ink-3)] sm:col-span-1 sm:text-right">
+              {c.source === "measured" ? `measured on ${int(c.tokens ?? 0)} tokens` : "estimate from curve"}
+            </span>
           </li>
         ))}
       </ul>
+      {!odds.measuredAny && odds.basis === "given-alive-now" && (
+        <p className="text-xs text-[var(--ink-3)]">
+          Measured odds, from following the same tokens across runs, replace these estimates as each cohort ages.
+        </p>
+      )}
       {odds.flatTail && (
         <p className="text-xs text-[var(--ink-2)]">
           In today&apos;s data the {pad} curve stops falling after day {reached}: the few tokens alive this long mostly stay alive. Each

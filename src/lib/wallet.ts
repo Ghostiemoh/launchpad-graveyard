@@ -5,6 +5,7 @@ import type { BoardRow } from "./board";
 import { chunk, type ApiClient } from "./collect";
 import { LAUNCHPADS } from "./launchpads";
 import { parseTokenPools, tokenOdds, type TokenOdds, type TokenPoolsResponse } from "./odds";
+import type { Transition } from "./followups";
 import { DEFAULT_RULE, isAlive, type TokenSnapshot } from "./survival";
 
 const DAY_MS = 86_400_000;
@@ -52,7 +53,13 @@ export interface TokenAssessment {
   odds: TokenOdds | null;
 }
 
-export async function assessToken(client: ApiClient, mint: string, rows: BoardRow[], now = Date.now()): Promise<TokenAssessment> {
+export async function assessToken(
+  client: ApiClient,
+  mint: string,
+  rows: BoardRow[],
+  now = Date.now(),
+  transitions: Transition[] = [],
+): Promise<TokenAssessment> {
   const res = (await client.get(`/onchain/networks/solana/tokens/${mint}/pools`, {
     include: "dex,base_token",
   })) as TokenPoolsResponse;
@@ -71,7 +78,7 @@ export async function assessToken(client: ApiClient, mint: string, rows: BoardRo
     status,
     tracked: row !== null,
     // A too-new token still gets the launchpad's curve from launch.
-    odds: row && ageDays !== null ? tokenOdds({ ageDays, alive: status !== "dead" }, row) : null,
+    odds: row && ageDays !== null ? tokenOdds({ ageDays, alive: status !== "dead" }, row, transitions) : null,
   };
 }
 
@@ -98,12 +105,14 @@ export async function assessWallet({
   holdings,
   rows,
   now = Date.now(),
+  transitions = [],
 }: {
   client: ApiClient;
   owner: string;
   holdings: Holding[];
   rows: BoardRow[];
   now?: number;
+  transitions?: Transition[];
 }): Promise<WalletAssessment> {
   // 1. Batch: which holdings are launchpad tokens, and their prices.
   const info = new Map<string, { price: number | null; launchpad: boolean }>();
@@ -130,7 +139,7 @@ export async function assessWallet({
   const tokens: WalletToken[] = [];
   for (const c of candidates.slice(0, WALLET_TOKEN_CAP)) {
     try {
-      tokens.push({ ...(await assessToken(client, c.mint, rows, now)), uiAmount: c.uiAmount, valueUsd: c.valueUsd });
+      tokens.push({ ...(await assessToken(client, c.mint, rows, now, transitions)), uiAmount: c.uiAmount, valueUsd: c.valueUsd });
     } catch {
       // A token CoinGecko can't describe is skipped rather than failing the whole wallet.
     }

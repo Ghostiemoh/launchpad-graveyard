@@ -3,6 +3,7 @@
  * now, and its odds of still being alive later, from its launchpad's curve.
  */
 import type { BoardRow } from "./board";
+import type { Transition } from "./followups";
 import { LAUNCHPADS } from "./launchpads";
 import type { TokenSnapshot } from "./survival";
 
@@ -74,12 +75,25 @@ export function parseTokenPools(mint: string, res: TokenPoolsResponse): TokenInf
 
 export type OddsBasis = "from-launch" | "given-alive-now" | "already-dead";
 
+export interface OddsPoint {
+  day: number;
+  probability: number;
+  /** "measured": same tokens followed over time. "curve": estimated from the launchpad curve. */
+  source: "measured" | "curve";
+  /** Tokens behind a measured point. */
+  tokens?: number;
+}
+
 export interface TokenOdds {
   basis: OddsBasis;
-  curve: Array<{ day: number; probability: number }>;
+  curve: OddsPoint[];
   /** Today's curve doesn't fall after this token's age, so the odds can't separate later days. */
   flatTail: boolean;
+  measuredAny: boolean;
 }
+
+/** Tokens a measured transition needs before it replaces the curve estimate. */
+export const MIN_MEASURED = 30;
 
 /**
  * Odds of being alive at each later tracked day. The curve is forced to be
@@ -88,8 +102,12 @@ export interface TokenOdds {
  * Under a day old: the curve itself. Older and alive: conditional on surviving
  * so far, curve(T) / curve(age). Dead now: no odds.
  */
-export function tokenOdds({ ageDays, alive }: { ageDays: number; alive: boolean }, row: BoardRow): TokenOdds {
-  if (!alive) return { basis: "already-dead", curve: [], flatTail: false };
+export function tokenOdds(
+  { ageDays, alive }: { ageDays: number; alive: boolean },
+  row: BoardRow,
+  transitions: Transition[] = [],
+): TokenOdds {
+  if (!alive) return { basis: "already-dead", curve: [], flatTail: false, measuredAny: false };
 
   let floor = Infinity;
   const monotone = row.points.map((p) => {
@@ -99,11 +117,27 @@ export function tokenOdds({ ageDays, alive }: { ageDays: number; alive: boolean 
   const later = monotone.filter((p) => p.day > ageDays);
 
   if (ageDays < 1) {
-    return { basis: "from-launch", curve: later.map((p) => ({ day: p.day, probability: p.rate })), flatTail: false };
+    return {
+      basis: "from-launch",
+      curve: later.map((p) => ({ day: p.day, probability: p.rate, source: "curve" as const })),
+      flatTail: false,
+      measuredAny: false,
+    };
   }
 
   const reached = monotone.filter((p) => p.day <= ageDays);
   const base = reached[reached.length - 1]?.rate ?? 0;
-  const curve = later.map((p) => ({ day: p.day, probability: base > 0 ? Math.min(1, p.rate / base) : p.rate }));
-  return { basis: "given-alive-now", curve, flatTail: curve.length > 0 && curve.every((c) => c.probability >= 1) };
+  const from = Math.floor(ageDays);
+  const curve: OddsPoint[] = later.map((p) => {
+    const m = transitions.find((t) => t.launchpad === row.launchpad && t.from === from && t.to === p.day);
+    if (m && m.aliveAtFrom >= MIN_MEASURED) return { day: p.day, probability: m.rate, source: "measured", tokens: m.aliveAtFrom };
+    return { day: p.day, probability: base > 0 ? Math.min(1, p.rate / base) : p.rate, source: "curve" };
+  });
+  const curveOnly = curve.filter((c) => c.source === "curve");
+  return {
+    basis: "given-alive-now",
+    curve,
+    flatTail: curveOnly.length > 0 && curveOnly.length === curve.length && curve.every((c) => c.probability >= 1),
+    measuredAny: curve.some((c) => c.source === "measured"),
+  };
 }

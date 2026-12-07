@@ -1,7 +1,7 @@
 import { buildBoard } from "@/lib/board";
 import { createRpc } from "@/lib/chain";
 import { createClient } from "@/lib/client";
-import { loadSiteData } from "@/lib/load";
+import { loadSiteData, loadTransitions } from "@/lib/load";
 import { isMint } from "@/lib/odds";
 import { DEFAULT_RULE } from "@/lib/survival";
 import { assessWallet } from "@/lib/wallet";
@@ -30,7 +30,13 @@ export async function GET(request: Request) {
   const rows = buildBoard(cohorts).rows;
 
   try {
-    const wallet = await assessWallet({ client: createClient({ apiKey, maxRetries: 1 }), owner, holdings, rows });
+    const wallet = await assessWallet({
+      client: createClient({ apiKey, maxRetries: 1 }),
+      owner,
+      holdings,
+      rows,
+      transitions: await loadTransitions(),
+    });
     return Response.json({ ...wallet, rule: DEFAULT_RULE }, { headers: CACHE });
   } catch {
     return fail(502, "CoinGecko didn't answer. Try again in a minute.");
