@@ -4,6 +4,7 @@
  * pools after about a week, but the chain keeps every launch.
  */
 import { createLimiter } from "./limiter";
+import { parseHoldings, type Holding } from "./wallet";
 
 export const PUMP_PROGRAM = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P";
 
@@ -207,7 +208,15 @@ export interface RpcOptions {
 }
 
 /** JSON-RPC client. Skipped or unavailable slots come back as null. Retries 429, 5xx and dropped connections. */
-export function createRpc(url: string, opts: RpcOptions = {}): Rpc & { tokenBalance(owner: string, mint: string): Promise<string> } {
+const TOKEN_PROGRAMS = ["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"];
+
+export interface FullRpc extends Rpc {
+  tokenBalance(owner: string, mint: string): Promise<string>;
+  /** Non-zero balances across classic SPL and Token-2022 accounts. */
+  getHoldings(owner: string): Promise<Holding[]>;
+}
+
+export function createRpc(url: string, opts: RpcOptions = {}): FullRpc {
   const {
     perMinute = 100,
     maxRetries = 6,
@@ -266,6 +275,19 @@ export function createRpc(url: string, opts: RpcOptions = {}): Rpc & { tokenBala
         BigInt(0),
       );
       return total.toString();
+    },
+    getHoldings: async (owner) => {
+      const responses = [];
+      for (const programId of TOKEN_PROGRAMS) {
+        responses.push(
+          (await call<Parameters<typeof parseHoldings>[0][number]>("getTokenAccountsByOwner", [
+            owner,
+            { programId },
+            { encoding: "jsonParsed" },
+          ])) ?? { value: [] },
+        );
+      }
+      return parseHoldings(responses);
     },
   };
 }

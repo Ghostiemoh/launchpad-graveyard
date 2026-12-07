@@ -202,6 +202,28 @@ describe("createRpc", () => {
     await expect(rpc.tokenBalance("Dev", "Mint")).resolves.toBe("0");
   });
 
+  it("reads wallet holdings from both token programs", async () => {
+    const programs: string[] = [];
+    const accounts = async (_url: string, init: { body: string }) => {
+      const body = JSON.parse(init.body);
+      programs.push(body.params[1].programId);
+      const mint = body.params[1].programId.startsWith("Tokenz") ? "T22" : "Classic";
+      return {
+        ok: true,
+        status: 200,
+        json: async () => ({
+          result: { value: [{ account: { data: { parsed: { info: { mint, tokenAmount: { amount: "5", uiAmount: 5 } } } } } }] },
+        }),
+      };
+    };
+    const rpc = createRpc("http://rpc", { fetch: accounts, sleep: async () => {}, perMinute: 1_000 });
+    await expect(rpc.getHoldings("Owner")).resolves.toEqual([
+      { mint: "Classic", uiAmount: 5 },
+      { mint: "T22", uiAmount: 5 },
+    ]);
+    expect(programs).toEqual(["TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"]);
+  });
+
   it("returns null for skipped slots", async () => {
     const skipped = async () => ({ ok: true, status: 200, json: async () => ({ error: { code: -32007, message: "skipped" } }) });
     const rpc = createRpc("http://rpc", { fetch: skipped, sleep: async () => {}, perMinute: 1_000 });

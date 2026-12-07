@@ -15,6 +15,7 @@ interface Result {
     launchedAt: string | null;
     ageDays: number | null;
     alive: boolean;
+    status: "alive" | "dead" | "too-new";
     snapshot: TokenSnapshot;
   };
   rule: AliveRule;
@@ -116,9 +117,13 @@ function ResultCard({ r }: { r: Result }) {
             {s.graduated && " · graduated"}
           </p>
         </div>
-        <p className={`flex items-center gap-2 font-medium ${token.alive ? "text-[var(--good)]" : "text-[var(--critical)]"}`}>
-          <span aria-hidden>{token.alive ? "●" : "○"}</span>
-          {token.alive ? "Alive" : "Dead"}
+        <p
+          className={`flex items-center gap-2 font-medium ${
+            token.status === "alive" ? "text-[var(--good)]" : token.status === "dead" ? "text-[var(--critical)]" : "text-[var(--ink-2)]"
+          }`}
+        >
+          <span aria-hidden>{token.status === "alive" ? "●" : token.status === "dead" ? "○" : "◐"}</span>
+          {token.status === "alive" ? "Alive" : token.status === "dead" ? "Dead" : "Too new to call"}
         </p>
       </div>
 

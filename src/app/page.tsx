@@ -1,6 +1,7 @@
 import { EmbedCode } from "@/components/EmbedCode";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { TokenLookup } from "@/components/TokenLookup";
+import { WalletCheck } from "@/components/WalletCheck";
 import { seriesVar } from "@/lib/series";
 import { buildBoard } from "@/lib/board";
 import { CREATOR_STATUSES, type CreatorStatus } from "@/lib/creator";
@@ -68,6 +69,14 @@ export default async function Home() {
           <p className="text-[var(--ink-2)]">No cohorts scored yet. Run the collector to fill this page.</p>
         </Card>
       )}
+
+      <Card>
+        <h2 className="text-xl font-semibold text-[var(--ink-1)]">Check your wallet</h2>
+        <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
+          See every launchpad token you hold, which are already dead, how much value sits in them, and the odds for the rest.
+        </p>
+        <WalletCheck />
+      </Card>
 
       <Card>
         <h2 className="text-xl font-semibold text-[var(--ink-1)]">Check a token</h2>
