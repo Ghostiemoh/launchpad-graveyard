@@ -36,6 +36,11 @@ jobs:
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
 
+      - name: Daily report
+        run: npm run report
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+
       - name: Commit data
         run: |
           git config user.name "launchpad-graveyard-bot"

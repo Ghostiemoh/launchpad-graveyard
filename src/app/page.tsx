@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EmbedCode } from "@/components/EmbedCode";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { TokenLookup } from "@/components/TokenLookup";
@@ -45,9 +46,12 @@ export default async function Home() {
           {DEFAULT_RULE.minTrades24h} trades and ${int(DEFAULT_RULE.minVolume24hUsd)} of volume in the past 24 hours, and $
           {int(DEFAULT_RULE.minLiquidityUsd)} of liquidity.
         </p>
-        {board.updatedAt && (
-          <p className="text-sm text-[var(--ink-2)]">Updated {new Date(board.updatedAt).toUTCString().replace(" GMT", " UTC")}</p>
-        )}
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-[var(--ink-2)]">
+          {board.updatedAt && <p>Updated {new Date(board.updatedAt).toUTCString().replace(" GMT", " UTC")}</p>}
+          <Link href="/report" className="cursor-pointer text-[var(--ink-1)] underline underline-offset-4">
+            Today&apos;s report and thread →
+          </Link>
+        </div>
       </header>
 
       {board.headline ? (

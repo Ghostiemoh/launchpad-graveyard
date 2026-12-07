@@ -13,6 +13,7 @@ const HUE: Record<string, string> = {
   "meteora-dbc": "#e76624",
   "raydium-launchlab": "#00a888",
   "bags-fm": "#d28e05",
+  "letsbonk-fun": "#e24d8b",
 };
 
 export default async function Image() {

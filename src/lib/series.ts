@@ -4,6 +4,7 @@ const SLOT: Record<string, number> = {
   "meteora-dbc": 2,
   "raydium-launchlab": 3,
   "bags-fm": 4,
+  "letsbonk-fun": 5,
 };
 
-export const seriesVar = (launchpad: string) => `var(--series-${SLOT[launchpad] ?? 4})`;
+export const seriesVar = (launchpad: string) => `var(--series-${SLOT[launchpad] ?? 6})`;

@@ -21,6 +21,23 @@ export interface SiteData {
 
 const DATA = join(process.cwd(), "data");
 
+export interface SiteReport {
+  launchDate: string;
+  headline: string;
+  facts: string[];
+  thread: string[];
+  generatedAt: string;
+}
+
+/** The latest daily report, if the report step has run. */
+export async function loadReport(): Promise<SiteReport | null> {
+  "use cache";
+  cacheLife("max");
+  const file = join(DATA, "report.json");
+  if (!existsSync(file)) return null;
+  return JSON.parse(await readFile(file, "utf8")) as SiteReport;
+}
+
 /** Reads collector output at build time. Missing files mean "no data yet", not an error. */
 export async function loadSiteData(): Promise<SiteData> {
   "use cache";

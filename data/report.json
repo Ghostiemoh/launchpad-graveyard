@@ -1,0 +1,17 @@
+{
+  "launchDate": "2026-12-06",
+  "headline": "83% of Pump.fun tokens launched on 6 Dec had no real market a day later.",
+  "facts": [
+    "Pump.fun launched 35,855 tokens on 6 Dec, 5% more than the day before.",
+    "Best day-1 survival: Raydium LaunchLab, 44%. Worst: Meteora DBC, 4.6%.",
+    "1.8% of Pump.fun's 6 Dec launches have already graduated.",
+    "By day 5, 0.12% of Pump.fun's 2 Dec launches are still alive."
+  ],
+  "thread": [
+    "83% of Pump.fun tokens launched on 6 Dec had no real market a day later.\n\nLaunchpad Graveyard daily, 6 Dec.",
+    "Pump.fun launched 35,855 tokens on 6 Dec, 5% more than the day before.\n\nBest day-1 survival: Raydium LaunchLab, 44%. Worst: Meteora DBC, 4.6%.\n\n1.8% of Pump.fun's 6 Dec launches have already graduated.\n\nBy day 5, 0.12% of Pump.fun's 2 Dec launches are still alive.",
+    "Check your own wallet's graveyard: https://github.com/Ghostiemoh/launchpad-graveyard\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count."
+  ],
+  "markdown": "# Launchpad Graveyard daily: 6 Dec\n\n**83% of Pump.fun tokens launched on 6 Dec had no real market a day later.**\n\n- Pump.fun launched 35,855 tokens on 6 Dec, 5% more than the day before.\n- Best day-1 survival: Raydium LaunchLab, 44%. Worst: Meteora DBC, 4.6%.\n- 1.8% of Pump.fun's 6 Dec launches have already graduated.\n- By day 5, 0.12% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
+  "generatedAt": "2026-12-07T14:38:50.644Z"
+}
