@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { getWallets } from "@wallet-standard/app";
 import type { Wallet } from "@wallet-standard/base";
 import { StandardConnect, type StandardConnectFeature } from "@wallet-standard/features";
+import { AnimatedHeight, StaggerRow } from "@/components/motion";
 import { int, pct } from "@/lib/format";
 import type { WalletAssessment, WalletToken } from "@/lib/wallet";
 
@@ -143,11 +144,13 @@ export function WalletCheck() {
       </form>
       <p className="text-xs text-[var(--ink-3)]">Read-only. Connecting only shares your public address; nothing is ever signed.</p>
 
-      <div aria-live="polite">
-        {state.status === "loading" && <p className="text-sm text-[var(--ink-2)]">Reading holdings from Solana and scoring them…</p>}
-        {state.status === "error" && <p className="text-sm text-[var(--critical)]">{state.message}</p>}
-        {state.status === "done" && <WalletResult w={state.wallet} origin={origin} />}
-      </div>
+      <AnimatedHeight>
+        <div aria-live="polite">
+          {state.status === "loading" && <p className="text-sm text-[var(--ink-2)]">Reading holdings from Solana and scoring them…</p>}
+          {state.status === "error" && <p className="text-sm text-[var(--critical)]">{state.message}</p>}
+          {state.status === "done" && <WalletResult key={state.wallet.owner} w={state.wallet} origin={origin} />}
+        </div>
+      </AnimatedHeight>
     </div>
   );
 }
@@ -190,8 +193,10 @@ function WalletResult({ w, origin }: { w: WalletAssessment; origin: string }) {
       </div>
 
       <ul className="flex flex-col divide-y divide-[var(--hairline)]">
-        {w.tokens.map((t) => (
-          <TokenRow key={t.mint} t={t} />
+        {w.tokens.map((t, i) => (
+          <StaggerRow key={t.mint} index={i}>
+            <TokenRow t={t} />
+          </StaggerRow>
         ))}
       </ul>
       <p className="text-xs text-[var(--ink-3)]">Analytics, not investment advice. Data from CoinGecko and Solana, refreshed every 5 minutes.</p>
@@ -203,7 +208,7 @@ function TokenRow({ t }: { t: WalletToken }) {
   const st = STATUS[t.status];
   const next = t.odds?.curve[0];
   return (
-    <li className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 text-sm sm:grid-cols-[1fr_7rem_6rem_9rem]">
+    <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 text-sm sm:grid-cols-[1fr_7rem_6rem_9rem]">
       <div className="min-w-0">
         <p className="truncate font-medium text-[var(--ink-1)]">{t.symbol ?? t.name ?? `${t.mint.slice(0, 6)}…`}</p>
         <p className="truncate text-xs text-[var(--ink-2)]">
@@ -217,6 +222,6 @@ function TokenRow({ t }: { t: WalletToken }) {
       </p>
       <p className="tabular-nums text-[var(--ink-1)] sm:text-right">{t.valueUsd === null ? "no price" : money(t.valueUsd)}</p>
       <p className="text-right text-xs text-[var(--ink-2)]">{next ? `${pct(next.probability)} alive at day ${next.day}` : ""}</p>
-    </li>
+    </div>
   );
 }

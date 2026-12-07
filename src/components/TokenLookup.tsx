@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { AnimatedHeight } from "@/components/motion";
 import { int, pct } from "@/lib/format";
 import type { TokenOdds } from "@/lib/odds";
 import type { AliveRule, TokenSnapshot } from "@/lib/survival";
@@ -93,10 +94,12 @@ export function TokenLookup() {
         </button>
       </form>
 
-      <div aria-live="polite">
-        {state.status === "error" && <p className="text-sm text-[var(--critical)]">{state.message}</p>}
-        {state.status === "done" && <ResultCard r={state.result} />}
-      </div>
+      <AnimatedHeight>
+        <div aria-live="polite">
+          {state.status === "error" && <p className="text-sm text-[var(--critical)]">{state.message}</p>}
+          {state.status === "done" && <ResultCard key={state.result.token.mint} r={state.result} />}
+        </div>
+      </AnimatedHeight>
     </div>
   );
 }

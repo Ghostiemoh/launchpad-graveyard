@@ -1,13 +1,30 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { motion, useInView } from "framer-motion";
+import { useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { DrawPath } from "@/components/motion";
 import type { BoardRow, CurvePoint } from "@/lib/board";
 import { int, pct, shortDate } from "@/lib/format";
 import { seriesVar } from "@/lib/series";
 
-const W = 760;
 const H = 380;
-const M = { top: 24, right: 150, bottom: 44, left: 56 };
+const WIDE = { W: 760, M: { top: 24, right: 150, bottom: 44, left: 56 } };
+// Phones: a narrower canvas so text stays legible; the legend names the lines instead of end labels.
+const NARROW = { W: 440, M: { top: 20, right: 18, bottom: 44, left: 48 } };
+const LINE = { stagger: 0.12, drawSeconds: 0.9 };
+
+const NARROW_QUERY = "(max-width: 640px)";
+function subscribeNarrow(onChange: () => void) {
+  const mq = window.matchMedia(NARROW_QUERY);
+  mq.addEventListener("change", onChange);
+  return () => mq.removeEventListener("change", onChange);
+}
+const useNarrow = () =>
+  useSyncExternalStore(
+    subscribeNarrow,
+    () => window.matchMedia(NARROW_QUERY).matches,
+    () => false,
+  );
 const FLOOR = 0.0005; // 0.05%: zero rates sit on the floor, drawn hollow
 const Y_TICKS = [0.001, 0.01, 0.1, 1];
 const X_TICKS = [1, 2, 3, 5, 7, 14, 30];
@@ -21,6 +38,10 @@ interface Hover {
 
 export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
   const [hover, setHover] = useState<Hover | null>(null);
+  const narrow = useNarrow();
+  const { W, M } = narrow ? NARROW : WIDE;
+  const svgRef = useRef<SVGSVGElement>(null);
+  const inView = useInView(svgRef, { once: true, margin: "-10% 0px" });
 
   const maxAge = Math.max(7, ...rows.flatMap((r) => r.points.map((p) => p.ageDays)));
   const innerW = W - M.left - M.right;
@@ -44,7 +65,7 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
     for (let i = 1; i < raw.length; i++) raw[i].y = Math.max(raw[i].y, raw[i - 1].y + 16);
     return raw;
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, maxAge]);
+  }, [rows, maxAge, narrow]);
 
   const show = (row: BoardRow, p: CurvePoint) => setHover({ row, p, x: x(p.ageDays), y: y(p.rate) });
 
@@ -64,6 +85,7 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
       </ul>
 
       <svg
+        ref={svgRef}
         viewBox={`0 0 ${W} ${H}`}
         className="h-auto w-full overflow-visible"
         role="img"
@@ -80,7 +102,13 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
         ))}
         <line x1={M.left} x2={M.left + innerW} y1={M.top + innerH} y2={M.top + innerH} stroke="var(--axis)" />
         {X_TICKS.filter((t) => t <= maxAge).map((t) => (
-          <text key={t} x={x(t)} y={M.top + innerH + 20} textAnchor="middle" className="fill-[var(--ink-2)] text-[12px] tabular-nums">
+          <text
+            key={t}
+            x={x(t)}
+            y={M.top + innerH + 20}
+            textAnchor="middle"
+            className="fill-[var(--ink-2)] text-[12px] tabular-nums"
+          >
             {t}
           </text>
         ))}
@@ -88,29 +116,29 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
           Days since launch (log scale)
         </text>
 
-        {hover && (
-          <line x1={hover.x} x2={hover.x} y1={M.top} y2={M.top + innerH} stroke="var(--axis)" strokeDasharray="3 3" />
-        )}
+        {hover && <line x1={hover.x} x2={hover.x} y1={M.top} y2={M.top + innerH} stroke="var(--axis)" strokeDasharray="3 3" />}
 
-        {rows.map((r) => (
+        {rows.map((r, ri) => (
           <g key={r.launchpad}>
-            <polyline
-              fill="none"
+            <DrawPath
+              d={r.points.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.ageDays)},${y(p.rate)}`).join(" ")}
               stroke={seriesVar(r.launchpad)}
-              strokeWidth={2}
-              strokeLinejoin="round"
-              strokeLinecap="round"
-              points={r.points.map((p) => `${x(p.ageDays)},${y(p.rate)}`).join(" ")}
+              delay={ri * LINE.stagger}
             />
-            {r.points.map((p) => {
+            {r.points.map((p, pi) => {
               const zero = p.rate === 0;
               const active = hover?.row.launchpad === r.launchpad && hover.p.ageDays === p.ageDays;
+              // Each point pops as its line reaches it.
+              const reach = ri * LINE.stagger + (LINE.drawSeconds * pi) / Math.max(1, r.points.length - 1);
               return (
                 <g key={p.ageDays}>
-                  <circle
+                  <motion.circle
                     cx={x(p.ageDays)}
                     cy={y(p.rate)}
-                    r={active ? 6 : 4.5}
+                    style={{ transformBox: "fill-box", transformOrigin: "center" }}
+                    initial={{ scale: 0 }}
+                    animate={{ scale: inView ? 1 : 0, r: active ? 6 : 4.5 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 22, delay: inView && !hover ? reach : 0 }}
                     fill={zero ? "var(--surface)" : seriesVar(r.launchpad)}
                     stroke={zero ? seriesVar(r.launchpad) : "var(--surface)"}
                     strokeWidth={2}
@@ -134,14 +162,15 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
           </g>
         ))}
 
-        {labels.map(({ row, y: ly }) => {
-          const last = row.points[row.points.length - 1];
-          return (
-            <text key={row.launchpad} x={x(last.ageDays) + 12} y={ly} dy="0.32em" className="fill-[var(--ink-1)] text-[13px]">
-              {row.name} · {pct(last.rate)}
-            </text>
-          );
-        })}
+        {!narrow &&
+          labels.map(({ row, y: ly }) => {
+            const last = row.points[row.points.length - 1];
+            return (
+              <text key={row.launchpad} x={x(last.ageDays) + 12} y={ly} dy="0.32em" className="fill-[var(--ink-1)] text-[13px]">
+                {row.name} · {pct(last.rate)}
+              </text>
+            );
+          })}
       </svg>
 
       {hover && (
@@ -164,7 +193,9 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
             Launched {shortDate(hover.p.launchDate)} · {int(hover.p.sampled)} sampled
             {hover.p.population > hover.p.sampled ? ` of ${int(hover.p.population)}` : ""}
           </div>
-          <div className="text-[var(--ink-2)]">{hover.p.source === "chain" ? "Sampled from Solana blocks" : "Registry cohort"}</div>
+          <div className="text-[var(--ink-2)]">
+            {hover.p.source === "chain" ? "Sampled from Solana blocks" : "Registry cohort"}
+          </div>
         </div>
       )}
     </figure>
