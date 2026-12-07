@@ -1,3 +1,4 @@
+import { EmbedCode } from "@/components/EmbedCode";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { seriesVar } from "@/lib/series";
 import { buildBoard } from "@/lib/board";
@@ -159,6 +160,16 @@ export default async function Home() {
               );
             })}
           </ul>
+        </Card>
+      )}
+
+      {board.rows.length > 0 && (
+        <Card>
+          <h2 className="text-xl font-semibold text-[var(--ink-1)]">Embed this chart</h2>
+          <p className="mb-4 mt-1 text-sm text-[var(--ink-2)]">
+            For newsletters and blogs. The embed is rebuilt with every data run, so it stays current after you publish.
+          </p>
+          <EmbedCode />
         </Card>
       )}
 
