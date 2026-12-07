@@ -1,5 +1,6 @@
 import { EmbedCode } from "@/components/EmbedCode";
 import { SurvivalChart } from "@/components/SurvivalChart";
+import { TokenLookup } from "@/components/TokenLookup";
 import { seriesVar } from "@/lib/series";
 import { buildBoard } from "@/lib/board";
 import { CREATOR_STATUSES, type CreatorStatus } from "@/lib/creator";
@@ -67,6 +68,14 @@ export default async function Home() {
           <p className="text-[var(--ink-2)]">No cohorts scored yet. Run the collector to fill this page.</p>
         </Card>
       )}
+
+      <Card>
+        <h2 className="text-xl font-semibold text-[var(--ink-1)]">Check a token</h2>
+        <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
+          Paste a token address to see where it launched, whether it counts as alive right now, and the odds it is still alive later.
+        </p>
+        <TokenLookup />
+      </Card>
 
       {board.rows.length > 0 && (
         <Card>
