@@ -15,12 +15,14 @@ import { join } from "node:path";
 import { createClient } from "../src/lib/client";
 import { buildResult, scoreTokens, summarize, type CohortResult } from "../src/lib/collect";
 import { parseList } from "../src/lib/env";
+import { followupLine } from "../src/lib/followups";
 import { LAUNCHPADS } from "../src/lib/launchpads";
 import { cohortAgeDays, launchDatesToRegister, utcDayWindows } from "../src/lib/registry";
 import { gatherHours, weightedSurvival, type HourStratum, type WeightedSurvival } from "../src/lib/strata";
 import { DEFAULT_RULE } from "../src/lib/survival";
 
 const REGISTRY = "data/registry";
+const FOLLOWUPS = "data/followups";
 const MAX_TRACK_DAYS = 31;
 
 interface RegistryFile {
@@ -83,6 +85,13 @@ async function main() {
       });
       const weighted = entry.hours ? weightedSurvival(entry.hours, tokens, DEFAULT_RULE) : undefined;
       results.push({ ...r, weighted });
+
+      // Follow-up: which of this cohort's tokens are alive at this age (for measured transitions).
+      await mkdir(join(FOLLOWUPS, date), { recursive: true });
+      await appendFile(
+        join(FOLLOWUPS, date, `${entry.launchpad}.jsonl`),
+        JSON.stringify(followupLine(tokens, DEFAULT_RULE, r.collectedAt, ageDays)) + "\n",
+      );
       const pct = (v: number | null | undefined) => (v === null || v === undefined ? "n/a" : `${(v * 100).toFixed(1)}%`);
       log(
         `${entry.launchpad} ${date} (d${ageDays}): ${r.survival.alive}/${r.survival.total} alive (${pct(r.survival.rate)})` +

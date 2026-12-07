@@ -41,7 +41,7 @@ export interface SurvivalResult {
 const Z_95 = 1.959964;
 
 /** Wilson score interval: stays inside [0, 1] and behaves at 0% and 100%. */
-function wilson(successes: number, n: number): { low: number; high: number } {
+export function wilson(successes: number, n: number): { low: number; high: number } {
   const p = successes / n;
   const z2 = Z_95 * Z_95;
   const denom = 1 + z2 / n;
