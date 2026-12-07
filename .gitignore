@@ -43,3 +43,6 @@ next-env.d.ts
 
 # local tooling
 .claude/
+
+# chain sampling checkpoints (local only)
+data/chain/.progress-*.json
