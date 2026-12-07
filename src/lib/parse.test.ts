@@ -57,6 +57,63 @@ describe("parseTokenMulti", () => {
     expect(b.graduated).toBe(true);
   });
 
+  it("falls back to summed top-pool liquidity and volume when token totals are null", () => {
+    // Real case (bags-fm, 7 Dec 2026): fresh tokens come back with null totals
+    // while their pools carry the numbers.
+    const res = {
+      data: [
+        {
+          id: "solana_TokC",
+          type: "token",
+          attributes: {
+            address: "TokC",
+            total_reserve_in_usd: null,
+            volume_usd: { h24: null },
+            launchpad_details: { completed: false },
+          },
+          relationships: {
+            top_pools: { data: [{ id: "solana_PC1", type: "pool" }, { id: "solana_PC2", type: "pool" }] },
+          },
+        },
+      ],
+      included: [
+        {
+          id: "solana_PC1",
+          type: "pool",
+          attributes: { reserve_in_usd: "1199790.24", volume_usd: { h24: "648.67" }, transactions: { h24: { buys: 67, sells: 21 } } },
+        },
+        {
+          id: "solana_PC2",
+          type: "pool",
+          attributes: { reserve_in_usd: "100", volume_usd: { h24: "1.33" }, transactions: { h24: { buys: 1, sells: 0 } } },
+        },
+      ],
+    };
+    const [c] = parseTokenMulti(res);
+    expect(c.totalReserveUsd).toBeCloseTo(1199890.24, 2);
+    expect(c.volume24hUsd).toBeCloseTo(650, 2);
+    expect(c.trades24h).toBe(89);
+  });
+
+  it("prefers token totals over pool sums when both exist", () => {
+    const res = {
+      data: [
+        {
+          id: "solana_TokD",
+          type: "token",
+          attributes: { address: "TokD", total_reserve_in_usd: "5000", volume_usd: { h24: "900" } },
+          relationships: { top_pools: { data: [{ id: "solana_PD", type: "pool" }] } },
+        },
+      ],
+      included: [
+        { id: "solana_PD", type: "pool", attributes: { reserve_in_usd: "10", volume_usd: { h24: "1" } } },
+      ],
+    };
+    const [d] = parseTokenMulti(res);
+    expect(d.totalReserveUsd).toBe(5000);
+    expect(d.volume24hUsd).toBe(900);
+  });
+
   it("returns an empty list for an empty response", () => {
     expect(parseTokenMulti({ data: [] })).toEqual([]);
   });
