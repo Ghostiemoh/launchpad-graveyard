@@ -44,9 +44,17 @@ export function createClient({
 
     for (let attempt = 0; ; attempt++) {
       await acquire();
-      const res = await fetchFn(url, {
-        headers: { accept: "application/json", "x-cg-pro-api-key": apiKey },
-      });
+      let res: FetchResponse;
+      try {
+        res = await fetchFn(url, {
+          headers: { accept: "application/json", "x-cg-pro-api-key": apiKey },
+        });
+      } catch (err) {
+        // Dropped connection or DNS hiccup: retry like a 5xx.
+        if (attempt >= maxRetries) throw err;
+        await sleep(1_000 * 2 ** attempt);
+        continue;
+      }
       if (res.ok) return (await res.json()) as T;
 
       const retryable = res.status === 429 || res.status >= 500;

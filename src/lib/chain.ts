@@ -105,54 +105,102 @@ export interface Launch {
   blockTime: number | null;
 }
 
+export interface SampleState {
+  doneSlots: number[];
+  launches: Launch[];
+  blocksRead: number;
+  blocksSkipped: number;
+}
+
 export interface SampleOptions {
   fromSlot: number;
   toSlot: number;
   blocks: number;
   program: string;
   onBlock?: (done: number, total: number) => void;
+  /** Progress saved by an earlier, interrupted run. */
+  resume?: SampleState;
+  checkpointEvery?: number;
+  onCheckpoint?: (state: SampleState) => void | Promise<void>;
 }
 
-export async function sampleLaunches(rpc: Rpc, o: SampleOptions) {
+export async function sampleLaunches(rpc: Rpc, o: SampleOptions): Promise<SampleState> {
   const slots = sampleSlots(o.fromSlot, o.toSlot, o.blocks);
-  const seen = new Set<string>();
-  const launches: Launch[] = [];
-  let blocksRead = 0;
-  let blocksSkipped = 0;
+  const state: SampleState = {
+    doneSlots: [...(o.resume?.doneSlots ?? [])],
+    launches: [...(o.resume?.launches ?? [])],
+    blocksRead: o.resume?.blocksRead ?? 0,
+    blocksSkipped: o.resume?.blocksSkipped ?? 0,
+  };
+  const done = new Set(state.doneSlots);
+  const seen = new Set(state.launches.map((l) => l.mint));
+  const every = o.checkpointEvery ?? 50;
 
-  for (const [i, slot] of slots.entries()) {
+  for (const slot of slots) {
+    if (done.has(slot)) continue;
     const block = await rpc.getBlock(slot);
-    o.onBlock?.(i + 1, slots.length);
     if (!block) {
-      blocksSkipped++;
-      continue;
+      state.blocksSkipped++;
+    } else {
+      state.blocksRead++;
+      for (const mint of findLaunches(block, o.program)) {
+        if (seen.has(mint)) continue;
+        seen.add(mint);
+        state.launches.push({ mint, slot, blockTime: block.blockTime });
+      }
     }
-    blocksRead++;
-    for (const mint of findLaunches(block, o.program)) {
-      if (seen.has(mint)) continue;
-      seen.add(mint);
-      launches.push({ mint, slot, blockTime: block.blockTime });
+    done.add(slot);
+    state.doneSlots.push(slot);
+    o.onBlock?.(state.doneSlots.length, slots.length);
+    if (state.doneSlots.length % every === 0 || state.doneSlots.length === slots.length) {
+      await o.onCheckpoint?.(state);
     }
   }
-  return { launches, blocksRead, blocksSkipped };
+  return state;
 }
 
-/** JSON-RPC client. Skipped or unavailable slots come back as null. */
-export function createRpc(url: string, perMinute = 100): Rpc {
+interface RpcResponse {
+  ok: boolean;
+  status: number;
+  json(): Promise<unknown>;
+}
+
+export interface RpcOptions {
+  perMinute?: number;
+  maxRetries?: number;
+  fetch?: (url: string, init: { method: string; headers: Record<string, string>; body: string }) => Promise<RpcResponse>;
+  sleep?: (ms: number) => Promise<void>;
+}
+
+/** JSON-RPC client. Skipped or unavailable slots come back as null. Retries 429, 5xx and dropped connections. */
+export function createRpc(url: string, opts: RpcOptions = {}): Rpc {
+  const {
+    perMinute = 100,
+    maxRetries = 6,
+    fetch: fetchFn = fetch as unknown as NonNullable<RpcOptions["fetch"]>,
+    sleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)),
+  } = opts;
   const acquire = createLimiter({ perMinute });
   const SKIPPED = new Set([-32004, -32007, -32009]);
 
   async function call<T>(method: string, params: unknown[]): Promise<T | null> {
     for (let attempt = 0; ; attempt++) {
       await acquire();
-      const res = await fetch(url, {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
-      });
+      let res: RpcResponse;
+      try {
+        res = await fetchFn(url, {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }),
+        });
+      } catch (err) {
+        if (attempt >= maxRetries) throw err;
+        await sleep(2_000 * 2 ** attempt);
+        continue;
+      }
       if (res.status === 429 || res.status >= 500) {
-        if (attempt >= 5) throw new Error(`RPC ${res.status} on ${method}`);
-        await new Promise((r) => setTimeout(r, 2_000 * 2 ** attempt));
+        if (attempt >= maxRetries) throw new Error(`RPC ${res.status} on ${method}`);
+        await sleep(2_000 * 2 ** attempt);
         continue;
       }
       const body = (await res.json()) as { result?: T; error?: { code: number; message: string } };

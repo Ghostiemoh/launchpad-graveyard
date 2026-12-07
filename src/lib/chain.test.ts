@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import createTx from "./__fixtures__/pump-create-tx.json";
 import buyTx from "./__fixtures__/pump-buy-tx.json";
-import { findLaunches, PUMP_PROGRAM, sampleLaunches, sampleSlots, slotForTime, type Rpc, type SolBlock } from "./chain";
+import { createRpc, findLaunches, PUMP_PROGRAM, sampleLaunches, sampleSlots, slotForTime, type Rpc, type SolBlock } from "./chain";
 
 const CREATED_MINT = "8fTCxZN1Tc8C3YWSWoeYsPgt1mukY5XBM8KP6uhk8VHg";
 
@@ -96,5 +96,62 @@ describe("sampleLaunches", () => {
     expect(r.blocksRead).toBe(7);
     expect(r.blocksSkipped).toBe(1);
     expect(r.launches).toEqual([{ mint: CREATED_MINT, slot: 1002, blockTime: 123 }]);
+  });
+});
+
+describe("sampleLaunches checkpointing", () => {
+  it("reports progress so a crash can resume", async () => {
+    const rpc = fakeRpc({ 1002: block([createTx], 123) });
+    const states: number[] = [];
+    await sampleLaunches(rpc, {
+      fromSlot: 1000,
+      toSlot: 1008,
+      blocks: 8,
+      program: PUMP_PROGRAM,
+      checkpointEvery: 3,
+      onCheckpoint: (s) => {
+        states.push(s.doneSlots.length);
+      },
+    });
+    expect(states).toEqual([3, 6, 8]);
+  });
+
+  it("skips slots already done and keeps their launches", async () => {
+    const rpc = fakeRpc();
+    const prior = { doneSlots: [1000, 1001, 1002], launches: [{ mint: "Prev", slot: 1002, blockTime: 1 }], blocksRead: 2, blocksSkipped: 1 };
+    const r = await sampleLaunches(rpc, { fromSlot: 1000, toSlot: 1008, blocks: 8, program: PUMP_PROGRAM, resume: prior });
+    expect(rpc.calls).toBe(5); // only 1003..1007 fetched
+    expect(r.launches).toEqual(prior.launches);
+    expect(r.blocksRead + r.blocksSkipped).toBe(8);
+  });
+});
+
+describe("createRpc", () => {
+  const ok = (result: unknown) => ({ ok: true, status: 200, json: async () => ({ result }) });
+
+  it("retries when the connection drops", async () => {
+    let n = 0;
+    const flaky = async () => {
+      n++;
+      if (n < 3) throw new TypeError("fetch failed");
+      return ok(42);
+    };
+    const rpc = createRpc("http://rpc", { fetch: flaky, sleep: async () => {}, perMinute: 1_000 });
+    await expect(rpc.getSlot()).resolves.toBe(42);
+    expect(n).toBe(3);
+  });
+
+  it("returns null for skipped slots", async () => {
+    const skipped = async () => ({ ok: true, status: 200, json: async () => ({ error: { code: -32007, message: "skipped" } }) });
+    const rpc = createRpc("http://rpc", { fetch: skipped, sleep: async () => {}, perMinute: 1_000 });
+    await expect(rpc.getBlock(5)).resolves.toBeNull();
+  });
+
+  it("gives up after repeated dropped connections", async () => {
+    const dead = async (): Promise<never> => {
+      throw new TypeError("fetch failed");
+    };
+    const rpc = createRpc("http://rpc", { fetch: dead, sleep: async () => {}, perMinute: 1_000, maxRetries: 2 });
+    await expect(rpc.getSlot()).rejects.toThrow(/fetch failed/);
   });
 });

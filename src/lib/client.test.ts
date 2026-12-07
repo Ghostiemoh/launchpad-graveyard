@@ -61,6 +61,26 @@ describe("createClient", () => {
     expect(calls).toHaveLength(1);
   });
 
+  it("retries when the connection drops (fetch throws)", async () => {
+    let n = 0;
+    const flaky = async () => {
+      n++;
+      if (n < 3) throw new TypeError("fetch failed");
+      return { ok: true, status: 200, json: async () => ({ data: [7] }), text: async () => "" };
+    };
+    const client = createClient({ apiKey: "k", fetch: flaky, acquire: noWait, sleep: noWait });
+    await expect(client.get("/x")).resolves.toEqual({ data: [7] });
+    expect(n).toBe(3);
+  });
+
+  it("gives up on dropped connections after maxRetries", async () => {
+    const dead = async (): Promise<never> => {
+      throw new TypeError("fetch failed");
+    };
+    const client = createClient({ apiKey: "k", fetch: dead, acquire: noWait, sleep: noWait, maxRetries: 2 });
+    await expect(client.get("/x")).rejects.toThrow(/fetch failed/);
+  });
+
   it("never puts the key in the URL", async () => {
     const { fetchFn, calls } = fakeFetch([{ status: 200, body: {} }]);
     const client = createClient({ apiKey: "secret", fetch: fetchFn, acquire: noWait, sleep: noWait });
