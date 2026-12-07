@@ -15,7 +15,9 @@
  * ───────────────────────────────────────────────────────── */
 
 import { animate, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
-import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
+
+const noSubscribe = () => () => {};
 
 export const TIMING = {
   heroNumber: 100,
@@ -96,6 +98,7 @@ function RollingDigit({ digit, delayMs, go }: { digit: number; delayMs: number; 
 /** Slot-machine reveal for a short figure like "83%". Non-digits render as-is; screen readers get the plain value. */
 export function RollingNumber({ value, delayMs = TIMING.heroNumber }: { value: string; delayMs?: number }) {
   const reduce = useReducedMotion();
+  const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
   const [go, setGo] = useState(false);
 
   useEffect(() => {
@@ -103,7 +106,9 @@ export function RollingNumber({ value, delayMs = TIMING.heroNumber }: { value: s
     return () => clearTimeout(t);
   }, [delayMs]);
 
-  if (reduce) return <>{value}</>;
+  // Server HTML and the first client render show the plain value, so crawlers,
+  // link previews and no-JS readers get "83%", not ten-digit strips.
+  if (reduce || !mounted) return <>{value}</>;
   const chars = [...value];
   const digits = chars.filter((c) => /\d/.test(c)).length;
   let seen = 0;
