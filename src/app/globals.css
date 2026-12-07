@@ -1,26 +1,47 @@
 @import "tailwindcss";
 
+/* Dark-first: the palette was validated against --surface (#141418). */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --plane: #0b0b0e;
+  --surface: #141418;
+  --glass: rgba(20, 20, 24, 0.72);
+  --tooltip: rgba(24, 24, 30, 0.92);
+  --track: #26262c;
+  --ink-1: #efefef;
+  --ink-2: #9c9c9c;
+  --ink-3: #5c5c62;
+  --grid: #2a2a30;
+  --axis: #474747;
+  --hairline: rgba(255, 255, 255, 0.08);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+body {
+  background:
+    radial-gradient(60rem 40rem at 15% -10%, rgba(51, 140, 237, 0.14), transparent 60%),
+    radial-gradient(50rem 30rem at 95% 10%, rgba(0, 168, 136, 0.08), transparent 60%),
+    var(--plane);
+  color: var(--ink-1);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+a,
+button,
+[role="button"],
+[tabindex]:not([tabindex="-1"]) {
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--series-1);
+  outline-offset: 2px;
 }
