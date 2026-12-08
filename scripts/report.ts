@@ -11,7 +11,7 @@ import type { BoardCohort } from "../src/lib/board";
 import { buildReport } from "../src/lib/report";
 import type { HourStratum } from "../src/lib/strata";
 
-const SITE_URL = process.env.SITE_URL || "https://github.com/Ghostiemoh/launchpad-graveyard";
+const SITE_URL = process.env.SITE_URL || "https://lpgy.ghostiemoh.com";
 
 async function main() {
   const { cohorts } = JSON.parse(await readFile("data/latest.json", "utf8")) as { cohorts: BoardCohort[] };

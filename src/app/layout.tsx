@@ -12,13 +12,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-// Share cards need an absolute URL. Set NEXT_PUBLIC_SITE_URL to the custom
-// domain; on Vercel the production URL is used when it isn't set.
-const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ??
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL
-    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-    : "http://localhost:3000");
+// Share cards need an absolute URL.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://lpgy.ghostiemoh.com";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

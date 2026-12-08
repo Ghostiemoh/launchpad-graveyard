@@ -2,6 +2,8 @@
 
 How many Solana launchpad tokens still have a market one, three, seven and thirty days after launch?
 
+**Live:** https://lpgy.ghostiemoh.com
+
 Launchpad Graveyard tracks fixed launch cohorts from pump.fun, Meteora DBC, Raydium LaunchLab, bags.fm and smaller launchpads, re-scores them twice a day, and publishes survival curves with confidence intervals. The headline on 7 Dec 2026: about 87% of pump.fun launches have no real market one day after launch, and about 99.7% have none by day five.
 
 Built for the CoinGecko x Superteam hackathon, Long Tail: Analytics, Data & Media track.
