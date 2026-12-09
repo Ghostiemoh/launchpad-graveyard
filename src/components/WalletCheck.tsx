@@ -210,7 +210,12 @@ function TokenRow({ t }: { t: WalletToken }) {
   return (
     <div className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 py-3 text-sm sm:grid-cols-[1fr_7rem_6rem_9rem]">
       <div className="min-w-0">
-        <p className="truncate font-medium text-[var(--ink-1)]">{t.symbol ?? t.name ?? `${t.mint.slice(0, 6)}…`}</p>
+        <a
+          href={`/t/${t.mint}`}
+          className="block cursor-pointer truncate font-medium text-[var(--ink-1)] underline decoration-[var(--hairline)] underline-offset-4 hover:decoration-[var(--ink-2)]"
+        >
+          {t.symbol ?? t.name ?? `${t.mint.slice(0, 6)}…`}
+        </a>
         <p className="truncate text-xs text-[var(--ink-2)]">
           {t.launchpadName ?? "Unknown launchpad"} · {age(t.ageDays)}
           {t.snapshot.graduated ? " · graduated" : ""}

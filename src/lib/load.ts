@@ -4,7 +4,10 @@ import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import type { BoardCohort } from "./board";
 import type { CreatorStatus } from "./creator";
+import { buildCertificate, type Certificate } from "./certificate";
+import { createClient } from "./client";
 import type { IndexBias } from "./indexBias";
+import { isMint } from "./odds";
 import type { LifespanSummary } from "./lifespan";
 import { measureTransitions, parseFollowups, type FollowupLine, type Transition } from "./followups";
 import { graduationStats, type GraduationStat } from "./graduation";
@@ -132,4 +135,19 @@ export async function loadLifespans(): Promise<LifespanFile | null> {
   const file = join(DATA, "lifespans.json");
   if (!existsSync(file)) return null;
   return JSON.parse(await readFile(file, "utf8")) as LifespanFile;
+}
+
+/** A token's death certificate, cached for an hour so shared links don't spend API calls. */
+export async function loadCertificate(mint: string): Promise<Certificate | null> {
+  "use cache";
+  cacheLife("hours");
+  const apiKey = process.env.COINGECKO_API_KEY;
+  if (!apiKey || !isMint(mint)) return null;
+  const lifespans = await loadLifespans();
+  const curves = Object.fromEntries((lifespans?.launchpads ?? []).map((l) => [l.launchpad, l.curve]));
+  try {
+    return await buildCertificate(createClient({ apiKey, maxRetries: 1 }), mint, Math.floor(Date.now() / 1000), curves);
+  } catch {
+    return null;
+  }
 }
