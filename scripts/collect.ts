@@ -32,6 +32,8 @@ interface RegistryFile {
   pagesPerWindow: number;
   /** Sample per UTC launch hour with the hour's true launch count (absent in early files). */
   hours?: HourStratum[];
+  /** Hour windows computed at query time, so hour labels are true UTC hours (absent before 9 Dec). */
+  alignedHours?: boolean;
   mints: string[];
 }
 
@@ -49,13 +51,20 @@ async function main() {
       const file = join(REGISTRY, date, `${launchpad}.json`);
       // Re-capture files saved before hour strata existed, while the day is still fully listed.
       if (existsSync(file) && (JSON.parse(await readFile(file, "utf8")) as RegistryFile).hours) continue;
-      const hours = await gatherHours({ client, launchpad, windows: utcDayWindows(date, now), pagesPerWindow });
+      // Each hour's window is computed at query time: a long run would otherwise drift off the UTC day.
+      const hours = await gatherHours({
+        client,
+        launchpad,
+        windows: (h) => utcDayWindows(date, Math.floor(Date.now() / 1000))[h],
+        pagesPerWindow,
+      });
       const entry: RegistryFile = {
         launchpad,
         launchDate: date,
         registeredAt: new Date(now * 1000).toISOString(),
         pagesPerWindow,
         hours,
+        alignedHours: true,
         mints: [...new Set(hours.flatMap((h) => h.mints))],
       };
       await mkdir(join(REGISTRY, date), { recursive: true });

@@ -60,13 +60,22 @@ export interface HourStratum {
 export interface GatherHoursOptions {
   client: ApiClient;
   launchpad: string;
-  windows: AgeWindow[];
+  /**
+   * The 24 hour windows, or a function giving hour i's window. Megafilter
+   * measures pool age from the moment each request arrives, so on a long run
+   * windows computed once at the start drift; a function is called just
+   * before its hour is queried.
+   */
+  windows: AgeWindow[] | ((hour: number) => AgeWindow);
+  hours?: number;
   pagesPerWindow: number;
 }
 
-export async function gatherHours({ client, launchpad, windows, pagesPerWindow }: GatherHoursOptions): Promise<HourStratum[]> {
+export async function gatherHours({ client, launchpad, windows, hours = 24, pagesPerWindow }: GatherHoursOptions): Promise<HourStratum[]> {
   const out: HourStratum[] = [];
-  for (const [hour, w] of windows.entries()) {
+  const n = Array.isArray(windows) ? windows.length : hours;
+  for (let hour = 0; hour < n; hour++) {
+    const w = Array.isArray(windows) ? windows[hour] : windows(hour);
     const get = pager(client, launchpad, w);
     const mints = new Set<string>();
     let short = false;

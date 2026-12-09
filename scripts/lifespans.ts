@@ -14,6 +14,7 @@ import { createClient } from "../src/lib/client";
 import { parseList } from "../src/lib/env";
 import {
   DEAD_AFTER_HOURS,
+  LIFESPAN_METHOD,
   MIN_HOUR_USD,
   PER_HOUR,
   measureLifespans,
@@ -53,7 +54,7 @@ async function main() {
       const file = join(OUT, date, `${id}.json`);
       const previous = await readJson<LifespanCohort>(file);
       let cohort = previous;
-      if (!previous || previous.tokens.some((t) => !t.dead)) {
+      if (!previous || (previous.method ?? 1) !== LIFESPAN_METHOD || previous.tokens.some((t) => !t.dead)) {
         cohort = await measureLifespans({ client, launchpad: id, launchDate: date, hours: reg.hours, previous, now, perHour });
         await mkdir(join(OUT, date), { recursive: true });
         await writeFile(file, JSON.stringify(cohort) + "\n");

@@ -54,6 +54,23 @@ describe("gatherHours", () => {
     expect(hours[1]).toMatchObject({ hour: 1, total: 5 });
     expect(hours[1].mints).toHaveLength(5);
   });
+
+  it("computes each hour's window just before querying it", async () => {
+    const { client } = fakeClient({ 10: 3, 11: 4 });
+    const asked: number[] = [];
+    const hours = await gatherHours({
+      client,
+      launchpad: "pump-fun",
+      hours: 2,
+      windows: (h) => {
+        asked.push(h);
+        return { hourMin: 10 + h, hourMax: 11 + h };
+      },
+      pagesPerWindow: 1,
+    });
+    expect(asked).toEqual([0, 1]);
+    expect(hours.map((x) => x.total)).toEqual([3, 4]);
+  });
 });
 
 describe("weightedSurvival", () => {

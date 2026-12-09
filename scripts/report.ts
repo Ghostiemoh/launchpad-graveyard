@@ -20,20 +20,22 @@ async function main() {
   if (!day1) throw new Error("No day-1 cohort in data/latest.json");
 
   const hours: Record<string, HourStratum[]> = {};
+  const alignedHours: Record<string, boolean> = {};
   const dir = join("data/registry", day1);
   if (existsSync(dir)) {
     for (const c of cohorts.filter((x) => x.launchDate === day1)) {
       const file = join(dir, `${c.launchpad}.json`);
       if (!existsSync(file)) continue;
-      const entry = JSON.parse(await readFile(file, "utf8")) as { hours?: HourStratum[] };
+      const entry = JSON.parse(await readFile(file, "utf8")) as { hours?: HourStratum[]; alignedHours?: boolean };
       if (entry.hours) hours[c.launchpad] = entry.hours.map((h) => ({ ...h, mints: [] }));
+      alignedHours[c.launchpad] = entry.alignedHours === true;
     }
   }
 
   const lifespans = existsSync("data/lifespans.json")
     ? (JSON.parse(await readFile("data/lifespans.json", "utf8")) as { launchpads: LifespanSummary[] }).launchpads
     : [];
-  const report = buildReport({ cohorts, hours, siteUrl: SITE_URL, lifespans });
+  const report = buildReport({ cohorts, hours, siteUrl: SITE_URL, lifespans, alignedHours });
   if (!report) throw new Error("Not enough data for a report");
 
   await mkdir("data/reports", { recursive: true });

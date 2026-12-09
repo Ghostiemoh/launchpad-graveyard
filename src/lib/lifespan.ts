@@ -9,11 +9,15 @@
  * a sample of 8 tokens from a 2,000-launch hour stands for 2,000.
  */
 import { chunk, type ApiClient } from "./collect";
+import { LAUNCHPADS } from "./launchpads";
 import type { HourStratum } from "./strata";
 
 export const MIN_HOUR_USD = 100;
 export const DEAD_AFTER_HOURS = 24;
 export const PER_HOUR = 8;
+/** Bumped when a change makes saved lifespans wrong; older files are measured again. */
+export const LIFESPAN_METHOD = 2;
+const LAUNCHPAD_IDS = new Set<string>(LAUNCHPADS.map((l) => l.id));
 const HOUR = 3_600;
 
 export interface Candle {
@@ -46,6 +50,8 @@ export interface LifespanCohort {
   hours: Array<{ hour: number; total: number; sampled: number }>;
   tokens: TokenLife[];
   measuredAt: string;
+  /** LIFESPAN_METHOD the file was measured with (absent means 1). */
+  method?: number;
 }
 
 /** Up to `perHour` mints from each hour, spread evenly through the hour's sample. */
@@ -190,7 +196,11 @@ interface MultiToken {
 interface MultiPool {
   id: string;
   attributes: { address: string; pool_created_at?: string | null };
+  relationships?: { dex?: { data?: { id?: string } } };
 }
+
+const createdAt = (p: { attributes: { pool_created_at?: string | null } }) =>
+  p.attributes.pool_created_at ? Date.parse(p.attributes.pool_created_at) / 1000 : NaN;
 
 export interface MeasureOptions {
   client: ApiClient;
@@ -224,7 +234,8 @@ export async function measureLifespans({
       }))
     : sampleHours(hours, perHour);
   const hourOf = new Map(sample.flatMap((h) => h.mints.map((m) => [m, h.hour] as const)));
-  const kept = new Map((previous?.tokens ?? []).filter((t) => t.dead).map((t) => [t.mint, t]));
+  const current = (previous?.method ?? 1) === LIFESPAN_METHOD;
+  const kept = new Map((current ? (previous?.tokens ?? []) : []).filter((t) => t.dead).map((t) => [t.mint, t]));
   const todo = [...hourOf.keys()].filter((m) => !kept.has(m));
 
   const lives: TokenLife[] = [...kept.values()];
@@ -232,25 +243,19 @@ export async function measureLifespans({
     const res = (await client.get(`/onchain/networks/solana/tokens/multi/${batch.join(",")}`, {
       include: "top_pools",
     })) as { data?: MultiToken[]; included?: MultiPool[] };
-    const pools = new Map((res.included ?? []).map((p) => [p.id, p.attributes]));
+    const pools = new Map((res.included ?? []).map((p) => [p.id, p]));
     const byMint = new Map((res.data ?? []).map((t) => [t.attributes.address, t]));
 
     for (const mint of batch) {
       const hour = hourOf.get(mint)!;
-      const hourStart = dayStart + hour * HOUR;
       const tops = (byMint.get(mint)?.relationships?.top_pools?.data ?? [])
         .map((r) => pools.get(r.id))
         .filter((p) => p !== undefined);
-      const created = tops
-        .map((p) => (p.pool_created_at ? Date.parse(p.pool_created_at) / 1000 : NaN))
-        .filter((t) => Number.isFinite(t));
-      const first = created.length ? Math.min(...created) : NaN;
-      // The launch pool may not be among the top pools after graduation; keep the launch inside its hour.
-      const launchAt = first >= hourStart && first < hourStart + HOUR ? first : hourStart + HOUR / 2;
+      const launchAt = await launchTime(client, mint, tops, dayStart + hour * HOUR + HOUR / 2);
 
       const lists: Candle[][] = [];
       for (const p of tops) {
-        const r = (await client.get(`/onchain/networks/solana/pools/${p.address}/ohlcv/hour`, {
+        const r = (await client.get(`/onchain/networks/solana/pools/${p.attributes.address}/ohlcv/hour`, {
           aggregate: 1,
           limit: 1000,
           currency: "usd",
@@ -269,5 +274,25 @@ export async function measureLifespans({
     hours: sample.map((h) => ({ hour: h.hour, total: h.total, sampled: sampledPerHour.get(h.hour) ?? 0 })),
     tokens: lives.sort((a, b) => a.hour - b.hour || a.mint.localeCompare(b.mint)),
     measuredAt: new Date(now * 1000).toISOString(),
+    method: LIFESPAN_METHOD,
   };
+}
+
+/**
+ * When the token launched: its launchpad pool's creation time. A graduate's
+ * top pools may leave out the launch pool, so then its full pool list is
+ * read (one more call). `fallback` is used only if no pool has a time.
+ */
+async function launchTime(client: ApiClient, mint: string, tops: MultiPool[], fallback: number): Promise<number> {
+  const isLaunch = (p: MultiPool) => LAUNCHPAD_IDS.has(p.relationships?.dex?.data?.id ?? "");
+  const earliest = (ps: MultiPool[]) => Math.min(...ps.map(createdAt).filter(Number.isFinite));
+  const fromTop = earliest(tops.filter(isLaunch));
+  if (Number.isFinite(fromTop)) return fromTop;
+
+  const res = (await client.get(`/onchain/networks/solana/tokens/${mint}/pools`, { include: "dex" })) as { data?: MultiPool[] };
+  const all = res.data ?? [];
+  const fromAll = earliest(all.filter(isLaunch));
+  if (Number.isFinite(fromAll)) return fromAll;
+  const any = earliest([...all, ...tops]);
+  return Number.isFinite(any) ? any : fallback;
 }

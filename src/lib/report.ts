@@ -12,6 +12,8 @@ export interface ReportInput {
   cohorts: Array<BoardCohort & { graduation?: { count: number; rate: number | null } }>;
   /** Hour strata of the newest launch day, per launchpad (from the registry). */
   hours: Record<string, HourStratum[]>;
+  /** Launchpads whose registry hours are true UTC hours. Others drifted (see collect.ts), so bursts get no clock time. */
+  alignedHours?: Record<string, boolean>;
   /** Lifespan summaries (data/lifespans.json). When present, the headline uses the 24-hour figure. */
   lifespans?: LifespanSummary[];
   siteUrl: string;
@@ -48,7 +50,7 @@ function median(xs: number[]): number {
 
 const hh = (h: number) => `${String(h).padStart(2, "0")}:00`;
 
-export function buildReport({ cohorts, hours, siteUrl, lifespans = [] }: ReportInput): Report | null {
+export function buildReport({ cohorts, hours, siteUrl, lifespans = [], alignedHours = {} }: ReportInput): Report | null {
   const registry = cohorts.filter((c) => c.source === "registry");
   const day1 = registry.filter((c) => c.ageDays === 1);
   if (day1.length === 0) return null;
@@ -121,7 +123,7 @@ export function buildReport({ cohorts, hours, siteUrl, lifespans = [] }: ReportI
   if (bursts[0]) {
     const b = bursts[0];
     facts.push(
-      `Biggest burst: ${nameOf(b.pad)} launched ${int(b.peak.total)} tokens between ${hh(b.peak.hour)} and ${hh(b.peak.hour + 1)} UTC, ${Math.round(b.ratio)} times a normal hour.`,
+      `Biggest burst: ${nameOf(b.pad)} launched ${int(b.peak.total)} tokens ${alignedHours[b.pad] ? `between ${hh(b.peak.hour)} and ${hh(b.peak.hour + 1)} UTC` : "in a single hour"}, ${Math.round(b.ratio)} times a normal hour.`,
     );
   }
 

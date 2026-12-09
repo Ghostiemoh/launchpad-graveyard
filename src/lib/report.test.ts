@@ -31,6 +31,7 @@ const input: ReportInput = {
     "pump-fun": hours(1500, 1400),
     "meteora-dbc": hours(400, 50),
   },
+  alignedHours: { "pump-fun": true, "meteora-dbc": true },
   siteUrl: "https://example.test",
 };
 
@@ -92,6 +93,11 @@ describe("buildReport", () => {
       ],
     });
     expect(small?.facts.join(" ")).not.toContain("letsbonk");
+  });
+
+  it("gives a burst no clock time when the day's hours may have drifted", () => {
+    const drifted = buildReport({ ...input, alignedHours: {} })!;
+    expect(drifted.facts).toContain("Biggest burst: Meteora DBC launched 400 tokens in a single hour, 8 times a normal hour.");
   });
 
   it("ignores a 'burst' with too few launches to matter", () => {

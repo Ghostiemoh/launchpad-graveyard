@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  LIFESPAN_METHOD,
   kaplanMeier,
   lifeFromCandles,
   measureLifespans,
@@ -141,7 +142,8 @@ describe("summarizeLifespans", () => {
 describe("measureLifespans", () => {
   const now = T0 + 6 * 24 * H;
 
-  const client = (log: string[]) => ({
+  // `dex` is the top pool's DEX: "pumpswap" models a graduate whose launch pool isn't among its top pools.
+  const client = (log: string[], dex = "pump-fun") => ({
     async get(path: string) {
       log.push(path);
       if (path.startsWith("/onchain/networks/solana/tokens/multi/")) {
@@ -150,8 +152,16 @@ describe("measureLifespans", () => {
           data: mints.map((m) => ({ attributes: { address: m }, relationships: { top_pools: { data: [{ id: `p_${m}` }] } } })),
           included: mints.map((m) => ({
             id: `p_${m}`,
-            attributes: { address: `pool_${m}`, pool_created_at: "2026-12-03T00:10:00Z" },
+            attributes: { address: `pool_${m}`, pool_created_at: dex === "pump-fun" ? "2026-12-03T00:10:00Z" : "2026-12-03T05:00:00Z" },
+            relationships: { dex: { data: { id: dex } } },
           })),
+        };
+      }
+      if (path.endsWith("/pools")) {
+        return {
+          data: [
+            { id: "curve", attributes: { address: "curve", pool_created_at: "2026-12-02T23:50:00Z" }, relationships: { dex: { data: { id: "pump-fun" } } } },
+          ],
         };
       }
       // Every pool trades $1,000 in its first two hours, then nothing.
@@ -174,6 +184,33 @@ describe("measureLifespans", () => {
     expect(c.tokens[0]).toMatchObject({ dead: true, pools: 1, launchAt: T0 + 600 });
     expect(c.tokens[0].lifespanHours).toBeCloseTo((2 * H - 600) / H, 2);
     expect(log.filter((p) => p.includes("/ohlcv/hour"))).toHaveLength(2);
+    expect(c.method).toBe(LIFESPAN_METHOD);
+  });
+
+  it("takes a graduate's launch time from its launch pool, even outside the saved hour", async () => {
+    const log: string[] = [];
+    const c = await measureLifespans({
+      client: client(log, "pumpswap"),
+      launchpad: "pump-fun",
+      launchDate: "2026-12-03",
+      hours: [{ hour: 0, total: 1, mints: ["g"] }],
+      now,
+    });
+    expect(log).toContain("/onchain/networks/solana/tokens/g/pools");
+    expect(c.tokens[0].launchAt).toBe(T0 - 600);
+  });
+
+  it("measures everything again when saved with an older method", async () => {
+    const log: string[] = [];
+    const old: LifespanCohort = {
+      launchpad: "pump-fun",
+      launchDate: "2026-12-03",
+      hours: [{ hour: 0, total: 1, sampled: 1 }],
+      tokens: [{ mint: "a", hour: 0, launchAt: T0, lifespanHours: 1, dead: true, peakHourUsd: 1, peakAt: T0, totalVolumeUsd: 1, pools: 1, checkedAt: 0 }],
+      measuredAt: "",
+    };
+    await measureLifespans({ client: client(log), launchpad: "pump-fun", launchDate: "2026-12-03", hours: [], previous: old, now });
+    expect(log).toContain("/onchain/networks/solana/tokens/multi/a");
   });
 
   it("keeps dead tokens from a previous run and re-checks only the rest", async () => {
@@ -187,6 +224,7 @@ describe("measureLifespans", () => {
         { mint: "b", hour: 0, launchAt: T0, lifespanHours: 9, dead: false, peakHourUsd: 1, peakAt: T0, totalVolumeUsd: 1, pools: 1, checkedAt: 0 },
       ],
       measuredAt: "",
+      method: LIFESPAN_METHOD,
     };
     const c = await measureLifespans({ client: client(log), launchpad: "pump-fun", launchDate: "2026-12-03", hours: [], previous, now });
     expect(log.filter((p) => p.includes("tokens/multi"))).toEqual(["/onchain/networks/solana/tokens/multi/b"]);
