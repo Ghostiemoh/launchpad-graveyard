@@ -13,7 +13,8 @@
     "sample-chain": "tsx --env-file-if-exists=.env scripts/sample-chain.ts",
     "finalize-chain": "tsx --env-file-if-exists=.env scripts/finalize-chain.ts",
     "report": "tsx scripts/report.ts",
-    "measure-index": "tsx --env-file-if-exists=.env scripts/measure-index.ts"
+    "measure-index": "tsx --env-file-if-exists=.env scripts/measure-index.ts",
+    "lifespans": "tsx --env-file-if-exists=.env scripts/lifespans.ts"
   },
   "dependencies": {
     "@wallet-standard/app": "^1.1.1",

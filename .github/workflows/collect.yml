@@ -6,6 +6,11 @@ on:
   schedule:
     - cron: "15 0,12 * * *" # 00:15 and 12:15 UTC
   workflow_dispatch:
+    inputs:
+      lifespans_only:
+        description: "Skip registering and re-scoring; only update lifespans"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -32,11 +37,18 @@ jobs:
         run: npm test
 
       - name: Collect
+        if: ${{ !inputs.lifespans_only }}
         run: npm run collect
         env:
           COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
 
+      - name: Lifespans
+        run: npm run lifespans
+        env:
+          COINGECKO_API_KEY: ${{ secrets.COINGECKO_API_KEY }}
+
       - name: Daily report
+        if: ${{ !inputs.lifespans_only }}
         run: npm run report
         env:
           SITE_URL: ${{ vars.SITE_URL }}
@@ -51,5 +63,5 @@ jobs:
             exit 0
           fi
           git commit -m "data: collect $(date -u +%Y-%m-%dT%H:%MZ)"
-          git pull --rebase origin main
-          git push
+          git pull --rebase origin "$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
