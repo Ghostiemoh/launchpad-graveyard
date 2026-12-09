@@ -139,16 +139,20 @@ export async function loadLifespans(): Promise<LifespanFile | null> {
   return JSON.parse(await readFile(file, "utf8")) as LifespanFile;
 }
 
-/** A token's death certificate, cached for an hour so shared links don't spend API calls. */
-export async function loadCertificate(mint: string): Promise<Certificate | null> {
+/** A token's death certificate, cached for an hour so shared links don't spend API calls. Throws on failure, so failures aren't cached. */
+async function cachedCertificate(mint: string): Promise<Certificate> {
   "use cache";
   cacheLife("hours");
-  const apiKey = process.env.COINGECKO_API_KEY;
-  if (!apiKey || !isMint(mint)) return null;
   const lifespans = await loadLifespans();
   const curves = Object.fromEntries((lifespans?.launchpads ?? []).map((l) => [l.launchpad, l.curve]));
+  const apiKey = process.env.COINGECKO_API_KEY ?? "";
+  return buildCertificate(createClient({ apiKey, maxRetries: 1 }), mint, Math.floor(Date.now() / 1000), curves);
+}
+
+export async function loadCertificate(mint: string): Promise<Certificate | null> {
+  if (!process.env.COINGECKO_API_KEY || !isMint(mint)) return null;
   try {
-    return await buildCertificate(createClient({ apiKey, maxRetries: 1 }), mint, Math.floor(Date.now() / 1000), curves);
+    return await cachedCertificate(mint);
   } catch {
     return null;
   }
@@ -162,32 +166,35 @@ export interface WalletReceipt {
   dead: Array<{ mint: string; label: string; launchpad: string | null; valueUsd: number | null }>;
 }
 
-/** A wallet's launchpad graveyard, cached for an hour so shared links don't spend calls. */
-export async function loadWalletReceipt(owner: string): Promise<WalletReceipt | null> {
+/** A wallet's launchpad graveyard, cached for an hour so shared links don't spend calls. Throws on failure, so failures aren't cached. */
+async function cachedWalletReceipt(owner: string): Promise<WalletReceipt> {
   "use cache";
   cacheLife("hours");
-  const apiKey = process.env.COINGECKO_API_KEY;
-  if (!apiKey || !isMint(owner)) return null;
+  const rpc = createRpc(process.env.RPC_URL || "https://api.mainnet-beta.solana.com", { perMinute: 120, maxRetries: 2 });
+  const holdings = await rpc.getHoldings(owner);
+  const { cohorts } = await loadSiteData();
+  const w = await assessWallet({
+    client: createClient({ apiKey: process.env.COINGECKO_API_KEY ?? "", maxRetries: 1 }),
+    owner,
+    holdings,
+    rows: buildBoard(cohorts).rows,
+    transitions: await loadTransitions(),
+  });
+  return {
+    owner,
+    launchpadTokens: w.launchpadTokens,
+    summary: w.summary,
+    dead: w.tokens
+      .filter((t) => t.status === "dead")
+      .sort((a, b) => (b.valueUsd ?? 0) - (a.valueUsd ?? 0))
+      .map((t) => ({ mint: t.mint, label: t.symbol ?? t.name ?? `${t.mint.slice(0, 6)}…`, launchpad: t.launchpadName, valueUsd: t.valueUsd })),
+  };
+}
+
+export async function loadWalletReceipt(owner: string): Promise<WalletReceipt | null> {
+  if (!process.env.COINGECKO_API_KEY || !isMint(owner)) return null;
   try {
-    const rpc = createRpc(process.env.RPC_URL || "https://api.mainnet-beta.solana.com", { perMinute: 120, maxRetries: 2 });
-    const holdings = await rpc.getHoldings(owner);
-    const { cohorts } = await loadSiteData();
-    const w = await assessWallet({
-      client: createClient({ apiKey, maxRetries: 1 }),
-      owner,
-      holdings,
-      rows: buildBoard(cohorts).rows,
-      transitions: await loadTransitions(),
-    });
-    return {
-      owner,
-      launchpadTokens: w.launchpadTokens,
-      summary: w.summary,
-      dead: w.tokens
-        .filter((t) => t.status === "dead")
-        .sort((a, b) => (b.valueUsd ?? 0) - (a.valueUsd ?? 0))
-        .map((t) => ({ mint: t.mint, label: t.symbol ?? t.name ?? `${t.mint.slice(0, 6)}…`, launchpad: t.launchpadName, valueUsd: t.valueUsd })),
-    };
+    return await cachedWalletReceipt(owner);
   } catch {
     return null;
   }
