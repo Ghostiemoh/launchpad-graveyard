@@ -27,12 +27,34 @@ So any day-7 or day-30 survival rate read straight off megafilter only counts su
 
 Survival is hour-weighted (stratified sampling). Without it, a burst like letsbonk's 600 launches in two hours on 2 Dec would count the same as a quiet hour.
 
+The site shows this measurement itself, in "Why most launch survival numbers are wrong". `npm run measure-index` counts the pools megafilter still lists for one launch hour at every age from 1 to 30 days, and scores what is left the way a naive study would. Measured 9 Dec: one pump.fun launch hour has about 1,900 pools listed at day 6 and 244 at day 7. For a launch day 30 days ago, 199 pump.fun tokens are still listed out of about 39,000 launched, and 1.0% of those "survive", against 0 of 295 sampled from Solana blocks.
+
+## How long launches last
+
+"Alive at day 1" depends on when you look: the same 7 Dec pump.fun cohort read 15.8% alive at one run and 2.2% twelve hours later, because the 24-hour trading window covers a different part of each token's life. So the headline comes from lifespans instead.
+
+`npm run lifespans` samples up to 8 tokens from every launch hour of every saved launch day and reads each token's hourly OHLCV across its launch pool and deepest pools. A token is trading in an hour with at least $100 of volume, and is gone once 24 hours pass without one. Its lifespan runs from launch to the end of its last such hour. Tokens still trading count up to their current age (censored), and survival by hour is a Kaplan-Meier estimate weighted by each hour's real launch count. Dead tokens are saved and never fetched again; only live ones are re-checked each run.
+
+## Graduation
+
+On pump.fun, graduates 3 to 6 days old are about 45 times likelier to still be alive than other launches (5 of 123 against 5 of 5,561). On Meteora DBC, 87% of launches "graduate", but 97% of those graduates sit in pools holding under $100: the creator sets the bar, and bots fill it.
+
+## Pages
+
+- `/` the headline, lifespans by launchpad, wallet check, token lookup, survival by day, graduation, the method finding, creator behaviour and an embed
+- `/t/<mint>` a death certificate for any token: launchpad, launch, last real hour, busiest hour, and how its life ranks against its launchpad. Has its own share image.
+- `/w/<address>` a wallet's launchpad graveyard with its own share image
+- `/report` the daily data note and a ready-to-post X thread
+- `/embed` the survival chart for newsletters
+
 ## How CoinGecko API is used
 
 | Endpoint | Used for |
 |---|---|
 | `GET /onchain/pools/megafilter` (`networks=solana`, `dexes`, `pool_created_hour_min/max`, `include=base_token`) | Sampling each launch hour per launchpad, and counting each hour's launches exactly by binary search over pages |
 | `GET /onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` | Scoring tokens: total liquidity, 24h volume, 24h trades from top pools, and `launchpad_details` for graduation |
+| `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour` | Lifespans: every sampled token's hourly volume across its pools, to find its last hour of real trading. Also each token's death certificate. |
+| `GET /onchain/networks/solana/tokens/{mint}/pools` | Token lookup, wallet check and death certificates: a token's launchpad, launch time and every pool |
 | `GET /onchain/networks/solana/dexes` | Finding launchpad DEX ids (pump-fun, meteora-dbc, raydium-launchlab, bags-fm, letsbonk-fun, moonshot, moonit, boop-fun, heaven) |
 
 Notes from building it: fresh tokens can return `null` token-level liquidity and volume while their pools have the numbers, so the parser falls back to summing top pools. Tokens CoinGecko doesn't return are counted as dead, never dropped. CoinGecko data is attributed on every page, chart, embed and share card.
@@ -61,21 +83,24 @@ Day-30 chain sample (slow on the public RPC; set `RPC_URL` to a faster endpoint 
 LAUNCH_DATE=2026-11-07 BLOCKS=3000 npm run sample-chain
 ```
 
-Other scripts: `npm run smoke` checks the parser against live data with no key (GeckoTerminal public API), and `npm run finalize-chain` re-scores an existing chain cohort.
+Other scripts: `npm run lifespans` (hourly lifespans, also run by the scheduled job), `npm run measure-index` (the megafilter drop-off, about 1,000 calls), `npm run smoke` (checks the parser against live data with no key, through the GeckoTerminal public API) and `npm run finalize-chain` (re-scores an existing chain cohort).
 
 ## How it runs in production
 
-`.github/workflows/collect.yml` runs at 00:15 and 12:15 UTC: tests, collect, then commits `data/`. Each data commit rebuilds the site, so the page, the `/embed` chart and the share card stay current. The API key is a GitHub Actions secret and never reaches the browser.
+`.github/workflows/collect.yml` runs at 00:15 and 12:15 UTC: tests, collect, lifespans, report, then commits `data/`. Each data commit rebuilds the site, so the page, the `/embed` chart and the share card stay current. The API key is a GitHub Actions secret and never reaches the browser.
 
 ## Project layout
 
 ```
-scripts/       collect, sample-chain, finalize-chain, smoke
+scripts/       collect, lifespans, measure-index, report, sample-chain, finalize-chain, smoke
 src/lib/       survival rule and intervals, registry, hour strata, megafilter client,
-               Solana block sampling, creator behaviour, board (page data)
-src/app/       page, /embed, opengraph-image
+               lifespans (OHLCV, Kaplan-Meier), index bias, graduation, certificates,
+               Solana block sampling, creator behaviour, wallet check, board (page data)
+src/app/       page, /t/<mint>, /w/<address>, /report, /embed, share images, API routes
 data/registry  saved launch cohorts (the fixed denominators)
+data/lifespans per-token lifespans for each saved launch day
 data/chain     chain-sampled cohorts
+data/method.json  the megafilter drop-off measurement
 docs/SCOPE.md  the plan, findings and method in detail
 ```
 
