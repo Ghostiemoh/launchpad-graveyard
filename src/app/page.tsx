@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EmbedCode } from "@/components/EmbedCode";
 import { IndexChart } from "@/components/IndexChart";
+import { LifespanChart } from "@/components/LifespanChart";
 import { PageStage, Reveal, RollingNumber } from "@/components/motion";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { TokenLookup } from "@/components/TokenLookup";
@@ -11,7 +12,7 @@ import { CREATOR_STATUSES, type CreatorStatus } from "@/lib/creator";
 import { int, pct, shortDate } from "@/lib/format";
 import { cliffAge, listedShare } from "@/lib/indexBias";
 import { LAUNCHPADS } from "@/lib/launchpads";
-import { loadIndexBias, loadSiteData } from "@/lib/load";
+import { loadIndexBias, loadLifespans, loadSiteData } from "@/lib/load";
 import { DEFAULT_RULE } from "@/lib/survival";
 
 const CREATOR_LABEL: Record<CreatorStatus, string> = {
@@ -33,7 +34,7 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 }
 
 export default async function Home() {
-  const [{ cohorts, chain }, bias] = await Promise.all([loadSiteData(), loadIndexBias()]);
+  const [{ cohorts, chain, graduation }, bias, lifespans] = await Promise.all([loadSiteData(), loadIndexBias(), loadLifespans()]);
   const board = buildBoard(cohorts);
   const ages = [...new Set(board.rows.flatMap((r) => r.points.map((p) => p.ageDays)))].sort((a, b) => a - b);
   const latestChain = chain[chain.length - 1];
@@ -57,6 +58,14 @@ export default async function Home() {
   const pumpPerDay = pumpDays.length ? pumpDays[Math.floor(pumpDays.length / 2)] : null;
   const chain30 = chain.find((c) => c.ageDays >= 28);
 
+  // Lifespans: launchpads with enough sampled tokens to draw a curve, biggest first.
+  const lives = (lifespans?.launchpads ?? [])
+    .filter((l) => l.sampled >= 40)
+    .sort((a, b) => b.population - a.population);
+  const pumpLife = lives.find((l) => l.launchpad === "pump-fun");
+  const grads = graduation.filter((g) => g.graduated > 0 && g.total >= 200).sort((a, b) => b.total - a.total);
+  const hours = (h: number | null) => (h === null ? "n/a" : h < 1 ? "under an hour" : h < 48 ? `${Math.round(h)} hours` : `${Math.round(h / 24)} days`);
+
   return (
     <PageStage>
       <main className="mx-auto flex w-full max-w-5xl flex-col gap-8 px-5 py-12 sm:py-16">
@@ -78,7 +87,25 @@ export default async function Home() {
           </div>
         </header>
 
-        {board.headline ? (
+        {pumpLife ? (
+          <Card className="relative overflow-hidden">
+            <div
+              aria-hidden
+              className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[var(--critical)] opacity-[0.12] blur-3xl"
+            />
+            <p className="relative text-[clamp(3.5rem,12vw,7rem)] font-semibold leading-none tracking-tight text-[var(--ink-1)]">
+              <RollingNumber value={pct(1 - pumpLife.at.h24)} />
+            </p>
+            <p className="mt-4 max-w-2xl text-lg text-[var(--ink-1)]">
+              of {nameOf("pump-fun")} launches stop trading within 24 hours.
+            </p>
+            <p className="mt-2 max-w-2xl text-sm text-[var(--ink-2)]">
+              {pct(pumpLife.neverActive)} never have a single hour with ${int(lifespans!.minHourUsd)} of volume. From hourly trading of{" "}
+              {int(pumpLife.sampled)} tokens sampled across {pumpLife.launchDates.length} launch days, weighted to stand for{" "}
+              {int(pumpLife.population)} launches.
+            </p>
+          </Card>
+        ) : board.headline ? (
           <Card className="relative overflow-hidden">
             <div
               aria-hidden
@@ -100,6 +127,55 @@ export default async function Home() {
           <Card>
             <p className="text-[var(--ink-2)]">No cohorts scored yet. Run the collector to fill this page.</p>
           </Card>
+        )}
+
+
+        {lives.length > 0 && (
+          <Reveal at={1}>
+            <Card>
+              <h2 className="text-xl font-semibold text-[var(--ink-1)]">How long launches keep trading</h2>
+              <p className="mb-6 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
+                Hour by hour, from CoinGecko pool OHLCV. A token is trading in an hour with at least ${int(lifespans!.minHourUsd)} of
+                volume across its pools, and counts as gone once {lifespans!.deadAfterHours} hours pass without one. Tokens still
+                trading count up to their current age (Kaplan-Meier), so young cohorts don&apos;t flatter the curve.
+              </p>
+              <LifespanChart
+                lines={lives.map((l) => ({ launchpad: l.launchpad, name: nameOf(l.launchpad), sampled: l.sampled, curve: l.curve }))}
+              />
+              <div className="mt-6 overflow-x-auto">
+                <table className="w-full min-w-[620px] border-collapse text-left text-sm">
+                  <caption className="sr-only">Lifespan of launched tokens by launchpad</caption>
+                  <thead>
+                    <tr className="border-b border-[var(--hairline)] text-[var(--ink-2)]">
+                      <th scope="col" className="py-3 pr-4 font-medium">Launchpad</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">Half gone after</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">Trading at 1h</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">at 24h</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">at 3 days</th>
+                      <th scope="col" className="py-3 pl-3 text-right font-medium">Sampled</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {lives.map((l) => (
+                      <tr key={l.launchpad} className="border-b border-[var(--hairline)] last:border-0">
+                        <th scope="row" className="py-3 pr-4 font-medium text-[var(--ink-1)]">
+                          <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: seriesVar(l.launchpad) }} />
+                          {nameOf(l.launchpad)}
+                        </th>
+                        <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">
+                          {l.medianHours === 0 ? "never traded" : hours(l.medianHours)}
+                        </td>
+                        <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h1)}</td>
+                        <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h24)}</td>
+                        <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h72)}</td>
+                        <td className="py-3 pl-3 text-right tabular-nums text-[var(--ink-2)]">{int(l.sampled)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          </Reveal>
         )}
 
         <Reveal at={1}>
@@ -198,6 +274,55 @@ export default async function Home() {
           </Reveal>
         )}
 
+
+
+        {grads.length > 0 && (
+          <Reveal at={4}>
+            <Card>
+              <h2 className="text-xl font-semibold text-[var(--ink-1)]">Does graduating help?</h2>
+              <p className="mb-5 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
+                Graduation is when a token fills its bonding curve and moves to a regular pool. Tokens {grads[0].ages[0]} to{" "}
+                {grads[0].ages[grads[0].ages.length - 1]} days old, alive by the rule above. On some launchpads the creator sets the
+                bar, so &ldquo;graduates&rdquo; there often move into pools holding a few dollars.
+              </p>
+              <div className="overflow-x-auto">
+                <table className="w-full min-w-[640px] border-collapse text-left text-sm">
+                  <caption className="sr-only">Graduation rate and survival of graduates against other launches</caption>
+                  <thead>
+                    <tr className="border-b border-[var(--hairline)] text-[var(--ink-2)]">
+                      <th scope="col" className="py-3 pr-4 font-medium">Launchpad</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">Graduated</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">Graduates alive</th>
+                      <th scope="col" className="px-3 py-3 text-right font-medium">Others alive</th>
+                      <th scope="col" className="py-3 pl-3 text-right font-medium">Graduates under $100 liquidity</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {grads.map((g) => {
+                      const others = g.total - g.graduated;
+                      return (
+                        <tr key={g.launchpad} className="border-b border-[var(--hairline)] last:border-0">
+                          <th scope="row" className="py-3 pr-4 font-medium text-[var(--ink-1)]">
+                            <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: seriesVar(g.launchpad) }} />
+                            {nameOf(g.launchpad)}
+                          </th>
+                          <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(g.graduated / g.total)}</td>
+                          <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]" title={`${int(g.graduatesAlive)} of ${int(g.graduated)}`}>
+                            {pct(g.graduatesAlive / g.graduated)} <span className="text-[var(--ink-3)]">({int(g.graduatesAlive)}/{int(g.graduated)})</span>
+                          </td>
+                          <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]" title={`${int(g.othersAlive)} of ${int(others)}`}>
+                            {others ? pct(g.othersAlive / others) : "n/a"} <span className="text-[var(--ink-3)]">({int(g.othersAlive)}/{int(others)})</span>
+                          </td>
+                          <td className="py-3 pl-3 text-right tabular-nums text-[var(--ink-1)]">{pct(g.hollow / g.graduated)}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </Card>
+          </Reveal>
+        )}
 
         {bias && indexLines.length > 0 && (
           <Reveal at={5}>

@@ -5,8 +5,10 @@ import { cacheLife } from "next/cache";
 import type { BoardCohort } from "./board";
 import type { CreatorStatus } from "./creator";
 import type { IndexBias } from "./indexBias";
+import type { LifespanSummary } from "./lifespan";
 import { measureTransitions, parseFollowups, type FollowupLine, type Transition } from "./followups";
-import type { SurvivalResult } from "./survival";
+import { graduationStats, type GraduationStat } from "./graduation";
+import { DEFAULT_RULE, type SurvivalResult, type TokenSnapshot } from "./survival";
 
 export interface ChainSummary {
   launchDate: string;
@@ -19,6 +21,7 @@ export interface ChainSummary {
 export interface SiteData {
   cohorts: BoardCohort[];
   chain: ChainSummary[];
+  graduation: GraduationStat[];
 }
 
 const DATA = join(process.cwd(), "data");
@@ -61,9 +64,11 @@ export async function loadSiteData(): Promise<SiteData> {
   cacheLife("max");
 
   const cohorts: BoardCohort[] = [];
+  let graduation: GraduationStat[] = [];
   const latest = join(DATA, "latest.json");
   if (existsSync(latest)) {
-    const json = JSON.parse(await readFile(latest, "utf8")) as { cohorts: BoardCohort[] };
+    const json = JSON.parse(await readFile(latest, "utf8")) as { cohorts: Array<BoardCohort & { tokens?: TokenSnapshot[] }> };
+    graduation = graduationStats(json.cohorts, DEFAULT_RULE);
     // Drop token lists: the page only needs scores.
     for (const c of json.cohorts) {
       cohorts.push({
@@ -101,7 +106,7 @@ export async function loadSiteData(): Promise<SiteData> {
     }
   }
 
-  return { cohorts, chain };
+  return { cohorts, chain, graduation };
 }
 
 /** The megafilter drop-off measurement (scripts/measure-index.ts), if it has run. */
@@ -111,4 +116,20 @@ export async function loadIndexBias(): Promise<IndexBias | null> {
   const file = join(DATA, "method.json");
   if (!existsSync(file)) return null;
   return JSON.parse(await readFile(file, "utf8")) as IndexBias;
+}
+
+export interface LifespanFile {
+  measuredAt: string;
+  minHourUsd: number;
+  deadAfterHours: number;
+  launchpads: LifespanSummary[];
+}
+
+/** Lifespan summary (scripts/lifespans.ts), if it has run. */
+export async function loadLifespans(): Promise<LifespanFile | null> {
+  "use cache";
+  cacheLife("max");
+  const file = join(DATA, "lifespans.json");
+  if (!existsSync(file)) return null;
+  return JSON.parse(await readFile(file, "utf8")) as LifespanFile;
 }
