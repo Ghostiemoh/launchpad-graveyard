@@ -65,7 +65,7 @@ The track lens asks whether the insight is original, accurate and shareable. Tha
 
 **Sampling.** Megafilter returns 20 pools per page and only sorts newest first. pump.fun launches tens of thousands of tokens a day, so counting every one is out. For each launchpad and each UTC launch day we query its 24 hours as one-hour windows using `pool_created_hour_min/max` and take the first 3 pages (60 launches) of each. Each hour also gets its exact launch count, found by binary search over pages (about 8 calls an hour for pump.fun). Survival is the hour-weighted average of the per-hour rates (stratified sampling), with a 95% interval from Agresti-adjusted per-hour variance and a finite-population correction. The site shows the weighted rate, the sample size and the number of launches it stands for.
 
-Why the weighting matters: letsbonk launched 1,029 tokens on 2 Dec, and 600 of them came in two hours (02:00 and 03:00 UTC). With a flat 60-per-hour cap, those two hours counted the same as hours with 2 launches.
+Why the weighting matters: letsbonk launched 1,029 tokens on 2 Dec, and 600 of them came in two consecutive hours. With a flat 60-per-hour cap, those two hours counted the same as hours with 2 launches.
 
 **Megafilter drops dead pools after about a week (found 7 Dec).** The first draft assumed that querying pools created 7 or 30 days ago would give a fair cohort. It doesn't. Pools found in one hour window, for pump.fun:
 
@@ -82,6 +82,10 @@ Meteora DBC drops the same way (about 100 an hour at day 3, 3 at day 7). To chec
 3. **Day 30 needs a different source.** We can't wait 30 days. Options are in "Open decision" below.
 
 Rule of thumb for the site: only publish a rate whose denominator came from the registry or from the chain, never from an old megafilter query.
+
+**Hour labels drifted on long runs (found 9 Dec).** The collector computed a launch day's 24 windows from one timestamp at the start of a run, but megafilter measures age when each request arrives. The first run registered five days at once, so later queries were up to about two hours off: a token created at 02:02 UTC sits in saved "hour 0". Each saved day is still 24 consecutive one-hour windows with exact counts, so its rates hold, but it spans roughly 22:00 to 22:00, not midnight to midnight. Windows are now computed at query time and new files carry `alignedHours: true`; the report names clock hours only for those.
+
+**"Day 1" depends on the hour you look (found 9 Dec).** The alive rule uses a trailing 24-hour window, so a cohort read 11 to 35 hours after launch counts most tokens' first burst and one read 24 to 48 hours after doesn't. The same 7 Dec pump.fun cohort read 15.8% alive at 11:06 and 2.2% at 23:42 the next day. The headline now comes from lifespans (share still trading 24 hours after launch), which are measured at a fixed age.
 
 **Day 30, resolved 7 Dec.** Chain sampling, option (a): pump.fun launches from 7 Nov sampled from 2,993 Solana blocks on the public RPC, 295 launches, scored through `tokens/multi`. 0 alive at day 30 (95% upper bound 1.3%). Other launchpads stay at days 1 to 7 from the registry.
 
