@@ -167,7 +167,8 @@ function WalletResult({ w, origin }: { w: WalletAssessment; origin: string }) {
       ? `${s.dead} of ${judged} launchpad tokens in this wallet are dead${s.valueDeadUsd >= 0.01 ? `, holding ${money(s.valueDeadUsd)}` : ""}.`
       : "Every launchpad token here is under a day old.";
   const shareText = `${s.dead} of my ${judged} launchpad tokens are dead. Check your wallet's graveyard:`;
-  const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(origin)}`;
+  // The receipt page carries this wallet's own share image.
+  const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(`${origin}/w/${w.owner}`)}`;
 
   return (
     <div className="flex flex-col gap-4 rounded-2xl border border-[var(--hairline)] bg-black/30 p-5">

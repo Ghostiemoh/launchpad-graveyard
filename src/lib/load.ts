@@ -2,12 +2,14 @@ import { existsSync } from "node:fs";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { cacheLife } from "next/cache";
-import type { BoardCohort } from "./board";
 import type { CreatorStatus } from "./creator";
+import { buildBoard, type BoardCohort } from "./board";
 import { buildCertificate, type Certificate } from "./certificate";
+import { createRpc } from "./chain";
 import { createClient } from "./client";
 import type { IndexBias } from "./indexBias";
 import { isMint } from "./odds";
+import { assessWallet, type WalletAssessment } from "./wallet";
 import type { LifespanSummary } from "./lifespan";
 import { measureTransitions, parseFollowups, type FollowupLine, type Transition } from "./followups";
 import { graduationStats, type GraduationStat } from "./graduation";
@@ -147,6 +149,45 @@ export async function loadCertificate(mint: string): Promise<Certificate | null>
   const curves = Object.fromEntries((lifespans?.launchpads ?? []).map((l) => [l.launchpad, l.curve]));
   try {
     return await buildCertificate(createClient({ apiKey, maxRetries: 1 }), mint, Math.floor(Date.now() / 1000), curves);
+  } catch {
+    return null;
+  }
+}
+
+export interface WalletReceipt {
+  owner: string;
+  launchpadTokens: number;
+  summary: WalletAssessment["summary"];
+  /** Dead tokens, most value first, for the receipt. */
+  dead: Array<{ mint: string; label: string; launchpad: string | null; valueUsd: number | null }>;
+}
+
+/** A wallet's launchpad graveyard, cached for an hour so shared links don't spend calls. */
+export async function loadWalletReceipt(owner: string): Promise<WalletReceipt | null> {
+  "use cache";
+  cacheLife("hours");
+  const apiKey = process.env.COINGECKO_API_KEY;
+  if (!apiKey || !isMint(owner)) return null;
+  try {
+    const rpc = createRpc(process.env.RPC_URL || "https://api.mainnet-beta.solana.com", { perMinute: 120, maxRetries: 2 });
+    const holdings = await rpc.getHoldings(owner);
+    const { cohorts } = await loadSiteData();
+    const w = await assessWallet({
+      client: createClient({ apiKey, maxRetries: 1 }),
+      owner,
+      holdings,
+      rows: buildBoard(cohorts).rows,
+      transitions: await loadTransitions(),
+    });
+    return {
+      owner,
+      launchpadTokens: w.launchpadTokens,
+      summary: w.summary,
+      dead: w.tokens
+        .filter((t) => t.status === "dead")
+        .sort((a, b) => (b.valueUsd ?? 0) - (a.valueUsd ?? 0))
+        .map((t) => ({ mint: t.mint, label: t.symbol ?? t.name ?? `${t.mint.slice(0, 6)}…`, launchpad: t.launchpadName, valueUsd: t.valueUsd })),
+    };
   } catch {
     return null;
   }
