@@ -5,12 +5,15 @@
 import { buildBoard, MIN_POPULATION, type BoardCohort } from "./board";
 import { int, pct, shortDate } from "./format";
 import { LAUNCHPADS } from "./launchpads";
+import type { LifespanSummary } from "./lifespan";
 import type { HourStratum } from "./strata";
 
 export interface ReportInput {
   cohorts: Array<BoardCohort & { graduation?: { count: number; rate: number | null } }>;
   /** Hour strata of the newest launch day, per launchpad (from the registry). */
   hours: Record<string, HourStratum[]>;
+  /** Lifespan summaries (data/lifespans.json). When present, the headline uses the 24-hour figure. */
+  lifespans?: LifespanSummary[];
   siteUrl: string;
 }
 
@@ -23,6 +26,8 @@ export interface Report {
 }
 
 const BURST_RATIO = 3;
+/** Lifespan summaries need this many sampled tokens to lead the report. */
+const MIN_LIFESPAN_SAMPLE = 40;
 /** A burst also needs real volume: a 22x jump from half a launch an hour means nothing. */
 const BURST_MIN = 50;
 const nameOf = (id: string) => LAUNCHPADS.find((l) => l.id === id)?.name ?? id;
@@ -43,7 +48,7 @@ function median(xs: number[]): number {
 
 const hh = (h: number) => `${String(h).padStart(2, "0")}:00`;
 
-export function buildReport({ cohorts, hours, siteUrl }: ReportInput): Report | null {
+export function buildReport({ cohorts, hours, siteUrl, lifespans = [] }: ReportInput): Report | null {
   const registry = cohorts.filter((c) => c.source === "registry");
   const day1 = registry.filter((c) => c.ageDays === 1);
   if (day1.length === 0) return null;
@@ -60,7 +65,12 @@ export function buildReport({ cohorts, hours, siteUrl }: ReportInput): Report | 
 
   const lead = [...ranked].sort((a, b) => b.p.population - a.p.population)[0];
   const leadName = lead.r.name;
-  const headline = `${pct(1 - lead.p.rate)} of ${leadName} tokens launched on ${when} had no real market a day later.`;
+  // The 24-hour lifespan figure is measured at a fixed age; the day-1 rate drifts with the hour the collector runs.
+  const lives = lifespans.filter((l) => l.sampled >= MIN_LIFESPAN_SAMPLE);
+  const leadLife = lives.find((l) => l.launchpad === lead.r.launchpad);
+  const headline = leadLife
+    ? `${pct(1 - leadLife.at.h24)} of ${leadName} launches stop trading within 24 hours.`
+    : `${pct(1 - lead.p.rate)} of ${leadName} tokens launched on ${when} had no real market a day later.`;
 
   const facts: string[] = [];
 
@@ -79,8 +89,13 @@ export function buildReport({ cohorts, hours, siteUrl }: ReportInput): Report | 
     }
   }
 
-  // Best and worst day-1 survival.
-  if (ranked.length >= 2) {
+  // Best and worst: share still trading at 24 hours when lifespans exist, else day-1 survival.
+  if (lives.length >= 2) {
+    const byLife = [...lives].sort((a, b) => b.at.h24 - a.at.h24);
+    facts.push(
+      `Still trading 24 hours after launch: ${nameOf(byLife[0].launchpad)} ${pct(byLife[0].at.h24)}, ${nameOf(byLife.at(-1)!.launchpad)} ${pct(byLife.at(-1)!.at.h24)}.`,
+    );
+  } else if (ranked.length >= 2) {
     const byRate = [...ranked].sort((a, b) => b.p.rate - a.p.rate);
     const best = byRate[0];
     const worst = byRate.at(-1)!;

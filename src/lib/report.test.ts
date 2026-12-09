@@ -103,3 +103,28 @@ describe("buildReport", () => {
     expect(buildReport({ ...input, cohorts: input.cohorts.filter((c) => c.ageDays !== 1) })).toBeNull();
   });
 });
+
+describe("buildReport with lifespans", () => {
+  const life = (launchpad: string, h24: number) => ({
+    launchpad,
+    launchDates: ["2026-12-06"],
+    sampled: 150,
+    population: 30_000,
+    dead: 140,
+    medianHours: 1,
+    at: { h1: 0.4, h6: 0.2, h24, h72: 0.01 },
+    neverActive: 0.3,
+    curve: [],
+  });
+
+  it("leads with the share that stops trading within 24 hours", () => {
+    const r = buildReport({ ...input, lifespans: [life("pump-fun", 0.03), life("raydium-launchlab", 0.2)] })!;
+    expect(r.headline).toBe("97% of Pump.fun launches stop trading within 24 hours.");
+    expect(r.facts).toContain("Still trading 24 hours after launch: Raydium LaunchLab 20%, Pump.fun 3.0%.");
+  });
+
+  it("ignores lifespans with too small a sample", () => {
+    const r = buildReport({ ...input, lifespans: [{ ...life("pump-fun", 0.03), sampled: 5 }] })!;
+    expect(r.headline).toBe("83% of Pump.fun tokens launched on 7 Dec had no real market a day later.");
+  });
+});

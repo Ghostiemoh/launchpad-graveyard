@@ -8,6 +8,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { BoardCohort } from "../src/lib/board";
+import type { LifespanSummary } from "../src/lib/lifespan";
 import { buildReport } from "../src/lib/report";
 import type { HourStratum } from "../src/lib/strata";
 
@@ -29,7 +30,10 @@ async function main() {
     }
   }
 
-  const report = buildReport({ cohorts, hours, siteUrl: SITE_URL });
+  const lifespans = existsSync("data/lifespans.json")
+    ? (JSON.parse(await readFile("data/lifespans.json", "utf8")) as { launchpads: LifespanSummary[] }).launchpads
+    : [];
+  const report = buildReport({ cohorts, hours, siteUrl: SITE_URL, lifespans });
   if (!report) throw new Error("Not enough data for a report");
 
   await mkdir("data/reports", { recursive: true });
