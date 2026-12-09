@@ -1,0 +1,296 @@
+{
+  "measuredAt": "2026-12-09T07:53:27.512Z",
+  "hourOfDay": 12,
+  "listed": {
+    "pump-fun": [
+      {
+        "ageDays": 1,
+        "pools": 2030
+      },
+      {
+        "ageDays": 2,
+        "pools": 2054
+      },
+      {
+        "ageDays": 3,
+        "pools": 1788
+      },
+      {
+        "ageDays": 4,
+        "pools": 2233
+      },
+      {
+        "ageDays": 5,
+        "pools": 1805
+      },
+      {
+        "ageDays": 6,
+        "pools": 1931
+      },
+      {
+        "ageDays": 7,
+        "pools": 244
+      },
+      {
+        "ageDays": 8,
+        "pools": 94
+      },
+      {
+        "ageDays": 9,
+        "pools": 43
+      },
+      {
+        "ageDays": 10,
+        "pools": 53
+      },
+      {
+        "ageDays": 12,
+        "pools": 38
+      },
+      {
+        "ageDays": 14,
+        "pools": 31
+      },
+      {
+        "ageDays": 17,
+        "pools": 22
+      },
+      {
+        "ageDays": 21,
+        "pools": 21
+      },
+      {
+        "ageDays": 25,
+        "pools": 19
+      },
+      {
+        "ageDays": 30,
+        "pools": 5
+      }
+    ],
+    "meteora-dbc": [
+      {
+        "ageDays": 1,
+        "pools": 91
+      },
+      {
+        "ageDays": 2,
+        "pools": 99
+      },
+      {
+        "ageDays": 3,
+        "pools": 96
+      },
+      {
+        "ageDays": 4,
+        "pools": 69
+      },
+      {
+        "ageDays": 5,
+        "pools": 106
+      },
+      {
+        "ageDays": 6,
+        "pools": 107
+      },
+      {
+        "ageDays": 7,
+        "pools": 3
+      },
+      {
+        "ageDays": 8,
+        "pools": 1
+      },
+      {
+        "ageDays": 9,
+        "pools": 3
+      },
+      {
+        "ageDays": 10,
+        "pools": 1
+      },
+      {
+        "ageDays": 12,
+        "pools": 0
+      },
+      {
+        "ageDays": 14,
+        "pools": 0
+      },
+      {
+        "ageDays": 17,
+        "pools": 1
+      },
+      {
+        "ageDays": 21,
+        "pools": 0
+      },
+      {
+        "ageDays": 25,
+        "pools": 1
+      },
+      {
+        "ageDays": 30,
+        "pools": 0
+      }
+    ],
+    "raydium-launchlab": [
+      {
+        "ageDays": 1,
+        "pools": 22
+      },
+      {
+        "ageDays": 2,
+        "pools": 18
+      },
+      {
+        "ageDays": 3,
+        "pools": 23
+      },
+      {
+        "ageDays": 4,
+        "pools": 22
+      },
+      {
+        "ageDays": 5,
+        "pools": 17
+      },
+      {
+        "ageDays": 6,
+        "pools": 14
+      },
+      {
+        "ageDays": 7,
+        "pools": 5
+      },
+      {
+        "ageDays": 8,
+        "pools": 2
+      },
+      {
+        "ageDays": 9,
+        "pools": 2
+      },
+      {
+        "ageDays": 10,
+        "pools": 1
+      },
+      {
+        "ageDays": 12,
+        "pools": 0
+      },
+      {
+        "ageDays": 14,
+        "pools": 1
+      },
+      {
+        "ageDays": 17,
+        "pools": 1
+      },
+      {
+        "ageDays": 21,
+        "pools": 0
+      },
+      {
+        "ageDays": 25,
+        "pools": 0
+      },
+      {
+        "ageDays": 30,
+        "pools": 0
+      }
+    ],
+    "letsbonk-fun": [
+      {
+        "ageDays": 1,
+        "pools": 5
+      },
+      {
+        "ageDays": 2,
+        "pools": 1
+      },
+      {
+        "ageDays": 3,
+        "pools": 0
+      },
+      {
+        "ageDays": 4,
+        "pools": 1
+      },
+      {
+        "ageDays": 5,
+        "pools": 0
+      },
+      {
+        "ageDays": 6,
+        "pools": 6
+      },
+      {
+        "ageDays": 7,
+        "pools": 0
+      },
+      {
+        "ageDays": 8,
+        "pools": 0
+      },
+      {
+        "ageDays": 9,
+        "pools": 0
+      },
+      {
+        "ageDays": 10,
+        "pools": 0
+      },
+      {
+        "ageDays": 12,
+        "pools": 0
+      },
+      {
+        "ageDays": 14,
+        "pools": 0
+      },
+      {
+        "ageDays": 17,
+        "pools": 0
+      },
+      {
+        "ageDays": 21,
+        "pools": 0
+      },
+      {
+        "ageDays": 25,
+        "pools": 0
+      },
+      {
+        "ageDays": 30,
+        "pools": 0
+      }
+    ]
+  },
+  "naive": [
+    {
+      "launchpad": "pump-fun",
+      "ageDays": 30,
+      "listed": 199,
+      "alive": 2,
+      "rate": 0.010050251256281407,
+      "sampled": false
+    },
+    {
+      "launchpad": "pump-fun",
+      "ageDays": 8,
+      "listed": 1388,
+      "alive": 12,
+      "rate": 0.008645533141210375,
+      "sampled": true
+    },
+    {
+      "launchpad": "meteora-dbc",
+      "ageDays": 8,
+      "listed": 18,
+      "alive": 0,
+      "rate": 0,
+      "sampled": false
+    }
+  ]
+}

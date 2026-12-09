@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EmbedCode } from "@/components/EmbedCode";
+import { IndexChart } from "@/components/IndexChart";
 import { PageStage, Reveal, RollingNumber } from "@/components/motion";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { TokenLookup } from "@/components/TokenLookup";
@@ -8,7 +9,9 @@ import { seriesVar } from "@/lib/series";
 import { buildBoard } from "@/lib/board";
 import { CREATOR_STATUSES, type CreatorStatus } from "@/lib/creator";
 import { int, pct, shortDate } from "@/lib/format";
-import { loadSiteData } from "@/lib/load";
+import { cliffAge, listedShare } from "@/lib/indexBias";
+import { LAUNCHPADS } from "@/lib/launchpads";
+import { loadIndexBias, loadSiteData } from "@/lib/load";
 import { DEFAULT_RULE } from "@/lib/survival";
 
 const CREATOR_LABEL: Record<CreatorStatus, string> = {
@@ -30,13 +33,29 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 }
 
 export default async function Home() {
-  const { cohorts, chain } = await loadSiteData();
+  const [{ cohorts, chain }, bias] = await Promise.all([loadSiteData(), loadIndexBias()]);
   const board = buildBoard(cohorts);
   const ages = [...new Set(board.rows.flatMap((r) => r.points.map((p) => p.ageDays)))].sort((a, b) => a - b);
   const latestChain = chain[chain.length - 1];
   const creatorTotal = latestChain?.creatorSplit
     ? Object.values(latestChain.creatorSplit).reduce((sum, r) => sum + r.total, 0)
     : 0;
+
+  // The index drop-off, for launchpads with enough launches per hour to read a shape.
+  const nameOf = (id: string) => LAUNCHPADS.find((l) => l.id === id)?.name ?? id;
+  const indexLines = bias
+    ? Object.entries(bias.listed)
+        .filter(([, pts]) => pts.filter((p) => p.ageDays <= 6).reduce((s, p) => s + p.pools, 0) / 6 >= 10)
+        .map(([launchpad, pts]) => ({ launchpad, name: nameOf(launchpad), points: listedShare(pts) }))
+    : [];
+  const pumpCliff = bias?.listed["pump-fun"] ? cliffAge(bias.listed["pump-fun"]) : null;
+  const naive30 = bias?.naive.find((n) => n.launchpad === "pump-fun" && n.ageDays === 30);
+  const pumpDays = cohorts
+    .filter((c) => c.launchpad === "pump-fun" && c.source === "registry" && c.weighted?.population)
+    .map((c) => c.weighted!.population)
+    .sort((a, b) => a - b);
+  const pumpPerDay = pumpDays.length ? pumpDays[Math.floor(pumpDays.length / 2)] : null;
+  const chain30 = chain.find((c) => c.ageDays >= 28);
 
   return (
     <PageStage>
@@ -175,6 +194,55 @@ export default async function Home() {
                   {board.noLaunches.length > 0 && `No launches found: ${board.noLaunches.map((s) => s.name).join(", ")}.`}
                 </p>
               )}
+            </Card>
+          </Reveal>
+        )}
+
+
+        {bias && indexLines.length > 0 && (
+          <Reveal at={5}>
+            <Card>
+              <h2 className="text-xl font-semibold text-[var(--ink-1)]">Why most launch survival numbers are wrong</h2>
+              <p className="mb-6 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
+                The obvious way to study old launches is to ask CoinGecko&apos;s onchain megafilter for pools created 7 or 30 days
+                ago. But about a week after launch it stops listing most dead pools. The chart counts every pool still listed for
+                one launch hour at each age{pumpCliff ? `: for ${nameOf("pump-fun")}, most of an hour's pools vanish at day ${pumpCliff}` : ""}.
+                Only survivors stay, so any rate read from what is left looks healthier than it is.
+              </p>
+              <IndexChart lines={indexLines} cliff={pumpCliff} />
+              {naive30 && (
+                <dl className="mt-8 grid gap-4 sm:grid-cols-3">
+                  <div className="rounded-2xl border border-[var(--hairline)] p-4">
+                    <dt className="text-sm text-[var(--ink-2)]">Still listed for a {nameOf("pump-fun")} launch day 30 days ago</dt>
+                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{int(naive30.listed)}</dd>
+                    {pumpPerDay && (
+                      <dd className="mt-1 text-sm text-[var(--ink-2)]">of about {int(Math.round(pumpPerDay / 1000) * 1000)} launched on a typical day</dd>
+                    )}
+                  </div>
+                  <div className="rounded-2xl border border-[var(--hairline)] p-4">
+                    <dt className="text-sm text-[var(--ink-2)]">Day-30 survival read off what is still listed</dt>
+                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{pct(naive30.rate)}</dd>
+                    <dd className="mt-1 text-sm text-[var(--ink-2)]">
+                      {int(naive30.alive)} of {int(naive30.listed)} alive
+                    </dd>
+                  </div>
+                  {chain30 && (
+                    <div className="rounded-2xl border border-[var(--hairline)] p-4">
+                      <dt className="text-sm text-[var(--ink-2)]">Day-30 survival from launches sampled on Solana</dt>
+                      <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{pct(chain30.survival.rate)}</dd>
+                      <dd className="mt-1 text-sm text-[var(--ink-2)]">
+                        {int(chain30.survival.alive)} of {int(chain30.survival.total)} alive, 95% upper bound {pct(chain30.survival.high)}
+                      </dd>
+                    </div>
+                  )}
+                </dl>
+              )}
+              <p className="mt-6 max-w-3xl text-sm text-[var(--ink-2)]">
+                How this site avoids it: every launch day is saved while megafilter still lists all of it, sampled by hour and
+                weighted by each hour&apos;s exact launch count, and the same saved tokens are re-scored every run. Cohorts older than
+                a week come straight from Solana blocks. Measured {shortDate(bias.measuredAt.slice(0, 10))} with{" "}
+                <code className="text-[var(--ink-1)]">npm run measure-index</code>.
+              </p>
             </Card>
           </Reveal>
         )}

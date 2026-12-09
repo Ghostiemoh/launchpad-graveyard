@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { cacheLife } from "next/cache";
 import type { BoardCohort } from "./board";
 import type { CreatorStatus } from "./creator";
+import type { IndexBias } from "./indexBias";
 import { measureTransitions, parseFollowups, type FollowupLine, type Transition } from "./followups";
 import type { SurvivalResult } from "./survival";
 
@@ -101,4 +102,13 @@ export async function loadSiteData(): Promise<SiteData> {
   }
 
   return { cohorts, chain };
+}
+
+/** The megafilter drop-off measurement (scripts/measure-index.ts), if it has run. */
+export async function loadIndexBias(): Promise<IndexBias | null> {
+  "use cache";
+  cacheLife("max");
+  const file = join(DATA, "method.json");
+  if (!existsSync(file)) return null;
+  return JSON.parse(await readFile(file, "utf8")) as IndexBias;
 }
