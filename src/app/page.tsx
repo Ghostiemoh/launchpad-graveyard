@@ -60,7 +60,8 @@ export default async function Home() {
 
   // Lifespans: launchpads with enough sampled tokens to draw a curve, biggest first.
   const lives = (lifespans?.launchpads ?? [])
-    .filter((l) => l.sampled >= 40)
+    // Small launchpads give a handful of tokens over a week; too few for a curve.
+    .filter((l) => l.sampled >= 150)
     .sort((a, b) => b.population - a.population);
   const pumpLife = lives.find((l) => l.launchpad === "pump-fun");
   const grads = graduation.filter((g) => g.graduated > 0 && g.total >= 200).sort((a, b) => b.total - a.total);
@@ -137,7 +138,8 @@ export default async function Home() {
               <p className="mb-6 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
                 Hour by hour, from CoinGecko pool OHLCV. A token is trading in an hour with at least ${int(lifespans!.minHourUsd)} of
                 volume across its pools, and counts as gone once {lifespans!.deadAfterHours} hours pass without one. Tokens still
-                trading count up to their current age (Kaplan-Meier), so young cohorts don&apos;t flatter the curve.
+                trading count up to their current age (Kaplan-Meier), so young cohorts don&apos;t flatter the curve. Trading is read in
+                clock hours, so the first hour is coarse.
               </p>
               <LifespanChart
                 lines={lives.map((l) => ({ launchpad: l.launchpad, name: nameOf(l.launchpad), sampled: l.sampled, curve: l.curve }))}
@@ -163,7 +165,7 @@ export default async function Home() {
                           {nameOf(l.launchpad)}
                         </th>
                         <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">
-                          {l.medianHours === 0 ? "never traded" : hours(l.medianHours)}
+                          {l.medianHours === 0 ? "never a $100 hour" : hours(l.medianHours)}
                         </td>
                         <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h1)}</td>
                         <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h24)}</td>

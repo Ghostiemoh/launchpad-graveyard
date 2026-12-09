@@ -29,7 +29,7 @@ export interface Report {
 
 const BURST_RATIO = 3;
 /** Lifespan summaries need this many sampled tokens to lead the report. */
-const MIN_LIFESPAN_SAMPLE = 40;
+const MIN_LIFESPAN_SAMPLE = 150;
 /** A burst also needs real volume: a 22x jump from half a launch an hour means nothing. */
 const BURST_MIN = 50;
 const nameOf = (id: string) => LAUNCHPADS.find((l) => l.id === id)?.name ?? id;

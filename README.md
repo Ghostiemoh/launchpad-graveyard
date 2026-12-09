@@ -4,9 +4,17 @@ How many Solana launchpad tokens still have a market one, three, seven and thirt
 
 **Live:** https://lpgy.ghostiemoh.com
 
-Launchpad Graveyard tracks fixed launch cohorts from pump.fun, Meteora DBC, Raydium LaunchLab, bags.fm and smaller launchpads, re-scores them twice a day, and publishes survival curves with confidence intervals. The headline on 7 Dec 2026: about 87% of pump.fun launches have no real market one day after launch, and about 99.7% have none by day five.
+Launchpad Graveyard tracks fixed launch cohorts from pump.fun, Meteora DBC, Raydium LaunchLab, bags.fm and smaller launchpads, re-scores them twice a day, and measures how many hours each launch kept trading from CoinGecko's hourly pool data. The headline on 9 Dec 2026: 98% of pump.fun launches stop trading within 24 hours, only 12% still trade an hour after launch, and 32% never have a single hour with $100 of volume.
 
 Built for the CoinGecko x Superteam hackathon, Long Tail: Analytics, Data & Media track.
+
+![Home page: 98% of pump.fun launches stop trading within 24 hours](docs/screenshots/home.png)
+
+| | |
+|---|---|
+| ![How long launches keep trading, by launchpad](docs/screenshots/lifespans.png) | ![Why most launch survival numbers are wrong: megafilter drops dead pools at day 7](docs/screenshots/method.png) |
+
+![Does graduating help? Graduates against everyone else, by launchpad](docs/screenshots/graduation.png)
 
 ## What counts as alive
 
