@@ -1,0 +1,599 @@
+{
+  "measuredAt": "2026-12-09T07:59:57.000Z",
+  "minHourUsd": 100,
+  "deadAfterHours": 24,
+  "launchpads": [
+    {
+      "launchpad": "pump-fun",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 1152,
+      "population": 230977,
+      "dead": 1142,
+      "medianHours": 2.5,
+      "at": {
+        "h1": 0.6774218861618256,
+        "h6": 0.04556027223489785,
+        "h24": 0.023411963095892666,
+        "h72": 0.009022647428234092
+      },
+      "neverActive": 0.32257811383817436,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0.6774
+        },
+        {
+          "hours": 1.5,
+          "survival": 0.5213
+        },
+        {
+          "hours": 2.5,
+          "survival": 0.3382
+        },
+        {
+          "hours": 3.5,
+          "survival": 0.0815
+        },
+        {
+          "hours": 4.5,
+          "survival": 0.0528
+        },
+        {
+          "hours": 5.5,
+          "survival": 0.0456
+        },
+        {
+          "hours": 6.5,
+          "survival": 0.044
+        },
+        {
+          "hours": 7.5,
+          "survival": 0.0364
+        },
+        {
+          "hours": 8.5,
+          "survival": 0.0344
+        },
+        {
+          "hours": 9.5,
+          "survival": 0.0319
+        },
+        {
+          "hours": 10.5,
+          "survival": 0.03
+        },
+        {
+          "hours": 11.5,
+          "survival": 0.0289
+        },
+        {
+          "hours": 13.5,
+          "survival": 0.0275
+        },
+        {
+          "hours": 15.5,
+          "survival": 0.0259
+        },
+        {
+          "hours": 19.5,
+          "survival": 0.0252
+        },
+        {
+          "hours": 20.5,
+          "survival": 0.0244
+        },
+        {
+          "hours": 21.5,
+          "survival": 0.0234
+        },
+        {
+          "hours": 24.5,
+          "survival": 0.0212
+        },
+        {
+          "hours": 27.5,
+          "survival": 0.0202
+        },
+        {
+          "hours": 29.5,
+          "survival": 0.0185
+        },
+        {
+          "hours": 31.5,
+          "survival": 0.0178
+        },
+        {
+          "hours": 51.5,
+          "survival": 0.0171
+        },
+        {
+          "hours": 55.5,
+          "survival": 0.0166
+        },
+        {
+          "hours": 58.5,
+          "survival": 0.0148
+        },
+        {
+          "hours": 59.5,
+          "survival": 0.0134
+        },
+        {
+          "hours": 67.5,
+          "survival": 0.0101
+        },
+        {
+          "hours": 71.5,
+          "survival": 0.009
+        },
+        {
+          "hours": 119.5,
+          "survival": 0.0072
+        },
+        {
+          "hours": 121.5,
+          "survival": 0.0054
+        }
+      ]
+    },
+    {
+      "launchpad": "letsbonk-fun",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 396,
+      "population": 1355,
+      "dead": 395,
+      "medianHours": 0,
+      "at": {
+        "h1": 0.410239852398524,
+        "h6": 0.007749077490774905,
+        "h24": 0.0026752767527675274,
+        "h72": 0
+      },
+      "neverActive": 0.589760147601476,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0.4102
+        },
+        {
+          "hours": 1.5,
+          "survival": 0.2125
+        },
+        {
+          "hours": 2.5,
+          "survival": 0.0803
+        },
+        {
+          "hours": 3.5,
+          "survival": 0.0116
+        },
+        {
+          "hours": 4.5,
+          "survival": 0.0077
+        },
+        {
+          "hours": 7.5,
+          "survival": 0.007
+        },
+        {
+          "hours": 8.5,
+          "survival": 0.0058
+        },
+        {
+          "hours": 11.5,
+          "survival": 0.0051
+        },
+        {
+          "hours": 15.5,
+          "survival": 0.0027
+        },
+        {
+          "hours": 35.5,
+          "survival": 0.0019
+        },
+        {
+          "hours": 56.5,
+          "survival": 0
+        }
+      ]
+    },
+    {
+      "launchpad": "raydium-launchlab",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 966,
+      "population": 2152,
+      "dead": 953,
+      "medianHours": 1.5,
+      "at": {
+        "h1": 0.8002439591078067,
+        "h6": 0.04484200743494425,
+        "h24": 0.02735827137546469,
+        "h72": 0.017400369821060545
+      },
+      "neverActive": 0.19975604089219332,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0.8002
+        },
+        {
+          "hours": 1.5,
+          "survival": 0.4627
+        },
+        {
+          "hours": 2.5,
+          "survival": 0.3346
+        },
+        {
+          "hours": 3.5,
+          "survival": 0.0569
+        },
+        {
+          "hours": 4.5,
+          "survival": 0.0483
+        },
+        {
+          "hours": 5.5,
+          "survival": 0.0448
+        },
+        {
+          "hours": 6.5,
+          "survival": 0.0437
+        },
+        {
+          "hours": 7.5,
+          "survival": 0.0389
+        },
+        {
+          "hours": 8.5,
+          "survival": 0.0375
+        },
+        {
+          "hours": 10.5,
+          "survival": 0.037
+        },
+        {
+          "hours": 12.5,
+          "survival": 0.0362
+        },
+        {
+          "hours": 13.5,
+          "survival": 0.0357
+        },
+        {
+          "hours": 14.5,
+          "survival": 0.0331
+        },
+        {
+          "hours": 16.5,
+          "survival": 0.0306
+        },
+        {
+          "hours": 20.5,
+          "survival": 0.0301
+        },
+        {
+          "hours": 21.5,
+          "survival": 0.0297
+        },
+        {
+          "hours": 22.5,
+          "survival": 0.0284
+        },
+        {
+          "hours": 23.5,
+          "survival": 0.0274
+        },
+        {
+          "hours": 24.5,
+          "survival": 0.0267
+        },
+        {
+          "hours": 32.5,
+          "survival": 0.0254
+        },
+        {
+          "hours": 35.5,
+          "survival": 0.0249
+        },
+        {
+          "hours": 42.5,
+          "survival": 0.0234
+        },
+        {
+          "hours": 44.5,
+          "survival": 0.0226
+        },
+        {
+          "hours": 49.5,
+          "survival": 0.0211
+        },
+        {
+          "hours": 50.5,
+          "survival": 0.0201
+        },
+        {
+          "hours": 51.5,
+          "survival": 0.0179
+        },
+        {
+          "hours": 63.5,
+          "survival": 0.0174
+        },
+        {
+          "hours": 109.5,
+          "survival": 0.0155
+        }
+      ]
+    },
+    {
+      "launchpad": "meteora-dbc",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 1152,
+      "population": 10883,
+      "dead": 1150,
+      "medianHours": 1.5,
+      "at": {
+        "h1": 0.6287099145456216,
+        "h6": 0.007615087751539099,
+        "h24": 0.0058003307911421486,
+        "h72": 0.0018147569603969493
+      },
+      "neverActive": 0.3712900854543784,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0.6287
+        },
+        {
+          "hours": 1.5,
+          "survival": 0.4314
+        },
+        {
+          "hours": 2.5,
+          "survival": 0.2872
+        },
+        {
+          "hours": 3.5,
+          "survival": 0.0466
+        },
+        {
+          "hours": 4.5,
+          "survival": 0.0083
+        },
+        {
+          "hours": 5.5,
+          "survival": 0.0076
+        },
+        {
+          "hours": 8.5,
+          "survival": 0.0066
+        },
+        {
+          "hours": 17.5,
+          "survival": 0.0058
+        },
+        {
+          "hours": 24.5,
+          "survival": 0.0044
+        },
+        {
+          "hours": 41.5,
+          "survival": 0.0034
+        },
+        {
+          "hours": 43.5,
+          "survival": 0.0026
+        },
+        {
+          "hours": 45.5,
+          "survival": 0.0018
+        }
+      ]
+    },
+    {
+      "launchpad": "bags-fm",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 613,
+      "population": 695,
+      "dead": 609,
+      "medianHours": 2.5,
+      "at": {
+        "h1": 0.7723021582733813,
+        "h6": 0.016187050359712227,
+        "h24": 0.00881294964028777,
+        "h72": 0.006676477000218007
+      },
+      "neverActive": 0.2276978417266187,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0.7723
+        },
+        {
+          "hours": 1.5,
+          "survival": 0.5255
+        },
+        {
+          "hours": 2.5,
+          "survival": 0.3964
+        },
+        {
+          "hours": 3.5,
+          "survival": 0.0277
+        },
+        {
+          "hours": 4.5,
+          "survival": 0.0162
+        },
+        {
+          "hours": 8.5,
+          "survival": 0.0147
+        },
+        {
+          "hours": 9.5,
+          "survival": 0.0133
+        },
+        {
+          "hours": 13.5,
+          "survival": 0.0119
+        },
+        {
+          "hours": 15.5,
+          "survival": 0.0103
+        },
+        {
+          "hours": 21.5,
+          "survival": 0.0088
+        },
+        {
+          "hours": 56.5,
+          "survival": 0.0067
+        },
+        {
+          "hours": 80.5,
+          "survival": 0.0033
+        }
+      ]
+    },
+    {
+      "launchpad": "moonshot",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 77,
+      "population": 77,
+      "dead": 76,
+      "medianHours": 0,
+      "at": {
+        "h1": 0.1558441558441559,
+        "h6": 0.03896103896103898,
+        "h24": 0.02597402597402599,
+        "h72": 0.012987012987012995
+      },
+      "neverActive": 0.8441558441558441,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0.1558
+        },
+        {
+          "hours": 1.5,
+          "survival": 0.1039
+        },
+        {
+          "hours": 3.5,
+          "survival": 0.0519
+        },
+        {
+          "hours": 4.5,
+          "survival": 0.039
+        },
+        {
+          "hours": 12.5,
+          "survival": 0.026
+        },
+        {
+          "hours": 62.5,
+          "survival": 0.013
+        }
+      ]
+    },
+    {
+      "launchpad": "moonit",
+      "launchDates": [
+        "2026-12-02",
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05",
+        "2026-12-06",
+        "2026-12-07"
+      ],
+      "sampled": 53,
+      "population": 53,
+      "dead": 53,
+      "medianHours": 0,
+      "at": {
+        "h1": 0,
+        "h6": 0,
+        "h24": 0,
+        "h72": 0
+      },
+      "neverActive": 1,
+      "curve": [
+        {
+          "hours": 0,
+          "survival": 1
+        },
+        {
+          "hours": 0,
+          "survival": 0
+        }
+      ]
+    }
+  ]
+}
