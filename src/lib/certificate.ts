@@ -79,7 +79,8 @@ export async function buildCertificate(
       ? null
       : holdOdds(info.launchpad ? holdCurves[info.launchpad] : null, {
           ageHours: Math.max(0, now - launchAt) / 3_600,
-          livedHours: Math.max(0, (lastActiveEnd(candles, launchAt) ?? launchAt) - launchAt) / 3_600,
+          // The current hour's candle ends in the future, so cap at its age.
+          livedHours: Math.max(0, Math.min(now, lastActiveEnd(candles, launchAt) ?? launchAt) - launchAt) / 3_600,
         }),
   };
 }

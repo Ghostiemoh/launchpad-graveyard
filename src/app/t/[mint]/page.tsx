@@ -40,7 +40,9 @@ export async function generateMetadata({ params }: PageProps<"/t/[mint]">): Prom
   const { mint } = await params;
   const c = isMint(mint) ? await loadCertificate(mint) : null;
   return {
-    title: c ? `${tokenName(c)}: death certificate · Launchpad Graveyard` : "Death certificate · Launchpad Graveyard",
+    title: c
+      ? `${tokenName(c)}: ${c.life && !c.life.dead ? "hold or exit" : "death certificate"} · Launchpad Graveyard`
+      : "Death certificate · Launchpad Graveyard",
     description: c ? summary(c) : "How long a Solana launch kept trading, from CoinGecko pool data.",
   };
 }
