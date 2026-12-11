@@ -43,14 +43,20 @@ The site shows this measurement itself, in "Why most launch survival numbers are
 
 `npm run lifespans` samples up to 8 tokens from every launch hour of every saved launch day and reads each token's hourly OHLCV across its launch pool and deepest pools. A token is trading in an hour with at least $100 of volume, and is gone once 24 hours pass without one. Its lifespan runs from launch to the end of its last such hour. Tokens still trading count up to their current age (censored), and survival by hour is a Kaplan-Meier estimate weighted by each hour's real launch count. Dead tokens are saved and never fetched again; only live ones are re-checked each run.
 
+## Hold or exit
+
+For anyone holding a launchpad token that is still trading: of tokens from the same launchpad that had traded at least as long, the share still trading 24 hours later. It reads the token's own hourly OHLCV to find how long it has traded and how many hours it has been quiet, then takes S(age + 24h) / S(hours traded) from the weighted Kaplan-Meier curve built from the saved lifespans. The page says how many sampled tokens are behind the number and greys it out under 20.
+
+The pattern on 9 Dec data: a pump.fun token still trading an hour after launch has about a 1 in 6 chance of trading a day later. One that has traded for 6 hours is a coin flip, and one that has traded for a full day is at about 84%. It's a base rate from past launches, not a forecast for one token.
+
 ## Graduation
 
 On pump.fun, graduates 3 to 6 days old are about 45 times likelier to still be alive than other launches (5 of 123 against 5 of 5,561). On Meteora DBC, 87% of launches "graduate", but 97% of those graduates sit in pools holding under $100: the creator sets the bar, and bots fill it.
 
 ## Pages
 
-- `/` the headline, lifespans by launchpad, wallet check, token lookup, survival by day, graduation, the method finding, creator behaviour and an embed
-- `/t/<mint>` a death certificate for any token: launchpad, launch, last real hour, busiest hour, and how its life ranks against its launchpad. Has its own share image.
+- `/` the headline, lifespans by launchpad, wallet check, hold-or-exit lookup with odds by hours traded, survival by day, graduation, the method finding, creator behaviour and an embed
+- `/t/<mint>` for a live token, its hold-or-exit odds for the next 24 hours; for a dead one, its death certificate: launchpad, launch, last real hour, busiest hour, and how its life ranks against its launchpad. Has its own share image.
 - `/w/<address>` a wallet's launchpad graveyard with its own share image
 - `/report` the daily data note and a ready-to-post X thread
 - `/embed` the survival chart for newsletters
@@ -61,7 +67,7 @@ On pump.fun, graduates 3 to 6 days old are about 45 times likelier to still be a
 |---|---|
 | `GET /onchain/pools/megafilter` (`networks=solana`, `dexes`, `pool_created_hour_min/max`, `include=base_token`) | Sampling each launch hour per launchpad, and counting each hour's launches exactly by binary search over pages |
 | `GET /onchain/networks/solana/tokens/multi/{addresses}?include=top_pools` | Scoring tokens: total liquidity, 24h volume, 24h trades from top pools, and `launchpad_details` for graduation |
-| `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour` | Lifespans: every sampled token's hourly volume across its pools, to find its last hour of real trading. Also each token's death certificate. |
+| `GET /onchain/networks/solana/pools/{pool}/ohlcv/hour` | Lifespans: every sampled token's hourly volume across its pools, to find its last hour of real trading. Also each token's hold-or-exit odds and death certificate. |
 | `GET /onchain/networks/solana/tokens/{mint}/pools` | Token lookup, wallet check and death certificates: a token's launchpad, launch time and every pool |
 | `GET /onchain/networks/solana/dexes` | Finding launchpad DEX ids (pump-fun, meteora-dbc, raydium-launchlab, bags-fm, letsbonk-fun, moonshot, moonit, boop-fun, heaven) |
 

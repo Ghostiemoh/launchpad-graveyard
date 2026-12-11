@@ -13,7 +13,7 @@ Numbers are from the 9 Dec runs. The data updates twice a day, so check every fi
 
 **Project name.** Launchpad Graveyard
 
-**One-liner.** How long Solana launchpad tokens actually keep trading, per launchpad, measured hour by hour from CoinGecko data, with the method shown and a death certificate for any token.
+**One-liner.** Holding a Solana launchpad token? See the odds it's still trading tomorrow, from how long thousands of launches on the same launchpad actually kept trading, measured hour by hour from CoinGecko data.
 
 **Description.**
 Everyone knows most memecoin launches die. Nobody published how fast, per launchpad, with a method you can check. Launchpad Graveyard does.
@@ -26,7 +26,7 @@ What it found:
 - Graduating helps on pump.fun: graduates 3 to 6 days old are about 45 times likelier to still be alive. On Meteora DBC "graduation" means little: 87% graduate, and 97% of those sit in pools holding under $100.
 - The obvious way to study old launches is wrong. CoinGecko's megafilter stops listing most dead pools at day 7: for a pump.fun launch day 30 days ago it lists 199 tokens out of about 39,000 launched. Read that way, day-30 survival looks like 1.0%. Launches sampled straight from Solana blocks say 0 of 295.
 
-For anyone: paste a token to get its death certificate (born, last real trade, hours lived, how its life ranks on its launchpad), or check a wallet to see which of its launchpad tokens are dead. Both have shareable cards. Writers get an embeddable chart and a daily data note with a ready-to-post thread.
+For traders: paste a token you hold. If it's still trading, you get the share of tokens from the same launchpad that had traded at least as long and were still trading a day later, with how many tokens back that number. A pump.fun token still trading an hour after launch has about a 1 in 6 chance of trading tomorrow; after a full day of trading it's about 84%. If it's dead, you get its death certificate (born, last real trade, hours lived, how its life ranks on its launchpad), or check a wallet to see which of its launchpad tokens are dead. Both have shareable cards. Writers get an embeddable chart and a daily data note with a ready-to-post thread.
 
 **How CoinGecko API is used.** `onchain/pools/megafilter` samples each launch hour per launchpad and counts each hour's launches exactly by binary search over pages; the same endpoint measures how fast it drops dead pools. `onchain/networks/solana/pools/{pool}/ohlcv/hour` gives every sampled token's hourly volume, which is where lifespans come from. `onchain/networks/solana/tokens/multi` (with `include=top_pools`) scores liquidity, volume, trades and graduation. `onchain/networks/solana/tokens/{mint}/pools` powers the token lookup, death certificates and wallet check.
 
@@ -42,7 +42,7 @@ Record at 1080p on the live site. Keep the cursor slow. Times are targets.
 | 0:15–0:45 | Lifespan chart, then hover 1h and 24h | "Every launchpad, hour by hour, from CoinGecko's hourly pool data. An hour after launch, about one in eight pump.fun tokens is still trading. A day later, two in a hundred. Raydium LaunchLab lasts longest; letsbonk and Meteora DBC go quietest." |
 | 0:45–1:20 | Method section, the drop-off chart and the three stats | "The hard part was the denominator. CoinGecko's pool search quietly stops listing dead pools at day seven. For a launch day thirty days ago it lists 199 pump.fun tokens out of about 39,000. Score those and you get 1% alive. Sample the launches from Solana blocks instead and you get zero of 295. So we save every launch hour while it's complete and follow the same tokens." |
 | 1:20–1:45 | Graduation card | "Does graduating help? On pump.fun, yes: graduates are about 45 times likelier to survive. On Meteora DBC, 87% 'graduate', and nearly all of them into pools worth a few dollars." |
-| 1:45–2:20 | Token lookup, then its death certificate page and share card | "Paste any token. Here's its death certificate: when it launched, its busiest hour, its last real trade, and how its life ranks against everything else on its launchpad. One click to post it." |
+| 1:45–2:20 | Hold-or-exit table, then paste a live token and open its page | "Holding one? Paste it. This token has traded for six hours. Of pump.fun tokens that lasted that long, about half were still trading a day later, and here's how many tokens that's based on. Paste a dead one and you get its death certificate instead." |
 | 2:20–2:45 | Wallet check, then the wallet graveyard page | "Or connect a wallet, read only, and see which of your launchpad tokens are already dead, and how much is still sitting in them." |
 | 2:45–3:00 | `/report`, then home page with the URL | "It updates twice a day and writes its own daily thread. Data from the CoinGecko API, launches from Solana. lpgy.ghostiemoh.com." |
 
