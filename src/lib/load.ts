@@ -10,7 +10,8 @@ import { createClient } from "./client";
 import type { IndexBias } from "./indexBias";
 import { isMint } from "./odds";
 import { assessWallet, type WalletAssessment } from "./wallet";
-import type { LifespanSummary } from "./lifespan";
+import { buildHoldCurve, type HoldCurve } from "./hold";
+import type { LifespanCohort, LifespanSummary } from "./lifespan";
 import { measureTransitions, parseFollowups, type FollowupLine, type Transition } from "./followups";
 import { graduationStats, type GraduationStat } from "./graduation";
 import { DEFAULT_RULE, type SurvivalResult, type TokenSnapshot } from "./survival";
@@ -139,6 +140,27 @@ export async function loadLifespans(): Promise<LifespanFile | null> {
   return JSON.parse(await readFile(file, "utf8")) as LifespanFile;
 }
 
+/** Hold-or-exit curves per launchpad, from the saved per-token lifespans (data/lifespans/<date>/<launchpad>.json). */
+export async function loadHoldCurves(): Promise<Record<string, HoldCurve>> {
+  "use cache";
+  cacheLife("max");
+  const root = join(DATA, "lifespans");
+  if (!existsSync(root)) return {};
+  const byLaunchpad = new Map<string, LifespanCohort[]>();
+  for (const date of (await readdir(root)).filter((d) => /^\d{4}-\d{2}-\d{2}$/.test(d))) {
+    for (const f of (await readdir(join(root, date))).filter((n) => n.endsWith(".json"))) {
+      const c = JSON.parse(await readFile(join(root, date, f), "utf8")) as LifespanCohort;
+      byLaunchpad.set(c.launchpad, [...(byLaunchpad.get(c.launchpad) ?? []), c]);
+    }
+  }
+  const out: Record<string, HoldCurve> = {};
+  for (const [id, cohorts] of byLaunchpad) {
+    const c = buildHoldCurve(id, cohorts);
+    if (c) out[id] = c;
+  }
+  return out;
+}
+
 /** A token's death certificate, cached for an hour so shared links don't spend API calls. Throws on failure, so failures aren't cached. */
 async function cachedCertificate(mint: string): Promise<Certificate> {
   "use cache";
@@ -146,7 +168,7 @@ async function cachedCertificate(mint: string): Promise<Certificate> {
   const lifespans = await loadLifespans();
   const curves = Object.fromEntries((lifespans?.launchpads ?? []).map((l) => [l.launchpad, l.curve]));
   const apiKey = process.env.COINGECKO_API_KEY ?? "";
-  return buildCertificate(createClient({ apiKey, maxRetries: 1 }), mint, Math.floor(Date.now() / 1000), curves);
+  return buildCertificate(createClient({ apiKey, maxRetries: 1 }), mint, Math.floor(Date.now() / 1000), curves, await loadHoldCurves());
 }
 
 export async function loadCertificate(mint: string): Promise<Certificate | null> {

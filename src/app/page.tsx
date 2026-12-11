@@ -192,10 +192,10 @@ export default async function Home() {
 
         <Reveal at={2}>
           <Card>
-            <h2 className="text-xl font-semibold text-[var(--ink-1)]">Check a token</h2>
+            <h2 className="text-xl font-semibold text-[var(--ink-1)]">Hold or exit?</h2>
             <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
-              Paste a token address to see where it launched, whether it counts as alive right now, and the odds it is still alive
-              later.
+              Paste a token you hold. See where it launched, whether it still counts as alive, and how many tokens like it were still
+              trading a day later.
             </p>
             <TokenLookup />
           </Card>

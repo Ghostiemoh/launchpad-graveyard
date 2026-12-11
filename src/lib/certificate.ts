@@ -4,7 +4,8 @@
  * compares with every other launch from the same launchpad.
  */
 import type { ApiClient } from "./collect";
-import { lifeFromCandles, mergeCandles, parseOhlcv, survivalAt, type KmPoint, type TokenLife } from "./lifespan";
+import { holdOdds, type HoldCurve, type HoldOdds } from "./hold";
+import { lastActiveEnd, lifeFromCandles, mergeCandles, parseOhlcv, survivalAt, type KmPoint, type TokenLife } from "./lifespan";
 import { LAUNCHPADS } from "./launchpads";
 import { parseTokenPools, type TokenInfo, type TokenPoolsResponse } from "./odds";
 
@@ -18,6 +19,8 @@ export interface Certificate extends TokenInfo {
   lastActiveAt: number | null;
   /** Share of the launchpad's launches that stopped trading sooner (from the lifespan curve). */
   outlived: number | null;
+  /** For a token still trading: odds it is still trading a day from now. */
+  hold: HoldOdds | null;
 }
 
 type Pool = TokenPoolsResponse["data"][number] & { attributes: { address?: string } };
@@ -41,6 +44,7 @@ export async function buildCertificate(
   mint: string,
   now: number,
   curves: Record<string, KmPoint[]> = {},
+  holdCurves: Record<string, HoldCurve> = {},
 ): Promise<Certificate> {
   const res = (await client.get(`/onchain/networks/solana/tokens/${mint}/pools`, {
     include: "dex,base_token",
@@ -48,7 +52,7 @@ export async function buildCertificate(
   const info = parseTokenPools(mint, res);
   const launchpadName = LAUNCHPADS.find((l) => l.id === info.launchpad)?.name ?? null;
   const launchAt = info.launchedAt ? Date.parse(info.launchedAt) / 1000 : NaN;
-  if (!Number.isFinite(launchAt)) return { ...info, launchpadName, life: null, lastActiveAt: null, outlived: null };
+  if (!Number.isFinite(launchAt)) return { ...info, launchpadName, life: null, lastActiveAt: null, outlived: null, hold: null };
 
   const lists = [];
   for (const address of pickPools((res.data ?? []) as Pool[])) {
@@ -59,7 +63,8 @@ export async function buildCertificate(
     })) as { data?: { attributes?: { ohlcv_list?: number[][] } } };
     lists.push(parseOhlcv(r.data?.attributes?.ohlcv_list));
   }
-  const life = lifeFromCandles(mint, new Date(launchAt * 1000).getUTCHours(), launchAt, mergeCandles(lists), now, lists.length);
+  const candles = mergeCandles(lists);
+  const life = lifeFromCandles(mint, new Date(launchAt * 1000).getUTCHours(), launchAt, candles, now, lists.length);
   // The last active hour ends on the hour; lifespanHours is rounded, so snap back to it.
   const lastActiveAt =
     life.dead && life.lifespanHours > 0 ? Math.round((launchAt + life.lifespanHours * 3_600) / 3_600) * 3_600 : null;
@@ -70,6 +75,12 @@ export async function buildCertificate(
     life,
     lastActiveAt,
     outlived: curve ? 1 - survivalAt(curve, life.lifespanHours) : null,
+    hold: life.dead
+      ? null
+      : holdOdds(info.launchpad ? holdCurves[info.launchpad] : null, {
+          ageHours: Math.max(0, now - launchAt) / 3_600,
+          livedHours: Math.max(0, (lastActiveEnd(candles, launchAt) ?? launchAt) - launchAt) / 3_600,
+        }),
   };
 }
 

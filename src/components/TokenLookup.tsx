@@ -141,7 +141,7 @@ function ResultCard({ r }: { r: Result }) {
         href={`/t/${token.mint}`}
         className="w-fit cursor-pointer rounded-full border border-[var(--hairline)] px-4 py-2 text-sm text-[var(--ink-1)] transition-transform active:scale-[0.97]"
       >
-        {token.status === "dead" ? "See its death certificate →" : "How long has it lasted? →"}
+        {token.status === "dead" ? "See its death certificate →" : "Hold or exit? See its odds for the next 24 hours →"}
       </a>
       <p className="text-xs text-[var(--ink-3)]">Analytics, not investment advice. Data from CoinGecko, refreshed every 5 minutes.</p>
     </div>

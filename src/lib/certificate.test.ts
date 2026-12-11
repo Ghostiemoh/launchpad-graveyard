@@ -47,6 +47,38 @@ describe("buildCertificate", () => {
     expect(c.outlived).toBeCloseTo(0.8);
   });
 
+  it("gives hold odds for a token still trading", async () => {
+    const client = {
+      async get(path: string) {
+        if (path.endsWith("/pools")) return { data: [pool("curve", "pump-fun", "2026-12-03T02:10:00Z")] };
+        // Active from launch through the hour starting at T0 + 5h.
+        return { data: { attributes: { ohlcv_list: [[T0 + 2 * H, 0, 0, 0, 0, 900], [T0 + 5 * H, 0, 0, 0, 0, 200]] } } };
+      },
+    };
+    const launch = Date.parse("2026-12-03T02:10:00Z") / 1000;
+    const hold = {
+      launchpad: "pump-fun",
+      curve: [
+        { hours: 0, survival: 1 },
+        { hours: 2, survival: 0.5 },
+        { hours: 20, survival: 0.1 },
+      ],
+      atRisk: [
+        { hours: 0, tokens: 100 },
+        { hours: 2, tokens: 50 },
+        { hours: 20, tokens: 10 },
+      ],
+      followedHours: 200,
+      sampled: 100,
+    };
+    const c = await buildCertificate(client, "M", T0 + 7 * H, {}, { "pump-fun": hold });
+    expect(c.life!.dead).toBe(false);
+    expect(c.hold).toMatchObject({ status: "thin", basedOn: 10 });
+    expect(c.hold!.livedHours).toBeCloseTo((T0 + 6 * H - launch) / H, 5);
+    expect(c.hold!.quietHours).toBeCloseTo(1, 5);
+    expect(c.hold!.probability).toBeCloseTo(0.2, 5);
+  });
+
   it("returns no life when the token has no pools", async () => {
     const c = await buildCertificate({ get: async () => ({ data: [] }) }, "M", T0);
     expect(c.life).toBeNull();

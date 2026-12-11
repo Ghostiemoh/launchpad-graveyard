@@ -76,6 +76,13 @@ export function parseOhlcv(list: number[][] | undefined | null): Candle[] {
   return (list ?? []).map((r) => ({ t: Number(r[0]), volumeUsd: Number(r[5]) || 0 }));
 }
 
+/** End of the last hour with MIN_HOUR_USD of volume after launch, unix seconds; null if there was none. */
+export function lastActiveEnd(candles: Candle[], launchAt: number): number | null {
+  let last: number | null = null;
+  for (const c of candles) if (c.volumeUsd >= MIN_HOUR_USD && c.t + HOUR > launchAt && (last === null || c.t > last)) last = c.t;
+  return last === null ? null : last + HOUR;
+}
+
 export function lifeFromCandles(
   mint: string,
   hour: number,
@@ -84,10 +91,8 @@ export function lifeFromCandles(
   now: number,
   pools: number,
 ): TokenLife {
-  const active = candles.filter((c) => c.volumeUsd >= MIN_HOUR_USD && c.t + HOUR > launchAt);
-  const last = active.length ? active[active.length - 1].t : null;
+  const lastEnd = lastActiveEnd(candles, launchAt) ?? launchAt;
   const peak = candles.reduce<Candle | null>((p, c) => (!p || c.volumeUsd > p.volumeUsd ? c : p), null);
-  const lastEnd = last === null ? launchAt : last + HOUR;
   const dead = now - lastEnd >= DEAD_AFTER_HOURS * HOUR;
   const lifespanHours = dead ? Math.max(0, lastEnd - launchAt) / HOUR : Math.max(0, now - launchAt) / HOUR;
   return {
