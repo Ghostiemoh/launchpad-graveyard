@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildHoldCurve, holdOdds, oneIn, tokensAtLeast } from "./hold";
+import { buildHoldCurve, holdOdds, holdTable, oneIn, tokensAtLeast } from "./hold";
 import type { LifespanCohort, TokenLife } from "./lifespan";
 
 const life = (mint: string, hour: number, lifespanHours: number, dead: boolean): TokenLife => ({
@@ -92,5 +92,23 @@ describe("oneIn", () => {
     expect(oneIn(0.25)).toBe("about 1 in 4");
     expect(oneIn(0.62)).toBe("62%");
     expect(oneIn(0)).toBe("none");
+  });
+});
+
+describe("holdTable", () => {
+  it("drops launchpads with no solid answer and keeps the order given", () => {
+    const solid: LifespanCohort = {
+      ...cohort,
+      launchpad: "raydium-launchlab",
+      tokens: Array.from({ length: 40 }, (_, i) => life(`r${i}`, 0, i < 20 ? 2 : 200, i < 20)),
+      hours: [{ hour: 0, total: 4000, sampled: 40 }],
+    };
+    const curves = {
+      "pump-fun": buildHoldCurve("pump-fun", [cohort])!,
+      "raydium-launchlab": buildHoldCurve("raydium-launchlab", [solid])!,
+    };
+    const rows = holdTable(curves, ["pump-fun", "raydium-launchlab", "bags-fm"], [1, 24]);
+    expect(rows.map((r) => r.launchpad)).toEqual(["raydium-launchlab"]);
+    expect(rows[0].cells[0].odds.probability).toBeCloseTo(0.5, 5);
   });
 });

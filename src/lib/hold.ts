@@ -108,3 +108,24 @@ export function oneIn(p: number): string {
   if (p >= 0.5) return `${Math.round(p * 100)}%`;
   return `about 1 in ${Math.round(1 / p)}`;
 }
+
+export const TABLE_AGES = [1, 3, 6, 12, 24];
+
+export interface HoldTableRow {
+  launchpad: string;
+  cells: Array<{ hours: number; odds: HoldOdds }>;
+}
+
+/**
+ * For each launchpad: of tokens still trading at each age, the share still
+ * trading a day later. Launchpads with no answer at any age are left out.
+ */
+export function holdTable(curves: Record<string, HoldCurve>, order: string[], ages = TABLE_AGES): HoldTableRow[] {
+  return order
+    .filter((id) => curves[id])
+    .map((id) => ({
+      launchpad: id,
+      cells: ages.map((h) => ({ hours: h, odds: holdOdds(curves[id], { ageHours: h, livedHours: h }) })),
+    }))
+    .filter((r) => r.cells.some((c) => c.odds.status === "ok"));
+}

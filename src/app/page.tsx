@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { EmbedCode } from "@/components/EmbedCode";
+import { HoldTable } from "@/components/HoldTable";
 import { IndexChart } from "@/components/IndexChart";
 import { LifespanChart } from "@/components/LifespanChart";
 import { PageStage, Reveal, RollingNumber } from "@/components/motion";
@@ -12,7 +13,8 @@ import { CREATOR_STATUSES, type CreatorStatus } from "@/lib/creator";
 import { int, pct, shortDate } from "@/lib/format";
 import { cliffAge, listedShare } from "@/lib/indexBias";
 import { LAUNCHPADS } from "@/lib/launchpads";
-import { loadIndexBias, loadLifespans, loadSiteData } from "@/lib/load";
+import { holdTable } from "@/lib/hold";
+import { loadHoldCurves, loadIndexBias, loadLifespans, loadSiteData } from "@/lib/load";
 import { DEFAULT_RULE } from "@/lib/survival";
 
 const CREATOR_LABEL: Record<CreatorStatus, string> = {
@@ -34,7 +36,13 @@ function Card({ children, className = "" }: { children: React.ReactNode; classNa
 }
 
 export default async function Home() {
-  const [{ cohorts, chain, graduation }, bias, lifespans] = await Promise.all([loadSiteData(), loadIndexBias(), loadLifespans()]);
+  const [{ cohorts, chain, graduation }, bias, lifespans, holdCurves] = await Promise.all([
+    loadSiteData(),
+    loadIndexBias(),
+    loadLifespans(),
+    loadHoldCurves(),
+  ]);
+  const holdRows = holdTable(holdCurves, LAUNCHPADS.map((l) => l.id));
   const board = buildBoard(cohorts);
   const ages = [...new Set(board.rows.flatMap((r) => r.points.map((p) => p.ageDays)))].sort((a, b) => a - b);
   const latestChain = chain[chain.length - 1];
@@ -198,6 +206,7 @@ export default async function Home() {
               trading a day later.
             </p>
             <TokenLookup />
+            <HoldTable rows={holdRows} />
           </Card>
         </Reveal>
 
