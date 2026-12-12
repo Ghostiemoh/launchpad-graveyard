@@ -4,7 +4,7 @@ How many Solana launchpad tokens still have a market one, three, seven and thirt
 
 **Live:** https://lpgy.ghostiemoh.com
 
-Launchpad Graveyard tracks fixed launch cohorts from pump.fun, Meteora DBC, Raydium LaunchLab, bags.fm and smaller launchpads, re-scores them twice a day, and measures how many hours each launch kept trading from CoinGecko's hourly pool data. The headline on 9 Dec 2026: 98% of pump.fun launches stop trading within 24 hours, only 12% still trade an hour after launch, and 32% never have a single hour with $100 of volume.
+Launchpad Graveyard tracks fixed launch cohorts from pump.fun, Meteora DBC, Raydium LaunchLab, bags.fm and smaller launchpads, re-scores them twice a day, and measures how many hours each launch kept trading from CoinGecko's hourly pool data. The headline on 12 Dec 2026, from about 7,000 sampled tokens over 10 launch days: 98% of pump.fun launches stop trading within 24 hours, only 11% still trade an hour after launch, and 32% never have a single hour with $100 of volume.
 
 Built for the CoinGecko x Superteam hackathon, Long Tail: Analytics, Data & Media track.
 
@@ -41,7 +41,7 @@ The site shows this measurement itself, in "Why most launch survival numbers are
 
 "Alive at day 1" depends on when you look: the same 7 Dec pump.fun cohort read 15.8% alive at one run and 2.2% twelve hours later, because the 24-hour trading window covers a different part of each token's life. So the headline comes from lifespans instead.
 
-`npm run lifespans` samples up to 8 tokens from every launch hour of every saved launch day and reads each token's hourly OHLCV across its launch pool and deepest pools. A token is trading in an hour with at least $100 of volume, and is gone once 24 hours pass without one. Its lifespan runs from launch to the end of its last such hour. Tokens still trading count up to their current age (censored), and survival by hour is a Kaplan-Meier estimate weighted by each hour's real launch count. Dead tokens are saved and never fetched again; only live ones are re-checked each run.
+`npm run lifespans` samples up to 8 tokens from every launch hour of every saved launch day and reads each token's hourly OHLCV across its launch pool and deepest pools. A token is trading in an hour with at least $100 of volume, and is gone once 24 hours pass without one. Its lifespan runs from launch to the end of its last such hour. Tokens not yet dead count up to the end of their last active hour (censored), and survival by hour is a Kaplan-Meier estimate weighted by each hour's real launch count. Dead tokens are saved and never fetched again; only live ones are re-checked each run.
 
 ## Hold or exit
 

@@ -1,7 +1,7 @@
 # Submission pack
 
 CoinGecko x Superteam hackathon, Long Tail: Analytics, Data & Media track.
-Numbers are from the 9 Dec runs. The data updates twice a day, so check every figure against the live site on the day you record and post.
+Numbers are from the 12 Dec runs. The data updates twice a day, so check every figure against the live site on the day you record and post.
 
 - Live site: https://lpgy.ghostiemoh.com
 - Repo: https://github.com/Ghostiemoh/launchpad-graveyard
@@ -21,8 +21,8 @@ Everyone knows most memecoin launches die. Nobody published how fast, per launch
 It saves a sample of every launch hour on pump.fun, Raydium LaunchLab, Meteora DBC, Bags.fm and smaller launchpads while CoinGecko still lists them all, with each hour's exact launch count. Then it reads each sampled token's hourly pool OHLCV to find its last hour of real trading. Survival by hour is a Kaplan-Meier estimate weighted by launches per hour, so tokens still trading count correctly.
 
 What it found:
-- 98% of pump.fun launches stop trading within 24 hours. Only 12% still trade an hour after launch, and 32% never have a single hour with $100 of volume.
-- Raydium LaunchLab lasts best: 2.7% still trading at 24 hours, against 0.44% on Meteora DBC and 0.15% on letsbonk.
+- 98% of pump.fun launches stop trading within 24 hours. Only 11% still trade an hour after launch, and 32% never have a single hour with $100 of volume.
+- Raydium LaunchLab lasts best: 3.3% still trading at 24 hours, against 0.86% on Meteora DBC and 0.21% on letsbonk.
 - Graduating helps on pump.fun: graduates 3 to 6 days old are about 45 times likelier to still be alive. On Meteora DBC "graduation" means little: 87% graduate, and 97% of those sit in pools holding under $100.
 - The obvious way to study old launches is wrong. CoinGecko's megafilter stops listing most dead pools at day 7: for a pump.fun launch day 30 days ago it lists 199 tokens out of about 39,000 launched. Read that way, day-30 survival looks like 1.0%. Launches sampled straight from Solana blocks say 0 of 295.
 
@@ -39,7 +39,7 @@ Record at 1080p on the live site. Keep the cursor slow. Times are targets.
 | Time | Screen | Voice-over |
 |---|---|---|
 | 0:00–0:15 | Home page, hero figure animating in | "98% of pump.fun launches stop trading within 24 hours. A third never have a single hour with a hundred dollars of volume. This is Launchpad Graveyard." |
-| 0:15–0:45 | Lifespan chart, then hover 1h and 24h | "Every launchpad, hour by hour, from CoinGecko's hourly pool data. An hour after launch, about one in eight pump.fun tokens is still trading. A day later, two in a hundred. Raydium LaunchLab lasts longest; letsbonk and Meteora DBC go quietest." |
+| 0:15–0:45 | Lifespan chart, then hover 1h and 24h | "Every launchpad, hour by hour, from CoinGecko's hourly pool data. An hour after launch, about one in nine pump.fun tokens is still trading. A day later, two in a hundred. Raydium LaunchLab lasts longest; letsbonk and Meteora DBC go quietest." |
 | 0:45–1:20 | Method section, the drop-off chart and the three stats | "The hard part was the denominator. CoinGecko's pool search quietly stops listing dead pools at day seven. For a launch day thirty days ago it lists 199 pump.fun tokens out of about 39,000. Score those and you get 1% alive. Sample the launches from Solana blocks instead and you get zero of 295. So we save every launch hour while it's complete and follow the same tokens." |
 | 1:20–1:45 | Graduation card | "Does graduating help? On pump.fun, yes: graduates are about 45 times likelier to survive. On Meteora DBC, 87% 'graduate', and nearly all of them into pools worth a few dollars." |
 | 1:45–2:20 | Hold-or-exit table, then paste a live token and open its page | "Holding one? Paste it. This token has traded for six hours. Of pump.fun tokens that lasted that long, about half were still trading a day later, and here's how many tokens that's based on. Paste a dead one and you get its death certificate instead." |
@@ -60,13 +60,13 @@ Post from your account. Attach the lifespan chart to tweet 1, the drop-off chart
 
 2.
 > Still trading 24 hours after launch:
-> Raydium LaunchLab 2.7%
-> pump.fun 2.1%
-> Bags.fm 0.88%
-> Meteora DBC 0.44%
-> letsbonk 0.15%
+> Raydium LaunchLab 3.3%
+> pump.fun 2.2%
+> Bags.fm 1.8%
+> Meteora DBC 0.86%
+> letsbonk 0.21%
 >
-> From hourly OHLCV of 4,000+ sampled tokens, weighted by how many launched each hour.
+> From hourly OHLCV of 7,000 sampled tokens over 10 launch days, weighted by how many launched each hour.
 
 3.
 > Why not just query old pools?

@@ -145,8 +145,8 @@ export default async function Home() {
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">How long launches keep trading</h2>
               <p className="mb-6 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
                 Hour by hour, from CoinGecko pool OHLCV. A token is trading in an hour with at least ${int(lifespans!.minHourUsd)} of
-                volume across its pools, and counts as gone once {lifespans!.deadAfterHours} hours pass without one. Tokens still
-                trading count up to their current age (Kaplan-Meier), so young cohorts don&apos;t flatter the curve. Trading is read in
+                volume across its pools, and counts as gone once {lifespans!.deadAfterHours} hours pass without one. Tokens not yet
+                gone count only up to their last hour of trading (Kaplan-Meier), so young cohorts don&apos;t flatter the curve. Trading is read in
                 clock hours, so the first hour is coarse.
               </p>
               <LifespanChart
