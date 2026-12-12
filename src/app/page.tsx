@@ -3,7 +3,7 @@ import { EmbedCode } from "@/components/EmbedCode";
 import { HoldTable } from "@/components/HoldTable";
 import { IndexChart } from "@/components/IndexChart";
 import { LifespanChart } from "@/components/LifespanChart";
-import { PageStage, Reveal, RollingNumber } from "@/components/motion";
+import { CascadeRow, PageStage, Reveal, RollingNumber, RollWhenVisible, ScrollReveal } from "@/components/motion";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { TokenLookup } from "@/components/TokenLookup";
 import { WalletCheck } from "@/components/WalletCheck";
@@ -166,8 +166,8 @@ export default async function Home() {
                     </tr>
                   </thead>
                   <tbody>
-                    {lives.map((l) => (
-                      <tr key={l.launchpad} className="border-b border-[var(--hairline)] last:border-0">
+                    {lives.map((l, i) => (
+                      <CascadeRow key={l.launchpad} index={i} at={1} className="border-b border-[var(--hairline)] last:border-0">
                         <th scope="row" className="py-3 pr-4 font-medium text-[var(--ink-1)]">
                           <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: seriesVar(l.launchpad) }} />
                           {nameOf(l.launchpad)}
@@ -179,7 +179,7 @@ export default async function Home() {
                         <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h24)}</td>
                         <td className="px-3 py-3 text-right tabular-nums text-[var(--ink-1)]">{pct(l.at.h72)}</td>
                         <td className="py-3 pl-3 text-right tabular-nums text-[var(--ink-2)]">{int(l.sampled)}</td>
-                      </tr>
+                      </CascadeRow>
                     ))}
                   </tbody>
                 </table>
@@ -188,7 +188,7 @@ export default async function Home() {
           </Reveal>
         )}
 
-        <Reveal at={1}>
+        <Reveal at={2}>
           <Card>
             <h2 className="text-xl font-semibold text-[var(--ink-1)]">Check your wallet</h2>
             <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
@@ -198,7 +198,7 @@ export default async function Home() {
           </Card>
         </Reveal>
 
-        <Reveal at={2}>
+        <Reveal at={3}>
           <Card>
             <h2 className="text-xl font-semibold text-[var(--ink-1)]">Hold or exit?</h2>
             <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
@@ -211,7 +211,7 @@ export default async function Home() {
         </Reveal>
 
         {board.rows.length > 0 && (
-          <Reveal at={3}>
+          <Reveal at={4}>
             <Card>
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">Survival curve</h2>
               <p className="mb-6 mt-1 text-sm text-[var(--ink-2)]">
@@ -223,7 +223,7 @@ export default async function Home() {
         )}
 
         {board.rows.length > 0 && (
-          <Reveal at={4}>
+          <Reveal at={5}>
             <Card>
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">By launchpad</h2>
               <div className="mt-4 overflow-x-auto">
@@ -288,7 +288,7 @@ export default async function Home() {
 
 
         {grads.length > 0 && (
-          <Reveal at={4}>
+          <ScrollReveal>
             <Card>
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">Does graduating help?</h2>
               <p className="mb-5 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
@@ -309,10 +309,10 @@ export default async function Home() {
                     </tr>
                   </thead>
                   <tbody>
-                    {grads.map((g) => {
+                    {grads.map((g, i) => {
                       const others = g.total - g.graduated;
                       return (
-                        <tr key={g.launchpad} className="border-b border-[var(--hairline)] last:border-0">
+                        <CascadeRow key={g.launchpad} index={i} className="border-b border-[var(--hairline)] last:border-0">
                           <th scope="row" className="py-3 pr-4 font-medium text-[var(--ink-1)]">
                             <span className="mr-2 inline-block h-2.5 w-2.5 rounded-full align-middle" style={{ background: seriesVar(g.launchpad) }} />
                             {nameOf(g.launchpad)}
@@ -325,18 +325,18 @@ export default async function Home() {
                             {others ? pct(g.othersAlive / others) : "n/a"} <span className="text-[var(--ink-3)]">({int(g.othersAlive)}/{int(others)})</span>
                           </td>
                           <td className="py-3 pl-3 text-right tabular-nums text-[var(--ink-1)]">{pct(g.hollow / g.graduated)}</td>
-                        </tr>
+                        </CascadeRow>
                       );
                     })}
                   </tbody>
                 </table>
               </div>
             </Card>
-          </Reveal>
+          </ScrollReveal>
         )}
 
         {bias && indexLines.length > 0 && (
-          <Reveal at={5}>
+          <ScrollReveal>
             <Card>
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">Why most launch survival numbers are wrong</h2>
               <p className="mb-6 mt-1 max-w-3xl text-sm text-[var(--ink-2)]">
@@ -350,14 +350,14 @@ export default async function Home() {
                 <dl className="mt-8 grid gap-4 sm:grid-cols-3">
                   <div className="rounded-2xl border border-[var(--hairline)] p-4">
                     <dt className="text-sm text-[var(--ink-2)]">Still listed for a {nameOf("pump-fun")} launch day 30 days ago</dt>
-                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{int(naive30.listed)}</dd>
+                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]"><RollWhenVisible value={int(naive30.listed)} /></dd>
                     {pumpPerDay && (
                       <dd className="mt-1 text-sm text-[var(--ink-2)]">of about {int(Math.round(pumpPerDay / 1000) * 1000)} launched on a typical day</dd>
                     )}
                   </div>
                   <div className="rounded-2xl border border-[var(--hairline)] p-4">
                     <dt className="text-sm text-[var(--ink-2)]">Day-30 survival read off what is still listed</dt>
-                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{pct(naive30.rate)}</dd>
+                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]"><RollWhenVisible value={pct(naive30.rate)} delayMs={120} /></dd>
                     <dd className="mt-1 text-sm text-[var(--ink-2)]">
                       {int(naive30.alive)} of {int(naive30.listed)} alive
                     </dd>
@@ -365,7 +365,7 @@ export default async function Home() {
                   {chain30 && (
                     <div className="rounded-2xl border border-[var(--hairline)] p-4">
                       <dt className="text-sm text-[var(--ink-2)]">Day-30 survival from launches sampled on Solana</dt>
-                      <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{pct(chain30.survival.rate)}</dd>
+                      <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]"><RollWhenVisible value={pct(chain30.survival.rate)} delayMs={240} /></dd>
                       <dd className="mt-1 text-sm text-[var(--ink-2)]">
                         {int(chain30.survival.alive)} of {int(chain30.survival.total)} alive, 95% upper bound {pct(chain30.survival.high)}
                       </dd>
@@ -380,11 +380,11 @@ export default async function Home() {
                 <code className="text-[var(--ink-1)]">npm run measure-index</code>.
               </p>
             </Card>
-          </Reveal>
+          </ScrollReveal>
         )}
 
         {latestChain?.creatorSplit && (
-          <Reveal at={5}>
+          <ScrollReveal>
             <Card>
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">What creators did</h2>
               <p className="mb-5 mt-1 text-sm text-[var(--ink-2)]">
@@ -413,11 +413,11 @@ export default async function Home() {
                 })}
               </ul>
             </Card>
-          </Reveal>
+          </ScrollReveal>
         )}
 
         {board.rows.length > 0 && (
-          <Reveal at={5}>
+          <ScrollReveal>
             <Card>
               <h2 className="text-xl font-semibold text-[var(--ink-1)]">Embed this chart</h2>
               <p className="mb-4 mt-1 text-sm text-[var(--ink-2)]">
@@ -425,7 +425,7 @@ export default async function Home() {
               </p>
               <EmbedCode />
             </Card>
-          </Reveal>
+          </ScrollReveal>
         )}
 
         <footer className="flex flex-col gap-2 pb-6 text-sm text-[var(--ink-2)]">

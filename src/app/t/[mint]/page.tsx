@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { DETAIL_TIMING, DetailStage, Rise, RiseRow, RollingNumber } from "@/components/motion";
 import { ShareButtons } from "@/components/ShareButtons";
 import { lifespanText, type Certificate } from "@/lib/certificate";
 import { MIN_BASED_ON, type HoldOdds } from "@/lib/hold";
@@ -47,12 +48,12 @@ export async function generateMetadata({ params }: PageProps<"/t/[mint]">): Prom
   };
 }
 
-function Row({ label, value }: { label: string; value: React.ReactNode }) {
+function Row({ label, value, index }: { label: string; value: React.ReactNode; index: number }) {
   return (
-    <div className="flex items-baseline justify-between gap-6 border-b border-[var(--hairline)] py-3 last:border-0">
+    <RiseRow index={index} className="flex items-baseline justify-between gap-6 border-b border-[var(--hairline)] py-3 last:border-0">
       <dt className="text-sm text-[var(--ink-2)]">{label}</dt>
       <dd className="text-right tabular-nums text-[var(--ink-1)]">{value}</dd>
-    </div>
+    </RiseRow>
   );
 }
 
@@ -115,47 +116,67 @@ async function Content({ mint }: { mint: string }) {
     return <p className="text-[var(--ink-2)]">Couldn&apos;t read this token from CoinGecko right now. Try again in a minute.</p>;
   }
   const life = c.life;
-  const headline = !life
-    ? "No trading found"
+  // Headline as words plus a figure, so the figure can roll up like the home page's hero number.
+  const [lead, figure] = !life
+    ? ["No trading found", null]
     : !life.dead
-      ? `Still trading after ${lifespanText(life.lifespanHours)}`
+      ? ["Still trading after ", lifespanText(life.lifespanHours)]
       : life.lifespanHours === 0
-        ? "Never really traded"
-        : `Traded for ${lifespanText(life.lifespanHours)}`;
+        ? ["Never really traded", null]
+        : ["Traded for ", lifespanText(life.lifespanHours)];
+
+  // Fact rows, in order; each takes the next slot in the cascade.
+  const rows: Array<[string, React.ReactNode]> = [
+    ["Launchpad", c.launchpadName ?? "Not a tracked launchpad"],
+    ...(c.launchedAt ? [["Launched", fmtDate(Date.parse(c.launchedAt) / 1000)] as [string, React.ReactNode]] : []),
+    ...(life
+      ? ([
+          ["Last hour with $100+ of trading", c.lastActiveAt ? fmtDate(c.lastActiveAt - 3_600) : life.dead ? "Never" : "Within the last day"],
+          ["Busiest hour", life.peakAt ? `${usd(life.peakHourUsd)} at ${fmtDate(life.peakAt)}` : "n/a"],
+          ["Volume over its life", usd(life.totalVolumeUsd)],
+        ] as Array<[string, React.ReactNode]>)
+      : []),
+    ["Graduated", c.snapshot.graduated ? "Yes" : "No"],
+  ];
 
   return (
-    <>
-      <p className="text-sm uppercase tracking-[0.18em] text-[var(--ink-2)]">{life && !life.dead ? "Life so far" : "Death certificate"}</p>
-      <h1 className="mt-3 break-words text-3xl font-semibold leading-tight text-[var(--ink-1)] sm:text-5xl">
-        {tokenName(c)}
-        {c.name && c.symbol ? <span className="ml-3 text-xl font-normal text-[var(--ink-2)] sm:text-2xl">{c.name}</span> : null}
-      </h1>
-      <p className="mt-4 text-2xl text-[var(--ink-1)]">{headline}</p>
-      {life && c.outlived !== null && c.launchpadName && (
-        <p className="mt-2 text-[var(--ink-2)]">
-          {life.dead ? "Outlived" : "Has already outlived"} {pct(c.outlived)} of {c.launchpadName} launches.
+    <DetailStage>
+      <Rise delayMs={DETAIL_TIMING.kicker}>
+        <p className="text-sm uppercase tracking-[0.18em] text-[var(--ink-2)]">{life && !life.dead ? "Life so far" : "Death certificate"}</p>
+      </Rise>
+      <Rise delayMs={DETAIL_TIMING.name}>
+        <h1 className="mt-3 break-words text-3xl font-semibold leading-tight text-[var(--ink-1)] sm:text-5xl">
+          {tokenName(c)}
+          {c.name && c.symbol ? <span className="ml-3 text-xl font-normal text-[var(--ink-2)] sm:text-2xl">{c.name}</span> : null}
+        </h1>
+      </Rise>
+      <Rise delayMs={DETAIL_TIMING.figure}>
+        <p className="mt-4 text-2xl text-[var(--ink-1)]">
+          {lead}
+          {figure && <RollingNumber value={figure} delayMs={DETAIL_TIMING.figure} />}
         </p>
+        {life && c.outlived !== null && c.launchpadName && (
+          <p className="mt-2 text-[var(--ink-2)]">
+            {life.dead ? "Outlived" : "Has already outlived"} {pct(c.outlived)} of {c.launchpadName} launches.
+          </p>
+        )}
+      </Rise>
+
+      {life && !life.dead && (
+        <Rise delayMs={DETAIL_TIMING.rows}>
+          <HoldBlock hold={c.hold} launchpad={c.launchpadName} />
+        </Rise>
       )}
 
-      {life && !life.dead && <HoldBlock hold={c.hold} launchpad={c.launchpadName} />}
-
       <dl className="mt-8 rounded-3xl border border-[var(--hairline)] bg-[var(--glass)] px-6 py-2 backdrop-blur-xl">
-        <Row label="Launchpad" value={c.launchpadName ?? "Not a tracked launchpad"} />
-        {c.launchedAt && <Row label="Launched" value={fmtDate(Date.parse(c.launchedAt) / 1000)} />}
-        {life && (
-          <Row
-            label="Last hour with $100+ of trading"
-            value={c.lastActiveAt ? fmtDate(c.lastActiveAt - 3_600) : life.dead ? "Never" : "Within the last day"}
-          />
-        )}
-        {life && <Row label="Busiest hour" value={life.peakAt ? `${usd(life.peakHourUsd)} at ${fmtDate(life.peakAt)}` : "n/a"} />}
-        {life && <Row label="Volume over its life" value={usd(life.totalVolumeUsd)} />}
-        <Row label="Graduated" value={c.snapshot.graduated ? "Yes" : "No"} />
+        {rows.map(([label, value], i) => (
+          <Row key={label} label={label} value={value} index={i} />
+        ))}
       </dl>
 
-      <div className="mt-6">
+      <Rise delayMs={DETAIL_TIMING.share} className="mt-6">
         <ShareButtons path={`/t/${mint}`} text={`${summary(c)} ${life && !life.dead ? "Hold-or-exit check" : "Death certificate"} from Launchpad Graveyard:`} />
-      </div>
+      </Rise>
 
       <p className="mt-8 text-sm text-[var(--ink-2)]">
         Hourly trading from CoinGecko pool OHLCV, across the launch pool and the token&apos;s deepest pools. A token counts as gone
@@ -170,7 +191,7 @@ async function Content({ mint }: { mint: string }) {
         </a>
         .
       </p>
-    </>
+    </DetailStage>
   );
 }
 

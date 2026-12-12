@@ -7,11 +7,22 @@
  *
  *    0ms   header + hero card visible
  *  100ms   hero number rolls up digit by digit (600ms)
- *  450ms   wallet check card rises
- *  600ms   token lookup card rises
- *  750ms   survival curve card rises, lines draw in (900ms)
- *  900ms   launchpad table card rises
- * 1050ms   remaining cards rise (creator, embed)
+ *  450ms   lifespan card rises, step lines draw in (900ms)
+ *  600ms   wallet check card rises
+ *  750ms   token lookup card rises
+ *  900ms   survival curve card rises, lines draw in (900ms)
+ * 1050ms   launchpad table card rises
+ *
+ * Below the fold (graduation, method, creators, embed): each card rises as it
+ * scrolls into view; its table rows cascade 40ms apart and its figures roll up.
+ *
+ * DETAIL PAGE STORYBOARD (/t/<mint>, /w/<address>)
+ *
+ *    0ms   kicker line
+ *   80ms   token or wallet name rises
+ *  200ms   headline figure rolls up (600ms)
+ *  380ms   fact rows cascade, 50ms apart
+ *  700ms   share buttons rise
  * ───────────────────────────────────────────────────────── */
 
 import { animate, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
@@ -21,12 +32,24 @@ const noSubscribe = () => () => {};
 
 export const TIMING = {
   heroNumber: 100,
-  wallet: 450,
-  token: 600,
-  curve: 750,
-  table: 900,
-  rest: 1050,
+  lifespans: 450,
+  wallet: 600,
+  token: 750,
+  curve: 900,
+  table: 1050,
 } as const;
+
+/** Detail pages (death certificate, wallet graveyard). */
+export const DETAIL_TIMING = {
+  kicker: 0,
+  name: 80,
+  figure: 200,
+  rows: 380,
+  rowStagger: 50,
+  share: 700,
+} as const;
+
+const ROW = { stagger: 0.04, cap: 12, offsetY: 8 };
 
 export const SPRINGS = {
   stiff: { type: "spring" as const, stiffness: 350, damping: 28 },
@@ -35,7 +58,7 @@ export const SPRINGS = {
 };
 
 const CARD = { offsetY: 16, spring: SPRINGS.stiff };
-const STAGES = [TIMING.wallet, TIMING.token, TIMING.curve, TIMING.table, TIMING.rest];
+const STAGES = [TIMING.lifespans, TIMING.wallet, TIMING.token, TIMING.curve, TIMING.table];
 
 const StageContext = createContext(0);
 export const useStage = () => useContext(StageContext);
@@ -194,5 +217,78 @@ export function DrawPath({ d, stroke, delay = 0 }: { d: string; stroke: string; 
       strokeLinecap="round"
       style={{ pathLength: progress, opacity }}
     />
+  );
+}
+
+/* ---------- Below the fold ---------- */
+
+const InViewContext = createContext(false);
+
+/** A card that rises when it scrolls into view, for sections below the fold. Rows and figures inside follow it. */
+export function ScrollReveal({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const inView = useInView(ref, { once: true, margin: "0px 0px -12% 0px" });
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: CARD.offsetY }}
+      animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : CARD.offsetY }}
+      transition={CARD.spring}
+    >
+      <InViewContext.Provider value={inView}>{children}</InViewContext.Provider>
+    </motion.div>
+  );
+}
+
+/** A table row that cascades in once its ScrollReveal is in view, or once the page reaches stage `at`. */
+export function CascadeRow({ index, at, children, className }: { index: number; at?: number; children: ReactNode; className?: string }) {
+  const inView = useContext(InViewContext);
+  const stage = useStage();
+  const shown = inView || (at !== undefined && stage >= at);
+  return (
+    <motion.tr
+      className={className}
+      initial={{ opacity: 0, y: ROW.offsetY }}
+      animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : ROW.offsetY }}
+      transition={{ ...SPRINGS.stiff, delay: shown ? Math.min(index, ROW.cap) * ROW.stagger : 0 }}
+    >
+      {children}
+    </motion.tr>
+  );
+}
+
+/** A figure that rolls up once its ScrollReveal is in view; plain text until then (and for SSR). */
+export function RollWhenVisible({ value, delayMs = 0 }: { value: string; delayMs?: number }) {
+  const inView = useContext(InViewContext);
+  return inView ? <RollingNumber value={value} delayMs={delayMs} /> : <>{value}</>;
+}
+
+/* ---------- Detail pages ---------- */
+
+/** Wraps a detail page so its entrance honours prefers-reduced-motion. */
+export function DetailStage({ children }: { children: ReactNode }) {
+  return <MotionConfig reducedMotion="user">{children}</MotionConfig>;
+}
+
+/** Rises into place after `delayMs` (from DETAIL_TIMING) on mount. */
+export function Rise({ delayMs, children, className }: { delayMs: number; children: ReactNode; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ ...SPRINGS.smooth, delay: delayMs / 1000 }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+/** A fact row on a detail page: cascades after the headline figure. */
+export function RiseRow({ index, children, className }: { index: number; children: ReactNode; className?: string }) {
+  return (
+    <Rise delayMs={DETAIL_TIMING.rows + index * DETAIL_TIMING.rowStagger} className={className}>
+      {children}
+    </Rise>
   );
 }
