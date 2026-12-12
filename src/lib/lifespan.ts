@@ -17,6 +17,8 @@ export const DEAD_AFTER_HOURS = 24;
 export const PER_HOUR = 8;
 /** Bumped when a change makes saved lifespans wrong; older files are measured again. */
 export const LIFESPAN_METHOD = 3;
+/** Oldest method whose dead tokens are still right; files older than this are measured again from scratch. */
+export const KEEP_DEAD_FROM_METHOD = 2;
 const LAUNCHPAD_IDS = new Set<string>(LAUNCHPADS.map((l) => l.id));
 const HOUR = 3_600;
 
@@ -241,8 +243,11 @@ export async function measureLifespans({
       }))
     : sampleHours(hours, perHour);
   const hourOf = new Map(sample.flatMap((h) => h.mints.map((m) => [m, h.hour] as const)));
-  const current = (previous?.method ?? 1) === LIFESPAN_METHOD;
-  const kept = new Map((current ? (previous?.tokens ?? []) : []).filter((t) => t.dead).map((t) => [t.mint, t]));
+  // Dead tokens are kept from any file measured with real launch times (method 2+): method 3 only changed how
+  // tokens not yet dead are counted. Never re-measure dead tokens needlessly: CoinGecko stops returning hourly data
+  // for pools dead about a week, so a re-measure would turn a known lifespan into "never traded".
+  const keepDead = (previous?.method ?? 1) >= KEEP_DEAD_FROM_METHOD;
+  const kept = new Map((keepDead ? (previous?.tokens ?? []) : []).filter((t) => t.dead).map((t) => [t.mint, t]));
   const todo = [...hourOf.keys()].filter((m) => !kept.has(m));
 
   const lives: TokenLife[] = [...kept.values()];

@@ -213,7 +213,26 @@ describe("measureLifespans", () => {
     expect(c.tokens[0].launchAt).toBe(T0 - 600);
   });
 
-  it("measures everything again when saved with an older method", async () => {
+  it("keeps dead tokens from method 2 and re-checks only live ones", async () => {
+    const log: string[] = [];
+    const v2: LifespanCohort = {
+      launchpad: "pump-fun",
+      launchDate: "2026-12-03",
+      hours: [{ hour: 0, total: 2, sampled: 2 }],
+      tokens: [
+        { mint: "a", hour: 0, launchAt: T0, lifespanHours: 1, dead: true, peakHourUsd: 1, peakAt: T0, totalVolumeUsd: 1, pools: 1, checkedAt: 0 },
+        { mint: "b", hour: 0, launchAt: T0, lifespanHours: 9, dead: false, peakHourUsd: 1, peakAt: T0, totalVolumeUsd: 1, pools: 1, checkedAt: 0 },
+      ],
+      measuredAt: "",
+      method: 2,
+    };
+    const c = await measureLifespans({ client: client(log), launchpad: "pump-fun", launchDate: "2026-12-03", hours: [], previous: v2, now });
+    expect(log.filter((p) => p.includes("tokens/multi"))).toEqual(["/onchain/networks/solana/tokens/multi/b"]);
+    expect(c.tokens.find((t) => t.mint === "a")!.lifespanHours).toBe(1);
+    expect(c.method).toBe(LIFESPAN_METHOD);
+  });
+
+  it("measures everything again when saved before real launch times (method 1)", async () => {
     const log: string[] = [];
     const old: LifespanCohort = {
       launchpad: "pump-fun",
