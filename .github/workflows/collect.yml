@@ -4,7 +4,8 @@ name: Collect cohorts
 # re-scores every saved cohort. Commits the data, which triggers a site rebuild.
 on:
   schedule:
-    - cron: "15 0,12 * * *" # 00:15 and 12:15 UTC
+    # Off-peak minute: GitHub delays or drops scheduled runs at busy times like :00 and :15.
+    - cron: "47 5,17 * * *" # 05:47 and 17:47 UTC
   workflow_dispatch:
     inputs:
       lifespans_only:

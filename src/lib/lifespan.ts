@@ -4,7 +4,7 @@
  * A token is "active" in an hour with at least MIN_HOUR_USD of volume across
  * its pools. Its lifespan runs from launch to the end of its last active
  * hour. It counts as dead once a full day passes with no active hour; a
- * token still trading is censored at its current age. Survival by hour is a
+ * token not yet dead is censored at the end of its last active hour. Survival by hour is a
  * Kaplan-Meier estimate, weighted by each launch hour's true launch count so
  * a sample of 8 tokens from a 2,000-launch hour stands for 2,000.
  */
@@ -16,7 +16,7 @@ export const MIN_HOUR_USD = 100;
 export const DEAD_AFTER_HOURS = 24;
 export const PER_HOUR = 8;
 /** Bumped when a change makes saved lifespans wrong; older files are measured again. */
-export const LIFESPAN_METHOD = 2;
+export const LIFESPAN_METHOD = 3;
 const LAUNCHPAD_IDS = new Set<string>(LAUNCHPADS.map((l) => l.id));
 const HOUR = 3_600;
 
@@ -94,7 +94,9 @@ export function lifeFromCandles(
   const lastEnd = lastActiveEnd(candles, launchAt) ?? launchAt;
   const peak = candles.reduce<Candle | null>((p, c) => (!p || c.volumeUsd > p.volumeUsd ? c : p), null);
   const dead = now - lastEnd >= DEAD_AFTER_HOURS * HOUR;
-  const lifespanHours = dead ? Math.max(0, lastEnd - launchAt) / HOUR : Math.max(0, now - launchAt) / HOUR;
+  // A token not yet dead counts only up to its last hour of trading ("last seen alive" censoring). Counting it up to
+  // its age would credit a token quiet since hour 2 with 20 hours of trading, which inflated young launch days.
+  const lifespanHours = Math.max(0, Math.min(now, lastEnd) - launchAt) / HOUR;
   return {
     mint,
     hour,

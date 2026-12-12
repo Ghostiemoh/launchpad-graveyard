@@ -101,7 +101,7 @@ Other scripts: `npm run lifespans` (hourly lifespans, also run by the scheduled 
 
 ## How it runs in production
 
-`.github/workflows/collect.yml` runs at 00:15 and 12:15 UTC: tests, collect, lifespans, report, then commits `data/`. Each data commit rebuilds the site, so the page, the `/embed` chart and the share card stay current. The API key is a GitHub Actions secret and never reaches the browser.
+`.github/workflows/collect.yml` runs at 05:47 and 17:47 UTC: tests, collect, lifespans, report, then commits `data/`. Each data commit rebuilds the site, so the page, the `/embed` chart and the share card stay current. The API key is a GitHub Actions secret and never reaches the browser.
 
 ## Project layout
 

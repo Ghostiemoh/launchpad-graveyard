@@ -63,10 +63,23 @@ describe("lifeFromCandles", () => {
     expect(life.totalVolumeUsd).toBe(4_810);
   });
 
-  it("is censored at its age while still trading", () => {
+  it("is censored at the end of its last active hour while not yet dead", () => {
     const now = T0 + 30 * H;
     const life = lifeFromCandles("m", 0, launch, [{ t: T0 + 20 * H, volumeUsd: 900 }], now, 1);
     expect(life.dead).toBe(false);
+    expect(life.lifespanHours).toBeCloseTo((T0 + 21 * H - launch) / H, 2);
+  });
+
+  it("doesn't credit a quiet token with trading up to its age", () => {
+    // Traded only in its first hour, measured 20 hours later: not dead yet, but only 1 hour of trading counts.
+    const life = lifeFromCandles("m", 0, launch, [{ t: T0, volumeUsd: 900 }], T0 + 20 * H, 1);
+    expect(life.dead).toBe(false);
+    expect(life.lifespanHours).toBeCloseTo((H - 600) / H, 2);
+  });
+
+  it("caps a token trading this hour at the present", () => {
+    const now = T0 + 5 * H + 600;
+    const life = lifeFromCandles("m", 0, launch, [{ t: T0 + 5 * H, volumeUsd: 900 }], now, 1);
     expect(life.lifespanHours).toBeCloseTo((now - launch) / H, 2);
   });
 
