@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Nav } from "@/components/site";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DETAIL_TIMING, DetailStage, Rise, RiseRow, RollingNumber } from "@/components/motion";
@@ -60,7 +60,7 @@ function Row({ label, value, index }: { label: string; value: React.ReactNode; i
 /** Hold or exit: the base rate for tokens on this launchpad that had traded this long. */
 function HoldBlock({ hold, launchpad }: { hold: HoldOdds | null; launchpad: string | null }) {
   const box = "mt-8 rounded-3xl border border-[var(--hairline)] bg-[var(--glass)] p-6 backdrop-blur-xl";
-  const title = <p className="text-sm uppercase tracking-[0.18em] text-[var(--ink-2)]">Hold or exit?</p>;
+  const title = <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--accent)]">Hold or exit?</p>;
   if (!hold || !launchpad || hold.status === "no-data") {
     return (
       <section className={box}>
@@ -142,10 +142,10 @@ async function Content({ mint }: { mint: string }) {
   return (
     <DetailStage>
       <Rise delayMs={DETAIL_TIMING.kicker}>
-        <p className="text-sm uppercase tracking-[0.18em] text-[var(--ink-2)]">{life && !life.dead ? "Life so far" : "Death certificate"}</p>
+        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--accent)]">{life && !life.dead ? "Life so far" : "Death certificate"}</p>
       </Rise>
       <Rise delayMs={DETAIL_TIMING.name}>
-        <h1 className="mt-3 break-words text-3xl font-semibold leading-tight text-[var(--ink-1)] sm:text-5xl">
+        <h1 className="mt-3 break-words text-3xl font-bold leading-[1] tracking-[-0.04em] text-[var(--ink-1)] sm:text-6xl">
           {tokenName(c)}
           {c.name && c.symbol ? <span className="ml-3 text-xl font-normal text-[var(--ink-2)] sm:text-2xl">{c.name}</span> : null}
         </h1>
@@ -197,10 +197,9 @@ async function Content({ mint }: { mint: string }) {
 
 export default function Page({ params }: PageProps<"/t/[mint]">) {
   return (
+    <>
+    <Nav />
     <main className="mx-auto flex w-full max-w-2xl flex-col px-5 py-12 sm:py-16">
-      <Link href="/" className="mb-8 w-fit cursor-pointer text-sm text-[var(--ink-2)] underline underline-offset-4">
-        ← Launchpad Graveyard
-      </Link>
       <Suspense fallback={<p className="text-[var(--ink-2)]">Reading its trading history…</p>}>
         {params.then(({ mint }) => {
           if (!isMint(mint)) notFound();
@@ -220,5 +219,6 @@ export default function Page({ params }: PageProps<"/t/[mint]">) {
         .
       </p>
     </main>
+    </>
   );
 }

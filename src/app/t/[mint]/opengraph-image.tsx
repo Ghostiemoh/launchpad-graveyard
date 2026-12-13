@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brandFonts, OG } from "@/lib/ogFont";
 import { lifespanText, outlivedText } from "@/lib/certificate";
 import { int } from "@/lib/format";
 import { loadCertificate } from "@/lib/load";
@@ -13,6 +14,7 @@ const day = (sec: number) =>
 
 export default async function Image({ params }: { params: Promise<{ mint: string }> }) {
   const { mint } = await params;
+  const fonts = await brandFonts();
   const c = isMint(mint) ? await loadCertificate(mint) : null;
   const life = c?.life ?? null;
   const name = c ? (c.symbol ? `$${c.symbol}` : (c.name ?? "Unknown token")) : "Unknown token";
@@ -32,12 +34,12 @@ export default async function Image({ params }: { params: Promise<{ mint: string
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 72px 60px",
-          background: "radial-gradient(900px 500px at 10% -10%, rgba(226,77,77,0.20), transparent 60%), #0b0b0e",
-          color: "#efefef",
-          fontFamily: "sans-serif",
+          background: OG.glow,
+          color: OG.ink1,
+          fontFamily: "Space Grotesk",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#9c9c9c" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: OG.ink2 }}>
           <div style={{ display: "flex", letterSpacing: 6 }}>{alive ? "LIFE SO FAR" : "DEATH CERTIFICATE"}</div>
           <div style={{ display: "flex" }}>Data: CoinGecko</div>
         </div>
@@ -45,17 +47,17 @@ export default async function Image({ params }: { params: Promise<{ mint: string
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 700, maxWidth: 1050 }}>{name.slice(0, 28)}</div>
           <div style={{ display: "flex", alignItems: "baseline", gap: 22, marginTop: 18 }}>
-            <div style={{ display: "flex", fontSize: 120, fontWeight: 700, lineHeight: 1, letterSpacing: -4 }}>{big}</div>
-            <div style={{ display: "flex", fontSize: 38, color: "#cfcfcf" }}>{caption}</div>
+            <div style={{ display: "flex", fontSize: 120, fontWeight: 700, lineHeight: 1, letterSpacing: -4, color: OG.accent }}>{big}</div>
+            <div style={{ display: "flex", fontSize: 38, color: OG.ink2 }}>{caption}</div>
           </div>
           {life && c?.outlived !== null && c?.outlived !== undefined && c.launchpadName && (
-            <div style={{ display: "flex", fontSize: 34, marginTop: 22, color: "#cfcfcf" }}>
+            <div style={{ display: "flex", fontSize: 34, marginTop: 22, color: OG.ink2 }}>
               {`${alive ? "Already outlived" : "Outlived"} ${outlivedText(c.outlived)} of ${c.launchpadName} launches.`}
             </div>
           )}
         </div>
 
-        <div style={{ display: "flex", gap: 64, fontSize: 26, color: "#9c9c9c" }}>
+        <div style={{ display: "flex", gap: 64, fontSize: 26, color: OG.ink2 }}>
           {c?.launchpadName && <div style={{ display: "flex" }}>{c.launchpadName}</div>}
           {born && <div style={{ display: "flex" }}>{`Born ${born}`}</div>}
           {died && <div style={{ display: "flex" }}>{`Last traded ${died}`}</div>}
@@ -63,6 +65,6 @@ export default async function Image({ params }: { params: Promise<{ mint: string
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, fonts: fonts.length ? fonts : undefined },
   );
 }

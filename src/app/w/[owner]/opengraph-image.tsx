@@ -1,4 +1,5 @@
 import { ImageResponse } from "next/og";
+import { brandFonts, OG } from "@/lib/ogFont";
 import { int } from "@/lib/format";
 import { loadWalletReceipt } from "@/lib/load";
 import { isMint } from "@/lib/odds";
@@ -9,6 +10,7 @@ export const contentType = "image/png";
 
 export default async function Image({ params }: { params: Promise<{ owner: string }> }) {
   const { owner } = await params;
+  const fonts = await brandFonts();
   const r = isMint(owner) ? await loadWalletReceipt(owner) : null;
   const s = r?.summary;
   const total = r?.launchpadTokens ?? 0;
@@ -23,19 +25,19 @@ export default async function Image({ params }: { params: Promise<{ owner: strin
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "56px 72px 60px",
-          background: "radial-gradient(900px 500px at 10% -10%, rgba(226,77,77,0.20), transparent 60%), #0b0b0e",
-          color: "#efefef",
-          fontFamily: "sans-serif",
+          background: OG.glow,
+          color: OG.ink1,
+          fontFamily: "Space Grotesk",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: "#9c9c9c" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 26, color: OG.ink2 }}>
           <div style={{ display: "flex", letterSpacing: 6 }}>MY LAUNCHPAD GRAVEYARD</div>
           <div style={{ display: "flex" }}>Data: CoinGecko</div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", alignItems: "baseline", gap: 24 }}>
-            <div style={{ display: "flex", fontSize: 170, fontWeight: 700, lineHeight: 1, letterSpacing: -6 }}>
+            <div style={{ display: "flex", fontSize: 170, fontWeight: 700, lineHeight: 1, letterSpacing: -6, color: OG.accent }}>
               {s ? `${int(s.dead)}/${int(total)}` : "n/a"}
             </div>
           </div>
@@ -43,19 +45,19 @@ export default async function Image({ params }: { params: Promise<{ owner: strin
             {s ? (total ? "launchpad tokens in this wallet are dead." : "No launchpad tokens in this wallet.") : "Couldn't read this wallet."}
           </div>
           {s && s.valueDeadUsd >= 1 && (
-            <div style={{ display: "flex", fontSize: 36, marginTop: 14, color: "#cfcfcf" }}>
+            <div style={{ display: "flex", fontSize: 36, marginTop: 14, color: OG.ink2 }}>
               {`$${int(Math.round(s.valueDeadUsd))} still sits in them.`}
             </div>
           )}
         </div>
 
-        <div style={{ display: "flex", gap: 40, fontSize: 26, color: "#9c9c9c" }}>
+        <div style={{ display: "flex", gap: 40, fontSize: 26, color: OG.ink2 }}>
           {(r?.dead ?? []).slice(0, 5).map((t) => (
             <div key={t.mint} style={{ display: "flex" }}>{`† ${t.label.slice(0, 12)}`}</div>
           ))}
         </div>
       </div>
     ),
-    { ...size },
+    { ...size, fonts: fonts.length ? fonts : undefined },
   );
 }
