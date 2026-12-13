@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DETAIL_TIMING, DetailStage, Rise, RiseRow, RollingNumber } from "@/components/motion";
 import { ShareButtons } from "@/components/ShareButtons";
-import { lifespanText, type Certificate } from "@/lib/certificate";
+import { lifespanText, outlivedText, type Certificate } from "@/lib/certificate";
 import { MIN_BASED_ON, type HoldOdds } from "@/lib/hold";
 import { int, pct } from "@/lib/format";
 import { loadCertificate } from "@/lib/load";
@@ -33,7 +33,7 @@ function summary(c: Certificate): string {
     return `${name} is still trading ${lifespanText(life.lifespanHours)} after launch.${odds}`;
   }
   if (life.lifespanHours === 0) return `${name} never had a single hour with $100 of trading.`;
-  const rank = c.outlived !== null && c.launchpadName ? `, longer than ${pct(c.outlived)} of ${c.launchpadName} launches` : "";
+  const rank = c.outlived !== null && c.launchpadName ? `, longer than ${outlivedText(c.outlived)} of ${c.launchpadName} launches` : "";
   return `${name} traded for ${lifespanText(life.lifespanHours)}${rank}.`;
 }
 
@@ -157,7 +157,7 @@ async function Content({ mint }: { mint: string }) {
         </p>
         {life && c.outlived !== null && c.launchpadName && (
           <p className="mt-2 text-[var(--ink-2)]">
-            {life.dead ? "Outlived" : "Has already outlived"} {pct(c.outlived)} of {c.launchpadName} launches.
+            {life.dead ? "Outlived" : "Has already outlived"} {outlivedText(c.outlived)} of {c.launchpadName} launches.
           </p>
         )}
       </Rise>

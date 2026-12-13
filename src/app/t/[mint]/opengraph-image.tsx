@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
-import { lifespanText } from "@/lib/certificate";
-import { int, pct } from "@/lib/format";
+import { lifespanText, outlivedText } from "@/lib/certificate";
+import { int } from "@/lib/format";
 import { loadCertificate } from "@/lib/load";
 import { isMint } from "@/lib/odds";
 
@@ -50,7 +50,7 @@ export default async function Image({ params }: { params: Promise<{ mint: string
           </div>
           {life && c?.outlived !== null && c?.outlived !== undefined && c.launchpadName && (
             <div style={{ display: "flex", fontSize: 34, marginTop: 22, color: "#cfcfcf" }}>
-              {`${alive ? "Already outlived" : "Outlived"} ${pct(c.outlived)} of ${c.launchpadName} launches.`}
+              {`${alive ? "Already outlived" : "Outlived"} ${outlivedText(c.outlived)} of ${c.launchpadName} launches.`}
             </div>
           )}
         </div>

@@ -141,7 +141,8 @@ export function RollingNumber({ value, delayMs = TIMING.heroNumber }: { value: s
         if (!/\d/.test(c)) {
           return (
             <span key={i} aria-hidden className="leading-none">
-              {c}
+              {/* A plain space collapses inside inline-flex; keep it. */}
+              {c === " " ? "\u00a0" : c}
             </span>
           );
         }

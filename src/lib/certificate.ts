@@ -4,6 +4,7 @@
  * compares with every other launch from the same launchpad.
  */
 import type { ApiClient } from "./collect";
+import { pct } from "./format";
 import { holdOdds, type HoldCurve, type HoldOdds } from "./hold";
 import { lastActiveEnd, lifeFromCandles, mergeCandles, parseOhlcv, survivalAt, type KmPoint, type TokenLife } from "./lifespan";
 import { LAUNCHPADS } from "./launchpads";
@@ -90,4 +91,10 @@ export function lifespanText(hours: number): string {
   if (hours < 1) return "under an hour";
   if (hours < 48) return `${Math.round(hours)} hour${Math.round(hours) === 1 ? "" : "s"}`;
   return `${Math.round(hours / 24)} days`;
+}
+
+/** "longer than 79%", but never "100%": the top of the curve reads "more than 99%". */
+export function outlivedText(share: number): string {
+  if (share >= 0.995) return "more than 99%";
+  return pct(share);
 }
