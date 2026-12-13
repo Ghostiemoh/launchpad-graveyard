@@ -12,7 +12,7 @@
   --track: oklch(0.245 0.014 170); /* #1A231F */
   --ink-1: oklch(0.97 0.006 170); /* #F1F6F4 text, 18.4:1 */
   --ink-2: oklch(0.7 0.012 170); /* #98A19D dimmed text, 7.5:1 */
-  --ink-3: oklch(0.52 0.012 170); /* #626B68 labels only, 3.7:1 */
+  --ink-3: oklch(0.6 0.012 170); /* #7A837F small labels, 5.1:1 page / 4.7:1 panels (AA) */
   --grid: oklch(0.235 0.012 170);
   --axis: oklch(0.37 0.012 170);
   --hairline: oklch(0.97 0.006 170 / 0.08);

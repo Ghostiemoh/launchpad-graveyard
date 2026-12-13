@@ -14,7 +14,7 @@ export function Nav() {
         aria-label="Main"
         className="flex w-full max-w-[1120px] items-center gap-2 rounded-full border border-[var(--hairline)] bg-[oklch(0.135_0.008_170/0.78)] py-2 pl-4 pr-2 shadow-[inset_0_1px_0_oklch(0.97_0.006_170/0.06)] backdrop-blur-xl"
       >
-        <Link href="/" className="mr-auto cursor-pointer" aria-label="Launchpad Graveyard home">
+        <Link href="/" className="-my-2 mr-auto flex min-h-11 cursor-pointer items-center" aria-label="Launchpad Graveyard home">
           <span className="sm:hidden">
             <LogoMark size={28} />
           </span>
@@ -41,7 +41,7 @@ export function ArrowButton({ href, children }: { href: string; children: React.
   return (
     <a
       href={href}
-      className="group inline-flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap rounded-full bg-[var(--accent)] py-1.5 pl-4 pr-1.5 text-[14px] font-semibold text-[var(--on-accent)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]"
+      className="group inline-flex shrink-0 cursor-pointer items-center gap-2.5 whitespace-nowrap min-h-11 rounded-full bg-[var(--accent)] py-1.5 pl-4 pr-1.5 text-[14px] font-semibold text-[var(--on-accent)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]"
     >
       {children}
       <span className="grid h-7 w-7 place-items-center rounded-full bg-[oklch(0.15_0.02_165/0.12)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-[1px] group-hover:translate-x-[2px]">
@@ -57,7 +57,7 @@ export function GhostButton({ href, children }: { href: string; children: React.
   return (
     <a
       href={href}
-      className="inline-flex cursor-pointer items-center rounded-full border border-[var(--hairline)] px-5 py-2.5 text-[14px] text-[var(--ink-1)] transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[oklch(0.97_0.006_170/0.2)] active:scale-[0.97]"
+      className="inline-flex min-h-11 cursor-pointer items-center rounded-full border border-[var(--hairline)] px-5 py-2.5 text-[14px] text-[var(--ink-1)] transition-[transform,border-color] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:border-[oklch(0.97_0.006_170/0.2)] active:scale-[0.97]"
     >
       {children}
     </a>
@@ -142,7 +142,7 @@ export function Panel({ children, className = "" }: { children: React.ReactNode;
 export function HowWeMeasure({ children }: { children: React.ReactNode }) {
   return (
     <details className="group text-[14px] leading-[1.7] text-[var(--ink-2)]">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--ink-2)] transition-colors hover:text-[var(--ink-1)] [&::-webkit-details-marker]:hidden">
+      <summary className="inline-flex min-h-11 cursor-pointer list-none items-center gap-2 font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--ink-2)] transition-colors hover:text-[var(--ink-1)] [&::-webkit-details-marker]:hidden">
         <span className="grid h-4 w-4 place-items-center rounded-full border border-[var(--hairline)] text-[10px] transition-transform duration-200 group-open:rotate-45">+</span>
         How we measure
       </summary>

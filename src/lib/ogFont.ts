@@ -37,7 +37,7 @@ export const OG = {
   surface: "#0D1412",
   ink1: "#F1F6F4",
   ink2: "#98A19D",
-  ink3: "#626B68",
+  ink3: "#7A837F",
   accent: "#63EFB3",
   glow: "radial-gradient(900px 520px at 8% -12%, rgba(99,239,179,0.14), transparent 60%), #060908",
 };
