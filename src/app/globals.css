@@ -32,14 +32,14 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-brand-sans);
+  --font-mono: var(--font-brand-mono);
 }
 
 body {
   background: var(--plane);
   color: var(--ink-1);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-brand-sans), system-ui, sans-serif;
 }
 
 a,
