@@ -22,7 +22,7 @@ Calm-sharp on the tone matrix: deliberate, clean, unhurried. No bounce, no overs
 |---|---|---|
 | Hero | The headline figure: "98%" on the home page, the lifespan on a death certificate, the dead count on a wallet page | The only number that rolls. 0.8s, first thing after the shell. |
 | Support | Cards, table rows, fact rows, chart lines | Rise or draw on the entrance curve, staggered, never competing with the hero |
-| Texture | Page background | Still. Any ambient motion stays below notice. |
+| Texture | Page background | Two glows (blue top left, teal top right) and a faint blue one low on the page, drifting a few percent of the screen over 30s, 38s and 46s loops. Transform only, so it never repaints. Brightest point 25/255 against text at about 239. Stops for reduced motion, pauses in hidden tabs. `AmbientBackground` and `.ambient` in `globals.css`. |
 
 ## Restraint
 

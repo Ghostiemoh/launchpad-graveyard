@@ -31,10 +31,7 @@
 }
 
 body {
-  background:
-    radial-gradient(60rem 40rem at 15% -10%, rgba(51, 140, 237, 0.14), transparent 60%),
-    radial-gradient(50rem 30rem at 95% 10%, rgba(0, 168, 136, 0.08), transparent 60%),
-    var(--plane);
+  background: var(--plane);
   color: var(--ink-1);
   font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
@@ -49,4 +46,89 @@ button,
 :focus-visible {
   outline: 2px solid var(--series-1);
   outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────
+ * AMBIENT BACKGROUND (texture tier, docs/MOTION.md)
+ * The two glows the page always had, drifting slowly. Transform-only, so the
+ * GPU composites it without repainting. Every keyframe loop starts and ends on
+ * the same frame (no seam). Periods 30s / 38s / 46s never line up, so the
+ * drift doesn't visibly repeat. Off for reduced motion; paused in hidden tabs.
+ * ───────────────────────────────────────────────────────── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.ambient > span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Blue, top left: the original 60rem x 40rem glow at 14%. */
+.ambient > .a {
+  width: 60rem;
+  height: 40rem;
+  left: calc(15% - 30rem);
+  top: calc(-10% - 20rem);
+  background: radial-gradient(closest-side, rgba(51, 140, 237, 0.14), transparent);
+  animation-name: ambient-a;
+  animation-duration: 30s;
+}
+
+/* Teal, top right: the original 50rem x 30rem glow at 8%. */
+.ambient > .b {
+  width: 50rem;
+  height: 30rem;
+  left: calc(95% - 25rem);
+  top: calc(10% - 15rem);
+  background: radial-gradient(closest-side, rgba(0, 168, 136, 0.08), transparent);
+  animation-name: ambient-b;
+  animation-duration: 38s;
+}
+
+/* Faint blue low on the page, so long scrolls don't go flat. */
+.ambient > .c {
+  width: 56rem;
+  height: 36rem;
+  left: calc(30% - 28rem);
+  top: calc(85% - 18rem);
+  background: radial-gradient(closest-side, rgba(51, 140, 237, 0.06), transparent);
+  animation-name: ambient-c;
+  animation-duration: 46s;
+}
+
+@keyframes ambient-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes ambient-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5vw, 6vh, 0) scale(1.1); }
+}
+
+@keyframes ambient-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8vw, -5vh, 0) scale(0.94); }
+}
+
+.ambient[data-paused="true"] > span {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same specificity as the rules that start the drift, and later, so this wins. */
+  .ambient > .a,
+  .ambient > .b,
+  .ambient > .c {
+    animation: none;
+  }
 }
