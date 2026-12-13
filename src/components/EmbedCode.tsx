@@ -27,7 +27,7 @@ export function EmbedCode() {
         type="button"
         onClick={copy}
         disabled={!origin}
-        className="cursor-pointer self-start rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-150 hover:bg-white/10 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+        className="cursor-pointer self-start rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/10 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
       >
         <span aria-live="polite">{copied ? "Copied" : "Copy embed code"}</span>
       </button>

@@ -3,7 +3,7 @@ import { EmbedCode } from "@/components/EmbedCode";
 import { HoldTable } from "@/components/HoldTable";
 import { IndexChart } from "@/components/IndexChart";
 import { LifespanChart } from "@/components/LifespanChart";
-import { CascadeRow, PageStage, Reveal, RollingNumber, RollWhenVisible, ScrollReveal } from "@/components/motion";
+import { CascadeRow, PageStage, Reveal, RollingNumber, ScrollReveal } from "@/components/motion";
 import { SurvivalChart } from "@/components/SurvivalChart";
 import { TokenLookup } from "@/components/TokenLookup";
 import { WalletCheck } from "@/components/WalletCheck";
@@ -350,14 +350,14 @@ export default async function Home() {
                 <dl className="mt-8 grid gap-4 sm:grid-cols-3">
                   <div className="rounded-2xl border border-[var(--hairline)] p-4">
                     <dt className="text-sm text-[var(--ink-2)]">Still listed for a {nameOf("pump-fun")} launch day 30 days ago</dt>
-                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]"><RollWhenVisible value={int(naive30.listed)} /></dd>
+                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{int(naive30.listed)}</dd>
                     {pumpPerDay && (
                       <dd className="mt-1 text-sm text-[var(--ink-2)]">of about {int(Math.round(pumpPerDay / 1000) * 1000)} launched on a typical day</dd>
                     )}
                   </div>
                   <div className="rounded-2xl border border-[var(--hairline)] p-4">
                     <dt className="text-sm text-[var(--ink-2)]">Day-30 survival read off what is still listed</dt>
-                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]"><RollWhenVisible value={pct(naive30.rate)} delayMs={120} /></dd>
+                    <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{pct(naive30.rate)}</dd>
                     <dd className="mt-1 text-sm text-[var(--ink-2)]">
                       {int(naive30.alive)} of {int(naive30.listed)} alive
                     </dd>
@@ -365,7 +365,7 @@ export default async function Home() {
                   {chain30 && (
                     <div className="rounded-2xl border border-[var(--hairline)] p-4">
                       <dt className="text-sm text-[var(--ink-2)]">Day-30 survival from launches sampled on Solana</dt>
-                      <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]"><RollWhenVisible value={pct(chain30.survival.rate)} delayMs={240} /></dd>
+                      <dd className="mt-2 text-3xl font-semibold tabular-nums text-[var(--ink-1)]">{pct(chain30.survival.rate)}</dd>
                       <dd className="mt-1 text-sm text-[var(--ink-2)]">
                         {int(chain30.survival.alive)} of {int(chain30.survival.total)} alive, 95% upper bound {pct(chain30.survival.high)}
                       </dd>

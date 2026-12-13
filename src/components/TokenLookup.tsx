@@ -88,7 +88,7 @@ export function TokenLookup() {
         <button
           type="submit"
           disabled={state.status === "loading" || !mint.trim()}
-          className="cursor-pointer rounded-full bg-[var(--series-1)] px-6 py-3 text-sm font-medium text-white transition-transform duration-150 hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-full bg-[var(--series-1)] px-6 py-3 text-sm font-medium text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state.status === "loading" ? "Checking…" : "Check odds"}
         </button>
@@ -139,7 +139,7 @@ function ResultCard({ r }: { r: Result }) {
       <Odds r={r} odds={odds} />
       <a
         href={`/t/${token.mint}`}
-        className="w-fit cursor-pointer rounded-full border border-[var(--hairline)] px-4 py-2 text-sm text-[var(--ink-1)] transition-transform active:scale-[0.97]"
+        className="w-fit cursor-pointer rounded-full border border-[var(--hairline)] px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.97]"
       >
         {token.status === "dead" ? "See its death certificate →" : "Hold or exit? See its odds for the next 24 hours →"}
       </a>

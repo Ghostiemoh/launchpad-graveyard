@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DrawPath } from "@/components/motion";
+import { DrawPath, MOTION } from "@/components/motion";
 import { int, pct } from "@/lib/format";
 import type { ListedPoint } from "@/lib/indexBias";
 import { seriesVar } from "@/lib/series";
@@ -77,7 +77,7 @@ export function IndexChart({ lines, cliff }: { lines: IndexLine[]; cliff: number
             <DrawPath
               d={l.points.map((p, i) => `${i === 0 ? "M" : "L"}${x(p.ageDays)},${y(p.share)}`).join(" ")}
               stroke={seriesVar(l.launchpad)}
-              delay={li * 0.12}
+              delay={li * MOTION.stagger * 2}
             />
             {l.points.map((p) => (
               <circle

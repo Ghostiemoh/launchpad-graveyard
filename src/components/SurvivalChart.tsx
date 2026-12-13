@@ -2,7 +2,7 @@
 
 import { motion, useInView } from "framer-motion";
 import { useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { DrawPath } from "@/components/motion";
+import { DrawPath, MOTION } from "@/components/motion";
 import type { BoardRow, CurvePoint } from "@/lib/board";
 import { int, pct, shortDate } from "@/lib/format";
 import { seriesVar } from "@/lib/series";
@@ -11,7 +11,7 @@ const H = 380;
 const WIDE = { W: 760, M: { top: 24, right: 150, bottom: 44, left: 56 } };
 // Phones: a narrower canvas so text stays legible; the legend names the lines instead of end labels.
 const NARROW = { W: 440, M: { top: 20, right: 18, bottom: 44, left: 48 } };
-const LINE = { stagger: 0.12, drawSeconds: 0.9 };
+const LINE = { stagger: MOTION.stagger * 2, drawSeconds: MOTION.big };
 
 const NARROW_QUERY = "(max-width: 640px)";
 function subscribeNarrow(onChange: () => void) {
@@ -138,7 +138,7 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
                     style={{ transformBox: "fill-box", transformOrigin: "center" }}
                     initial={{ scale: 0 }}
                     animate={{ scale: inView ? 1 : 0, r: active ? 6 : 4.5 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 22, delay: inView && !hover ? reach : 0 }}
+                    transition={{ type: "tween", ease: MOTION.easeOut, duration: MOTION.micro, delay: inView && !hover ? reach : 0 }}
                     fill={zero ? "var(--surface)" : seriesVar(r.launchpad)}
                     stroke={zero ? seriesVar(r.launchpad) : "var(--surface)"}
                     strokeWidth={2}

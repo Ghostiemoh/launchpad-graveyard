@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { DrawPath } from "@/components/motion";
+import { DrawPath, MOTION } from "@/components/motion";
 import { int, pct } from "@/lib/format";
 import type { KmPoint } from "@/lib/lifespan";
 import { seriesVar } from "@/lib/series";
@@ -115,7 +115,7 @@ export function LifespanChart({ lines }: { lines: LifespanLine[] }) {
         )}
         {lines.map((l, i) => (
           <g key={l.launchpad} className="pointer-events-none">
-            <DrawPath d={stepPath(l.curve)} stroke={seriesVar(l.launchpad)} delay={i * 0.12} />
+            <DrawPath d={stepPath(l.curve)} stroke={seriesVar(l.launchpad)} delay={i * MOTION.stagger * 2} />
           </g>
         ))}
       </svg>

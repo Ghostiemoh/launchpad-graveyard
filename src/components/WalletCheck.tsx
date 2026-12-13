@@ -109,7 +109,7 @@ export function WalletCheck() {
             type="button"
             onClick={() => connect(w)}
             disabled={state.status === "loading"}
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-150 hover:bg-white/10 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/10 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={w.icon} alt="" width={18} height={18} className="rounded" />
@@ -137,7 +137,7 @@ export function WalletCheck() {
         <button
           type="submit"
           disabled={state.status === "loading" || !address.trim()}
-          className="cursor-pointer rounded-full bg-[var(--series-1)] px-6 py-3 text-sm font-medium text-white transition-transform duration-150 hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-full bg-[var(--series-1)] px-6 py-3 text-sm font-medium text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state.status === "loading" ? "Checking…" : "Check wallet"}
         </button>
@@ -186,7 +186,7 @@ function WalletResult({ w, origin }: { w: WalletAssessment; origin: string }) {
             href={shareUrl}
             target="_blank"
             rel="noreferrer"
-            className="cursor-pointer rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-150 hover:bg-white/10 active:scale-[0.97]"
+            className="cursor-pointer rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/10 active:scale-[0.97]"
           >
             Share on X
           </a>
