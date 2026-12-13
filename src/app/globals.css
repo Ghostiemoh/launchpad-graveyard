@@ -138,3 +138,29 @@ button,
     animation: none;
   }
 }
+
+/* Living marks in the hero graveyard and the live dot: a slow breath (texture tier). */
+@keyframes graveyard-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.graveyard-breathe {
+  animation: graveyard-breathe 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graveyard-breathe {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

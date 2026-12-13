@@ -109,7 +109,7 @@ export function WalletCheck() {
             type="button"
             onClick={() => connect(w)}
             disabled={state.status === "loading"}
-            className="flex cursor-pointer items-center gap-2 rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/10 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex cursor-pointer items-center gap-2 rounded-full border border-[var(--hairline)] bg-[oklch(0.97_0.006_170/0.04)] px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[oklch(0.97_0.006_170/0.08)] active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={w.icon} alt="" width={18} height={18} className="rounded" />
@@ -132,12 +132,12 @@ export function WalletCheck() {
           placeholder="Or paste any Solana wallet address"
           spellCheck={false}
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-full border border-[var(--hairline)] bg-black/40 px-5 py-3 font-mono text-sm text-[var(--ink-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--series-1)] focus:outline-none"
+          className="min-w-0 flex-1 rounded-full border border-[var(--hairline)] bg-[var(--plane)] px-5 py-3 font-mono text-sm text-[var(--ink-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none"
         />
         <button
           type="submit"
           disabled={state.status === "loading" || !address.trim()}
-          className="cursor-pointer rounded-full bg-[var(--series-1)] px-6 py-3 text-sm font-medium text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--on-accent)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state.status === "loading" ? "Checking…" : "Check wallet"}
         </button>
@@ -171,7 +171,7 @@ function WalletResult({ w, origin }: { w: WalletAssessment; origin: string }) {
   const shareUrl = `https://x.com/intent/post?text=${encodeURIComponent(shareText)}&url=${encodeURIComponent(`${origin}/w/${w.owner}`)}`;
 
   return (
-    <div className="flex flex-col gap-4 rounded-2xl border border-[var(--hairline)] bg-black/30 p-5">
+    <div className="flex flex-col gap-4 rounded-2xl border border-[var(--hairline)] bg-[var(--plane)] p-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <p className="text-lg font-semibold text-[var(--ink-1)]">{headline}</p>
@@ -186,7 +186,7 @@ function WalletResult({ w, origin }: { w: WalletAssessment; origin: string }) {
             href={shareUrl}
             target="_blank"
             rel="noreferrer"
-            className="cursor-pointer rounded-full border border-[var(--hairline)] bg-white/5 px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-white/10 active:scale-[0.97]"
+            className="cursor-pointer rounded-full border border-[var(--hairline)] bg-[oklch(0.97_0.006_170/0.04)] px-4 py-2 text-sm text-[var(--ink-1)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:bg-[oklch(0.97_0.006_170/0.08)] active:scale-[0.97]"
           >
             Share on X
           </a>

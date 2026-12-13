@@ -83,12 +83,12 @@ export function TokenLookup() {
           placeholder="Paste a Solana token address"
           spellCheck={false}
           autoComplete="off"
-          className="min-w-0 flex-1 rounded-full border border-[var(--hairline)] bg-black/40 px-5 py-3 font-mono text-sm text-[var(--ink-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--series-1)] focus:outline-none"
+          className="min-w-0 flex-1 rounded-full border border-[var(--hairline)] bg-[var(--plane)] px-5 py-3 font-mono text-sm text-[var(--ink-1)] placeholder:text-[var(--ink-3)] focus:border-[var(--accent)] focus:outline-none"
         />
         <button
           type="submit"
           disabled={state.status === "loading" || !mint.trim()}
-          className="cursor-pointer rounded-full bg-[var(--series-1)] px-6 py-3 text-sm font-medium text-white transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-full bg-[var(--accent)] px-6 py-3 text-sm font-semibold text-[var(--on-accent)] transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:brightness-110 active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {state.status === "loading" ? "Checking…" : "Check odds"}
         </button>
@@ -110,7 +110,7 @@ function ResultCard({ r }: { r: Result }) {
   const title = token.symbol ? `${token.name ?? token.symbol} (${token.symbol})` : (token.name ?? `${token.mint.slice(0, 6)}…`);
 
   return (
-    <div className="flex flex-col gap-5 rounded-2xl border border-[var(--hairline)] bg-black/30 p-5">
+    <div className="flex flex-col gap-5 rounded-2xl border border-[var(--hairline)] bg-[var(--plane)] p-5">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
         <div>
           <p className="text-lg font-semibold text-[var(--ink-1)]">{title}</p>
@@ -174,7 +174,7 @@ function Odds({ r, odds }: { r: Result; odds: TokenOdds | null }) {
           <li key={c.day} className="grid grid-cols-[4.5rem_1fr_3.5rem] items-center gap-x-3 gap-y-0.5 text-sm sm:grid-cols-[4.5rem_1fr_3.5rem_9rem]">
             <span className="text-[var(--ink-2)]">Day {c.day}</span>
             <span className="h-2 overflow-hidden rounded-full bg-[var(--track)]">
-              <span className="block h-full rounded-full bg-[var(--series-1)]" style={{ width: `${Math.max(1, c.probability * 100)}%` }} />
+              <span className="block h-full rounded-full bg-[var(--accent)]" style={{ width: `${Math.max(1, c.probability * 100)}%` }} />
             </span>
             <span className="text-right tabular-nums text-[var(--ink-1)]">{pct(c.probability)}</span>
             <span className="col-span-3 text-xs text-[var(--ink-3)] sm:col-span-1 sm:text-right">
