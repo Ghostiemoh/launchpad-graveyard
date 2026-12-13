@@ -8,13 +8,13 @@ Launchpad Graveyard tracks fixed launch cohorts from pump.fun, Meteora DBC, Rayd
 
 Built for the CoinGecko x Superteam hackathon, Long Tail: Analytics, Data & Media track.
 
-![Home page: 98% of pump.fun launches stop trading within 24 hours](docs/screenshots/home.png)
+![Home page: 98 of every 100 pump.fun launches are dead within a day, beside a graveyard of 100 marks](docs/screenshots/home.png)
 
 | | |
 |---|---|
-| ![How long launches keep trading, by launchpad](docs/screenshots/lifespans.png) | ![Why most launch survival numbers are wrong: megafilter drops dead pools at day 7](docs/screenshots/method.png) |
+| ![Chapter 01: most launches are gone before their first hour ends](docs/screenshots/lifespans.png) | ![Chapter 05: most launch survival numbers are wrong, because the pool search drops dead pools at day 7](docs/screenshots/method.png) |
 
-![Does graduating help? Graduates against everyone else, by launchpad](docs/screenshots/graduation.png)
+![Chapter 04: graduates against every other launch, by launchpad](docs/screenshots/graduation.png)
 
 ## What counts as alive
 
@@ -35,7 +35,7 @@ So any day-7 or day-30 survival rate read straight off megafilter only counts su
 
 Survival is hour-weighted (stratified sampling). Without it, a burst like letsbonk's 600 launches in two hours on 2 Dec would count the same as a quiet hour.
 
-The site shows this measurement itself, in "Why most launch survival numbers are wrong". `npm run measure-index` counts the pools megafilter still lists for one launch hour at every age from 1 to 30 days, and scores what is left the way a naive study would. Measured 9 Dec: one pump.fun launch hour has about 1,900 pools listed at day 6 and 244 at day 7. For a launch day 30 days ago, 199 pump.fun tokens are still listed out of about 39,000 launched, and 1.0% of those "survive", against 0 of 295 sampled from Solana blocks.
+The site shows this measurement itself, in "Why most launch survival numbers are wrong". `npm run measure-index` counts the pools megafilter still lists for one launch hour at every age from 1 to 30 days, and scores what is left the way a naive study would. Measured 9 Dec: one pump.fun launch hour has about 1,900 pools listed at day 6 and 244 at day 7. For a launch day 30 days ago, 199 pump.fun tokens are still listed out of about 41,000 launched, and 1.0% of those "survive", against 0 of 295 sampled from Solana blocks.
 
 ## How long launches last
 
@@ -51,7 +51,11 @@ The pattern on 12 Dec data: a pump.fun token still trading an hour after launch 
 
 ## Graduation
 
-On pump.fun, graduates 3 to 6 days old are about 45 times likelier to still be alive than other launches (5 of 123 against 5 of 5,561). On Meteora DBC, 87% of launches "graduate", but 97% of those graduates sit in pools holding under $100: the creator sets the bar, and bots fill it.
+On pump.fun, graduates 3 to 11 days old are about 21 times likelier to still be alive than other launches (4 of 236 against 10 of 12,581, as of 13 Dec). On Meteora DBC, 86% of launches "graduate", but 96% of those graduates sit in pools holding under $100: the creator sets the bar, and bots fill it.
+
+## Design
+
+An editorial data story, not a dashboard: every chapter leads with its finding as a sentence, and the hero turns the headline number into a graveyard of 100 marks. Palette (Ectoplasm), type (Space Grotesk + Space Mono) and the headstone mark are in [`brand.md`](brand.md); users, personality and principles in [`.impeccable.md`](.impeccable.md); motion tokens in [`docs/MOTION.md`](docs/MOTION.md). Text passes WCAG AA, touch targets are at least 44px, and everything moves only when reduced motion is off.
 
 ## Pages
 
