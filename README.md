@@ -47,7 +47,7 @@ The site shows this measurement itself, in "Why most launch survival numbers are
 
 For anyone holding a launchpad token that is still trading: of tokens from the same launchpad that had traded at least as long, the share still trading 24 hours later. It reads the token's own hourly OHLCV to find how long it has traded and how many hours it has been quiet, then takes S(age + 24h) / S(hours traded) from the weighted Kaplan-Meier curve built from the saved lifespans. The page says how many sampled tokens are behind the number and greys it out under 20.
 
-The pattern on 9 Dec data: a pump.fun token still trading an hour after launch has about a 1 in 6 chance of trading a day later. One that has traded for 6 hours is a coin flip, and one that has traded for a full day is at about 84%. It's a base rate from past launches, not a forecast for one token.
+The pattern on 12 Dec data: a pump.fun token still trading an hour after launch has about a 1 in 6 chance of trading a day later. One that has traded for 6 hours is at about 43%, and one that has traded for a full day is at about 60%. It's a base rate from past launches, not a forecast for one token.
 
 ## Graduation
 
