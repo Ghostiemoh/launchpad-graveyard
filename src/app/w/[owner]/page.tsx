@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Nav } from "@/components/site";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { DETAIL_TIMING, DetailStage, Rise, RiseRow, RollingNumber } from "@/components/motion";
@@ -34,10 +34,10 @@ async function Content({ owner }: { owner: string }) {
   return (
     <DetailStage>
       <Rise delayMs={DETAIL_TIMING.kicker}>
-        <p className="text-sm uppercase tracking-[0.18em] text-[var(--ink-2)]">Wallet graveyard · {short(owner)}</p>
+        <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--accent)]">Wallet graveyard · {short(owner)}</p>
       </Rise>
       <Rise delayMs={DETAIL_TIMING.name}>
-        <h1 className="mt-3 text-3xl font-semibold leading-tight text-[var(--ink-1)] sm:text-5xl">
+        <h1 className="mt-3 text-3xl font-bold leading-[1] tracking-[-0.04em] text-[var(--ink-1)] sm:text-6xl">
           {r.launchpadTokens === 0 ? (
             "No launchpad tokens here"
           ) : (
@@ -101,10 +101,9 @@ async function Content({ owner }: { owner: string }) {
 
 export default function Page({ params }: PageProps<"/w/[owner]">) {
   return (
+    <>
+    <Nav />
     <main className="mx-auto flex w-full max-w-2xl flex-col px-5 py-12 sm:py-16">
-      <Link href="/" className="mb-8 w-fit cursor-pointer text-sm text-[var(--ink-2)] underline underline-offset-4">
-        ← Launchpad Graveyard
-      </Link>
       <Suspense fallback={<p className="text-[var(--ink-2)]">Reading the wallet…</p>}>
         {params.then(({ owner }) => {
           if (!isMint(owner)) notFound();
@@ -119,5 +118,6 @@ export default function Page({ params }: PageProps<"/w/[owner]">) {
         .
       </p>
     </main>
+    </>
   );
 }

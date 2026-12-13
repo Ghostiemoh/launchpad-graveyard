@@ -46,3 +46,5 @@ next-env.d.ts
 
 # chain sampling checkpoints (local only)
 data/chain/.progress-*.json
+.brand-preview/
+src/app/globals.css.bak

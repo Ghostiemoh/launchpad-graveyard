@@ -3,17 +3,23 @@
 /* Dark-first: the palette was validated against --surface (#141418). */
 :root {
   color-scheme: dark;
-  --plane: #0b0b0e;
-  --surface: #141418;
-  --glass: rgba(20, 20, 24, 0.72);
-  --tooltip: rgba(24, 24, 30, 0.92);
-  --track: #26262c;
-  --ink-1: #efefef;
-  --ink-2: #9c9c9c;
-  --ink-3: #5c5c62;
-  --grid: #2a2a30;
-  --axis: #474747;
-  --hairline: rgba(255, 255, 255, 0.08);
+  /* Ectoplasm (brand.md): ghost-green on graphite. Seeds in OKLCH; hex for reference. */
+  --plane: oklch(0.135 0.008 170); /* #060908 page */
+  --surface: oklch(0.185 0.012 170); /* #0D1412 elevated */
+  --raised: oklch(0.205 0.014 170); /* #111916 popovers */
+  --glass: oklch(0.185 0.012 170 / 0.72);
+  --tooltip: oklch(0.205 0.014 170 / 0.94);
+  --track: oklch(0.245 0.014 170); /* #1A231F */
+  --ink-1: oklch(0.97 0.006 170); /* #F1F6F4 text, 18.4:1 */
+  --ink-2: oklch(0.7 0.012 170); /* #98A19D dimmed text, 7.5:1 */
+  --ink-3: oklch(0.6 0.012 170); /* #7A837F small labels, 5.1:1 page / 4.7:1 panels (AA) */
+  --grid: oklch(0.235 0.012 170);
+  --axis: oklch(0.37 0.012 170);
+  --hairline: oklch(0.97 0.006 170 / 0.08);
+  --accent: oklch(0.86 0.15 162); /* #63EFB3 the one accent, 13.9:1 */
+  --accent-soft: oklch(0.92 0.09 162); /* #AEF8D2 */
+  --on-accent: oklch(0.15 0.02 165); /* #040E09 text on accent */
+  /* Categorical series: one slot per launchpad, never the accent's job. */
   --series-1: #338ced;
   --series-2: #e76624;
   --series-3: #00a888;
@@ -26,17 +32,14 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-brand-sans);
+  --font-mono: var(--font-brand-mono);
 }
 
 body {
-  background:
-    radial-gradient(60rem 40rem at 15% -10%, rgba(51, 140, 237, 0.14), transparent 60%),
-    radial-gradient(50rem 30rem at 95% 10%, rgba(0, 168, 136, 0.08), transparent 60%),
-    var(--plane);
+  background: var(--plane);
   color: var(--ink-1);
-  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  font-family: var(--font-brand-sans), system-ui, sans-serif;
 }
 
 a,
@@ -47,6 +50,117 @@ button,
 }
 
 :focus-visible {
-  outline: 2px solid var(--series-1);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ─────────────────────────────────────────────────────────
+ * AMBIENT BACKGROUND (texture tier, docs/MOTION.md)
+ * The two glows the page always had, drifting slowly. Transform-only, so the
+ * GPU composites it without repainting. Every keyframe loop starts and ends on
+ * the same frame (no seam). Periods 30s / 38s / 46s never line up, so the
+ * drift doesn't visibly repeat. Off for reduced motion; paused in hidden tabs.
+ * ───────────────────────────────────────────────────────── */
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.ambient > span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+/* Ectoplasm, top left. */
+.ambient > .a {
+  width: 60rem;
+  height: 40rem;
+  left: calc(15% - 30rem);
+  top: calc(-10% - 20rem);
+  background: radial-gradient(closest-side, oklch(0.86 0.15 162 / 0.1), transparent);
+  animation-name: ambient-a;
+  animation-duration: 30s;
+}
+
+/* Deeper teal-green, top right. */
+.ambient > .b {
+  width: 50rem;
+  height: 30rem;
+  left: calc(95% - 25rem);
+  top: calc(10% - 15rem);
+  background: radial-gradient(closest-side, oklch(0.74 0.12 175 / 0.07), transparent);
+  animation-name: ambient-b;
+  animation-duration: 38s;
+}
+
+/* Faint ectoplasm low on the page, so long scrolls don't go flat. */
+.ambient > .c {
+  width: 56rem;
+  height: 36rem;
+  left: calc(30% - 28rem);
+  top: calc(85% - 18rem);
+  background: radial-gradient(closest-side, oklch(0.86 0.15 162 / 0.045), transparent);
+  animation-name: ambient-c;
+  animation-duration: 46s;
+}
+
+@keyframes ambient-a {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(6vw, 4vh, 0) scale(1.08); }
+}
+
+@keyframes ambient-b {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-5vw, 6vh, 0) scale(1.1); }
+}
+
+@keyframes ambient-c {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(8vw, -5vh, 0) scale(0.94); }
+}
+
+.ambient[data-paused="true"] > span {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same specificity as the rules that start the drift, and later, so this wins. */
+  .ambient > .a,
+  .ambient > .b,
+  .ambient > .c {
+    animation: none;
+  }
+}
+
+/* Living marks in the hero graveyard and the live dot: a slow breath (texture tier). */
+@keyframes graveyard-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.graveyard-breathe {
+  animation: graveyard-breathe 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .graveyard-breathe {
+    animation: none;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

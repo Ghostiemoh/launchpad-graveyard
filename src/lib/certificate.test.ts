@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildCertificate, lifespanText, pickPools } from "./certificate";
+import { buildCertificate, lifespanText, outlivedText, pickPools } from "./certificate";
 
 const H = 3_600;
 const T0 = Date.parse("2026-12-03T02:00:00Z") / 1000;
@@ -91,5 +91,12 @@ describe("lifespanText", () => {
     expect(lifespanText(1)).toBe("1 hour");
     expect(lifespanText(30)).toBe("30 hours");
     expect(lifespanText(100)).toBe("4 days");
+  });
+});
+
+describe("outlivedText", () => {
+  it("never claims 100%", () => {
+    expect(outlivedText(0.9995)).toBe("more than 99%");
+    expect(outlivedText(0.79)).toBe("79%");
   });
 });

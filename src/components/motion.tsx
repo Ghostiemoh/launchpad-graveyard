@@ -6,23 +6,24 @@
  * Header and hero shell render immediately (never held blank).
  *
  *    0ms   header + hero card visible
- *  100ms   hero number rolls up digit by digit (600ms)
- *  450ms   lifespan card rises, step lines draw in (900ms)
- *  600ms   wallet check card rises
- *  750ms   token lookup card rises
- *  900ms   survival curve card rises, lines draw in (900ms)
- * 1050ms   launchpad table card rises
+ *  100ms   HERO: headline number rolls up digit by digit (800ms), the one wow
+ *  460ms   lifespan card rises (400ms), step lines draw in (800ms, 120ms apart)
+ *  640ms   wallet check card rises
+ *  820ms   hold-or-exit card rises
+ * 1000ms   survival curve card rises, lines draw in
+ * 1180ms   launchpad table card rises, rows cascade 60ms apart
  *
  * Below the fold (graduation, method, creators, embed): each card rises as it
- * scrolls into view; its table rows cascade 40ms apart and its figures roll up.
+ * scrolls into view; its table rows cascade 60ms apart. No second number roll:
+ * the hero is the only one on this page.
  *
  * DETAIL PAGE STORYBOARD (/t/<mint>, /w/<address>)
  *
  *    0ms   kicker line
- *   80ms   token or wallet name rises
- *  200ms   headline figure rolls up (600ms)
- *  380ms   fact rows cascade, 50ms apart
- *  700ms   share buttons rise
+ *   60ms   token or wallet name rises
+ *  180ms   HERO: headline figure rolls up (800ms)
+ *  400ms   fact rows cascade, 60ms apart
+ *  760ms   share buttons rise
  * ───────────────────────────────────────────────────────── */
 
 import { animate, motion, MotionConfig, useInView, useMotionValue, useReducedMotion, useTransform } from "framer-motion";
@@ -30,34 +31,57 @@ import { createContext, useContext, useEffect, useRef, useState, useSyncExternal
 
 const noSubscribe = () => () => {};
 
+/*
+ * MOTION LANGUAGE (docs/MOTION.md). Personality: Corporate, calm and precise.
+ * One entrance curve, one base unit, one stagger, no overshoot: this is
+ * financial data, and bounce reads as a toy.
+ */
+export const MOTION = {
+  /** Entrances, line draws, number rolls. */
+  easeOut: [0.22, 1, 0.36, 1] as const,
+  /** Exits (rare). */
+  easeIn: [0.4, 0, 1, 1] as const,
+  /** Base unit in seconds; everything else is a multiple. */
+  unit: 0.4,
+  micro: 0.2,
+  big: 0.8,
+  /** Stagger between grouped elements, seconds. */
+  stagger: 0.06,
+  travel: { card: 12, row: 8 },
+} as const;
+
+const tween = (duration: number, delay = 0) => ({ type: "tween" as const, ease: MOTION.easeOut, duration, delay });
+
+/** Section entrances: 180ms apart (3 x stagger). */
 export const TIMING = {
   heroNumber: 100,
-  lifespans: 450,
-  wallet: 600,
-  token: 750,
-  curve: 900,
-  table: 1050,
+  lifespans: 460,
+  wallet: 640,
+  token: 820,
+  curve: 1000,
+  table: 1180,
 } as const;
 
 /** Detail pages (death certificate, wallet graveyard). */
 export const DETAIL_TIMING = {
   kicker: 0,
-  name: 80,
-  figure: 200,
-  rows: 380,
-  rowStagger: 50,
-  share: 700,
+  name: 60,
+  figure: 180,
+  rows: 400,
+  rowStagger: 60,
+  share: 760,
 } as const;
 
-const ROW = { stagger: 0.04, cap: 12, offsetY: 8 };
+const ROW = { cap: 12 };
 
+/** Kept for components that ask for a named transition; all are tweens on the one curve now. */
 export const SPRINGS = {
-  stiff: { type: "spring" as const, stiffness: 350, damping: 28 },
-  smooth: { type: "spring" as const, stiffness: 300, damping: 30 },
-  height: { type: "spring" as const, visualDuration: 0.35, bounce: 0.12 },
+  stiff: tween(MOTION.unit),
+  smooth: tween(MOTION.unit),
+  height: tween(MOTION.unit),
 };
 
-const CARD = { offsetY: 16, spring: SPRINGS.stiff };
+const CARD = { offsetY: MOTION.travel.card, transition: tween(MOTION.unit) };
 const STAGES = [TIMING.lifespans, TIMING.wallet, TIMING.token, TIMING.curve, TIMING.table];
 
 const StageContext = createContext(0);
@@ -87,7 +111,7 @@ export function Reveal({ at, children }: { at: number; children: ReactNode }) {
     <motion.div
       initial={{ opacity: 0, y: CARD.offsetY }}
       animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : CARD.offsetY }}
-      transition={CARD.spring}
+      transition={CARD.transition}
     >
       {children}
     </motion.div>
@@ -96,7 +120,7 @@ export function Reveal({ at, children }: { at: number; children: ReactNode }) {
 
 /* ---------- Rolling hero number ---------- */
 
-const DIGIT = { mountMs: 600, staggerBudgetMs: 200, ease: [0.16, 1, 0.3, 1] as const };
+const DIGIT = { mountMs: MOTION.big * 1000, staggerBudgetMs: MOTION.stagger * 1000 * 3, ease: MOTION.easeOut };
 
 function RollingDigit({ digit, delayMs, go }: { digit: number; delayMs: number; go: boolean }) {
   return (
@@ -141,7 +165,8 @@ export function RollingNumber({ value, delayMs = TIMING.heroNumber }: { value: s
         if (!/\d/.test(c)) {
           return (
             <span key={i} aria-hidden className="leading-none">
-              {c}
+              {/* A plain space collapses inside inline-flex; keep it. */}
+              {c === " " ? "\u00a0" : c}
             </span>
           );
         }
@@ -182,9 +207,9 @@ export function AnimatedHeight({ children }: { children: ReactNode }) {
 export function StaggerRow({ index, children }: { index: number; children: ReactNode }) {
   return (
     <motion.li
-      initial={{ opacity: 0, y: 8 }}
+      initial={{ opacity: 0, y: MOTION.travel.row }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ ...SPRINGS.stiff, delay: Math.min(index, 10) * 0.04 }}
+      transition={tween(MOTION.micro, Math.min(index, ROW.cap) * MOTION.stagger)}
     >
       {children}
     </motion.li>
@@ -202,7 +227,7 @@ export function DrawPath({ d, stroke, delay = 0 }: { d: string; stroke: string; 
 
   useEffect(() => {
     if (!inView) return;
-    const controls = animate(progress, 1, { duration: 0.9, ease: [0.33, 1, 0.68, 1], delay });
+    const controls = animate(progress, 1, { duration: MOTION.big, ease: MOTION.easeOut, delay });
     return () => controls.stop();
   }, [inView, delay, progress]);
 
@@ -233,7 +258,7 @@ export function ScrollReveal({ children }: { children: ReactNode }) {
       ref={ref}
       initial={{ opacity: 0, y: CARD.offsetY }}
       animate={{ opacity: inView ? 1 : 0, y: inView ? 0 : CARD.offsetY }}
-      transition={CARD.spring}
+      transition={CARD.transition}
     >
       <InViewContext.Provider value={inView}>{children}</InViewContext.Provider>
     </motion.div>
@@ -248,19 +273,13 @@ export function CascadeRow({ index, at, children, className }: { index: number; 
   return (
     <motion.tr
       className={className}
-      initial={{ opacity: 0, y: ROW.offsetY }}
-      animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : ROW.offsetY }}
-      transition={{ ...SPRINGS.stiff, delay: shown ? Math.min(index, ROW.cap) * ROW.stagger : 0 }}
+      initial={{ opacity: 0, y: MOTION.travel.row }}
+      animate={{ opacity: shown ? 1 : 0, y: shown ? 0 : MOTION.travel.row }}
+      transition={tween(MOTION.micro, shown ? Math.min(index, ROW.cap) * MOTION.stagger : 0)}
     >
       {children}
     </motion.tr>
   );
-}
-
-/** A figure that rolls up once its ScrollReveal is in view; plain text until then (and for SSR). */
-export function RollWhenVisible({ value, delayMs = 0 }: { value: string; delayMs?: number }) {
-  const inView = useContext(InViewContext);
-  return inView ? <RollingNumber value={value} delayMs={delayMs} /> : <>{value}</>;
 }
 
 /* ---------- Detail pages ---------- */
@@ -275,9 +294,9 @@ export function Rise({ delayMs, children, className }: { delayMs: number; childr
   return (
     <motion.div
       className={className}
-      initial={{ opacity: 0, y: 10 }}
+      initial={{ opacity: 0, y: MOTION.travel.card }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ ...SPRINGS.smooth, delay: delayMs / 1000 }}
+      transition={tween(MOTION.unit, delayMs / 1000)}
     >
       {children}
     </motion.div>

@@ -1,17 +1,17 @@
 "use client";
 
 import { motion, useInView } from "framer-motion";
-import { useMemo, useRef, useState, useSyncExternalStore } from "react";
-import { DrawPath } from "@/components/motion";
+import { useRef, useState, useSyncExternalStore } from "react";
+import { DrawPath, MOTION } from "@/components/motion";
 import type { BoardRow, CurvePoint } from "@/lib/board";
 import { int, pct, shortDate } from "@/lib/format";
 import { seriesVar } from "@/lib/series";
 
 const H = 380;
-const WIDE = { W: 760, M: { top: 24, right: 150, bottom: 44, left: 56 } };
+const WIDE = { W: 760, M: { top: 24, right: 24, bottom: 44, left: 56 } };
 // Phones: a narrower canvas so text stays legible; the legend names the lines instead of end labels.
 const NARROW = { W: 440, M: { top: 20, right: 18, bottom: 44, left: 48 } };
-const LINE = { stagger: 0.12, drawSeconds: 0.9 };
+const LINE = { stagger: MOTION.stagger * 2, drawSeconds: MOTION.big };
 
 const NARROW_QUERY = "(max-width: 640px)";
 function subscribeNarrow(onChange: () => void) {
@@ -54,18 +54,6 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
     const lo = Math.log10(FLOOR);
     return r2(M.top + (1 - (v - lo) / (0 - lo)) * innerH);
   };
-
-  // Direct labels at each line's last point, nudged apart to avoid collisions.
-  const labels = useMemo(() => {
-    const raw = rows.map((r) => {
-      const last = r.points[r.points.length - 1];
-      return { row: r, y: y(last.rate) };
-    });
-    raw.sort((a, b) => a.y - b.y);
-    for (let i = 1; i < raw.length; i++) raw[i].y = Math.max(raw[i].y, raw[i - 1].y + 16);
-    return raw;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [rows, maxAge, narrow]);
 
   const show = (row: BoardRow, p: CurvePoint) => setHover({ row, p, x: x(p.ageDays), y: y(p.rate) });
 
@@ -138,7 +126,7 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
                     style={{ transformBox: "fill-box", transformOrigin: "center" }}
                     initial={{ scale: 0 }}
                     animate={{ scale: inView ? 1 : 0, r: active ? 6 : 4.5 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 22, delay: inView && !hover ? reach : 0 }}
+                    transition={{ type: "tween", ease: MOTION.easeOut, duration: MOTION.micro, delay: inView && !hover ? reach : 0 }}
                     fill={zero ? "var(--surface)" : seriesVar(r.launchpad)}
                     stroke={zero ? seriesVar(r.launchpad) : "var(--surface)"}
                     strokeWidth={2}
@@ -162,16 +150,7 @@ export function SurvivalChart({ rows }: { rows: BoardRow[] }) {
           </g>
         ))}
 
-        {!narrow &&
-          labels.map(({ row, y: ly }) => {
-            const last = row.points[row.points.length - 1];
-            return (
-              <text key={row.launchpad} x={x(last.ageDays) + 12} y={ly} dy="0.32em" className="fill-[var(--ink-1)] text-[13px]">
-                {row.name} · {pct(last.rate)}
-              </text>
-            );
-          })}
-      </svg>
+</svg>
 
       {hover && (
         <div

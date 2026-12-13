@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { Nav } from "@/components/site";
 import { CopyButton } from "@/components/CopyButton";
 import { shortDate } from "@/lib/format";
 import { loadReport } from "@/lib/load";
@@ -13,18 +13,17 @@ export default async function Report() {
   const report = await loadReport();
 
   return (
+    <>
+    <Nav />
     <main className="mx-auto flex w-full max-w-3xl flex-col gap-8 px-5 py-12 sm:py-16">
-      <Link href="/" className="cursor-pointer text-sm text-[var(--ink-2)] hover:text-[var(--ink-1)]">
-        ← Launchpad Graveyard
-      </Link>
 
       {!report ? (
         <p className="text-[var(--ink-2)]">No report yet. It is written after each data run.</p>
       ) : (
         <>
           <header className="flex flex-col gap-3">
-            <p className="text-sm uppercase tracking-[0.18em] text-[var(--ink-2)]">Daily report · {shortDate(report.launchDate)} launches</p>
-            <h1 className="text-3xl font-semibold leading-tight text-[var(--ink-1)] sm:text-4xl">{report.headline}</h1>
+            <p className="font-mono text-[12px] uppercase tracking-[0.14em] text-[var(--accent)]">Daily report · {shortDate(report.launchDate)} launches</p>
+            <h1 className="text-balance text-3xl font-bold leading-[1.02] tracking-[-0.035em] text-[var(--ink-1)] sm:text-5xl">{report.headline}</h1>
           </header>
 
           <ul className="flex flex-col gap-3 text-[var(--ink-1)]">
@@ -62,5 +61,6 @@ export default async function Report() {
         </>
       )}
     </main>
+    </>
   );
 }
