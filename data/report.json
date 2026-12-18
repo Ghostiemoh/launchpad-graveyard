@@ -1,17 +1,19 @@
 {
-  "launchDate": "2026-12-16",
+  "launchDate": "2026-12-17",
   "headline": "98% of Pump.fun launches stop trading within 24 hours.",
   "facts": [
-    "Pump.fun launched 45,382 tokens on 16 Dec, 11% fewer than the day before.",
-    "Still trading 24 hours after launch: Moonshot 5.2%, Moonit 0%.",
-    "1.8% of Pump.fun's 16 Dec launches have already graduated.",
-    "By day 15, 0.05% of Pump.fun's 2 Dec launches are still alive."
+    "Pump.fun launched 49,636 tokens on 17 Dec, 9% more than the day before.",
+    "Still trading 24 hours after launch: Moonshot 6.2%, letsbonk.fun 0.60%.",
+    "1.1% of Pump.fun's 17 Dec launches have already graduated.",
+    "Biggest burst: letsbonk.fun launched 105 tokens between 17:00 and 18:00 UTC, 105 times a normal hour.",
+    "By day 16, 0.05% of Pump.fun's 2 Dec launches are still alive."
   ],
   "thread": [
-    "98% of Pump.fun launches stop trading within 24 hours.\n\nLaunchpad Graveyard daily, 16 Dec.",
-    "Pump.fun launched 45,382 tokens on 16 Dec, 11% fewer than the day before.\n\nStill trading 24 hours after launch: Moonshot 5.2%, Moonit 0%.\n\n1.8% of Pump.fun's 16 Dec launches have already graduated.\n\nBy day 15, 0.05% of Pump.fun's 2 Dec launches are still alive.",
+    "98% of Pump.fun launches stop trading within 24 hours.\n\nLaunchpad Graveyard daily, 17 Dec.",
+    "Pump.fun launched 49,636 tokens on 17 Dec, 9% more than the day before.\n\nStill trading 24 hours after launch: Moonshot 6.2%, letsbonk.fun 0.60%.\n\n1.1% of Pump.fun's 17 Dec launches have already graduated.",
+    "Biggest burst: letsbonk.fun launched 105 tokens between 17:00 and 18:00 UTC, 105 times a normal hour.\n\nBy day 16, 0.05% of Pump.fun's 2 Dec launches are still alive.",
     "Check your own wallet's graveyard: https://lpgy.ghostiemoh.com\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count."
   ],
-  "markdown": "# Launchpad Graveyard daily: 16 Dec\n\n**98% of Pump.fun launches stop trading within 24 hours.**\n\n- Pump.fun launched 45,382 tokens on 16 Dec, 11% fewer than the day before.\n- Still trading 24 hours after launch: Moonshot 5.2%, Moonit 0%.\n- 1.8% of Pump.fun's 16 Dec launches have already graduated.\n- By day 15, 0.05% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
-  "generatedAt": "2026-12-17T21:44:03.969Z"
+  "markdown": "# Launchpad Graveyard daily: 17 Dec\n\n**98% of Pump.fun launches stop trading within 24 hours.**\n\n- Pump.fun launched 49,636 tokens on 17 Dec, 9% more than the day before.\n- Still trading 24 hours after launch: Moonshot 6.2%, letsbonk.fun 0.60%.\n- 1.1% of Pump.fun's 17 Dec launches have already graduated.\n- Biggest burst: letsbonk.fun launched 105 tokens between 17:00 and 18:00 UTC, 105 times a normal hour.\n- By day 16, 0.05% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
+  "generatedAt": "2026-12-18T11:59:43.372Z"
 }
