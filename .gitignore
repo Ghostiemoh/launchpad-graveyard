@@ -48,3 +48,10 @@ next-env.d.ts
 data/chain/.progress-*.json
 .brand-preview/
 src/app/globals.css.bak
+
+# Demo video: large media stays local
+video/public/clips/
+video/public/music/
+video/out/
+video-assets/capture/
+video-assets/bed.mp3

@@ -46,18 +46,32 @@ export default async function Image({ params }: { params: Promise<{ mint: string
 
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ display: "flex", fontSize: 64, fontWeight: 700, maxWidth: 1050 }}>{name.slice(0, 28)}</div>
-          <div style={{ display: "flex", alignItems: "baseline", gap: 22, marginTop: 18 }}>
-            <div style={{ display: "flex", fontSize: 120, fontWeight: 700, lineHeight: 1, letterSpacing: -4, color: OG.accent }}>{big}</div>
-            <div style={{ display: "flex", fontSize: 38, color: OG.ink2 }}>{caption}</div>
+          {/* The lifespan gets its own line and the caption sits under it, so a long
+              phrase like "under an hour" can't wrap and push the caption sideways. */}
+          <div style={{ display: "flex", flexDirection: "column", marginTop: 14 }}>
+            <div
+              style={{
+                display: "flex",
+                fontSize: big.length > 9 ? 104 : 120,
+                fontWeight: 700,
+                lineHeight: 1.05,
+                letterSpacing: -4,
+                color: OG.accent,
+                whiteSpace: "nowrap",
+              }}
+            >
+              {big}
+            </div>
+            <div style={{ display: "flex", fontSize: 38, color: OG.ink1, marginTop: 10 }}>{caption}</div>
           </div>
           {life && c?.outlived !== null && c?.outlived !== undefined && c.launchpadName && (
-            <div style={{ display: "flex", fontSize: 34, marginTop: 22, color: OG.ink2 }}>
+            <div style={{ display: "flex", fontSize: 32, marginTop: 18, color: OG.ink2 }}>
               {`${alive ? "Already outlived" : "Outlived"} ${outlivedText(c.outlived)} of ${c.launchpadName} launches.`}
             </div>
           )}
         </div>
 
-        <div style={{ display: "flex", gap: 64, fontSize: 26, color: OG.ink2 }}>
+        <div style={{ display: "flex", gap: 40, fontSize: 25, color: OG.ink2 }}>
           {c?.launchpadName && <div style={{ display: "flex" }}>{c.launchpadName}</div>}
           {born && <div style={{ display: "flex" }}>{`Born ${born}`}</div>}
           {died && <div style={{ display: "flex" }}>{`Last traded ${died}`}</div>}

@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // The demo video is a separate Remotion project with its own packages.
+    "video/**",
+    "video-assets/**",
   ]),
 ]);
 
