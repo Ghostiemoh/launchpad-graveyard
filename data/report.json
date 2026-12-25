@@ -3,15 +3,15 @@
   "headline": "98% of Pump.fun launches stop trading within 24 hours.",
   "facts": [
     "Pump.fun launched 66,797 tokens on 24 Dec, 22% more than the day before.",
-    "Still trading 24 hours after launch: Moonshot 4.3%, letsbonk.fun 0.37%.",
+    "Still trading 24 hours after launch: Moonshot 3.9%, Moonit 0%.",
     "0.90% of Pump.fun's 24 Dec launches have already graduated.",
     "By day 23, 0.05% of Pump.fun's 2 Dec launches are still alive."
   ],
   "thread": [
     "98% of Pump.fun launches stop trading within 24 hours.\n\nLaunchpad Graveyard daily, 24 Dec.",
-    "Pump.fun launched 66,797 tokens on 24 Dec, 22% more than the day before.\n\nStill trading 24 hours after launch: Moonshot 4.3%, letsbonk.fun 0.37%.\n\n0.90% of Pump.fun's 24 Dec launches have already graduated.\n\nBy day 23, 0.05% of Pump.fun's 2 Dec launches are still alive.",
+    "Pump.fun launched 66,797 tokens on 24 Dec, 22% more than the day before.\n\nStill trading 24 hours after launch: Moonshot 3.9%, Moonit 0%.\n\n0.90% of Pump.fun's 24 Dec launches have already graduated.\n\nBy day 23, 0.05% of Pump.fun's 2 Dec launches are still alive.",
     "Check your own wallet's graveyard: https://lpgy.ghostiemoh.com\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count."
   ],
-  "markdown": "# Launchpad Graveyard daily: 24 Dec\n\n**98% of Pump.fun launches stop trading within 24 hours.**\n\n- Pump.fun launched 66,797 tokens on 24 Dec, 22% more than the day before.\n- Still trading 24 hours after launch: Moonshot 4.3%, letsbonk.fun 0.37%.\n- 0.90% of Pump.fun's 24 Dec launches have already graduated.\n- By day 23, 0.05% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
-  "generatedAt": "2026-12-25T13:04:47.414Z"
+  "markdown": "# Launchpad Graveyard daily: 24 Dec\n\n**98% of Pump.fun launches stop trading within 24 hours.**\n\n- Pump.fun launched 66,797 tokens on 24 Dec, 22% more than the day before.\n- Still trading 24 hours after launch: Moonshot 3.9%, Moonit 0%.\n- 0.90% of Pump.fun's 24 Dec launches have already graduated.\n- By day 23, 0.05% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
+  "generatedAt": "2026-12-25T22:35:27.825Z"
 }
