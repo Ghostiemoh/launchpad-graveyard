@@ -45,6 +45,7 @@ export async function generateMetadata({ params }: PageProps<"/t/[mint]">): Prom
       ? `${tokenName(c)}: ${c.life && !c.life.dead ? "hold or exit" : "death certificate"} · Launchpad Graveyard`
       : "Death certificate · Launchpad Graveyard",
     description: c ? summary(c) : "How long a Solana launch kept trading, from CoinGecko pool data.",
+    alternates: { canonical: `/t/${mint}` },
   };
 }
 

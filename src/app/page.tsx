@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { EmbedCode } from "@/components/EmbedCode";
 import { Graveyard } from "@/components/Graveyard";
@@ -19,6 +20,9 @@ import { LAUNCHPADS } from "@/lib/launchpads";
 import { holdTable } from "@/lib/hold";
 import { loadHoldCurves, loadIndexBias, loadLifespans, loadSiteData } from "@/lib/load";
 import { DEFAULT_RULE } from "@/lib/survival";
+
+// Set here, not in the layout, so other pages do not inherit the home page address.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 const CREATOR_LABEL: Record<CreatorStatus, string> = {
   holds: "Still held their launch buy",
