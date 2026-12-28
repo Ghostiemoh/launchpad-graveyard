@@ -1,17 +1,19 @@
 {
-  "launchDate": "2026-12-26",
+  "launchDate": "2026-12-27",
   "headline": "99% of Pump.fun launches stop trading within 24 hours.",
   "facts": [
-    "Pump.fun launched 52,307 tokens on 26 Dec, 5% fewer than the day before.",
-    "Still trading 24 hours after launch: Moonshot 3.6%, Moonit 0%.",
-    "1.1% of Pump.fun's 26 Dec launches have already graduated.",
-    "By day 25, 0.05% of Pump.fun's 2 Dec launches are still alive."
+    "Pump.fun launched 51,019 tokens on 27 Dec, 2% fewer than the day before.",
+    "Still trading 24 hours after launch: Moonshot 3.5%, Moonit 0%.",
+    "0.76% of Pump.fun's 27 Dec launches have already graduated.",
+    "Biggest burst: Raydium LaunchLab launched 159 tokens between 15:00 and 16:00 UTC, 4 times a normal hour.",
+    "By day 26, 0.05% of Pump.fun's 2 Dec launches are still alive."
   ],
   "thread": [
-    "99% of Pump.fun launches stop trading within 24 hours.\n\nLaunchpad Graveyard daily, 26 Dec.",
-    "Pump.fun launched 52,307 tokens on 26 Dec, 5% fewer than the day before.\n\nStill trading 24 hours after launch: Moonshot 3.6%, Moonit 0%.\n\n1.1% of Pump.fun's 26 Dec launches have already graduated.\n\nBy day 25, 0.05% of Pump.fun's 2 Dec launches are still alive.",
+    "99% of Pump.fun launches stop trading within 24 hours.\n\nLaunchpad Graveyard daily, 27 Dec.",
+    "Pump.fun launched 51,019 tokens on 27 Dec, 2% fewer than the day before.\n\nStill trading 24 hours after launch: Moonshot 3.5%, Moonit 0%.\n\n0.76% of Pump.fun's 27 Dec launches have already graduated.",
+    "Biggest burst: Raydium LaunchLab launched 159 tokens between 15:00 and 16:00 UTC, 4 times a normal hour.\n\nBy day 26, 0.05% of Pump.fun's 2 Dec launches are still alive.",
     "Check your own wallet's graveyard: https://lpgy.ghostiemoh.com\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count."
   ],
-  "markdown": "# Launchpad Graveyard daily: 26 Dec\n\n**99% of Pump.fun launches stop trading within 24 hours.**\n\n- Pump.fun launched 52,307 tokens on 26 Dec, 5% fewer than the day before.\n- Still trading 24 hours after launch: Moonshot 3.6%, Moonit 0%.\n- 1.1% of Pump.fun's 26 Dec launches have already graduated.\n- By day 25, 0.05% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
-  "generatedAt": "2026-12-27T21:56:51.101Z"
+  "markdown": "# Launchpad Graveyard daily: 27 Dec\n\n**99% of Pump.fun launches stop trading within 24 hours.**\n\n- Pump.fun launched 51,019 tokens on 27 Dec, 2% fewer than the day before.\n- Still trading 24 hours after launch: Moonshot 3.5%, Moonit 0%.\n- 0.76% of Pump.fun's 27 Dec launches have already graduated.\n- Biggest burst: Raydium LaunchLab launched 159 tokens between 15:00 and 16:00 UTC, 4 times a normal hour.\n- By day 26, 0.05% of Pump.fun's 2 Dec launches are still alive.\n\nData: CoinGecko API. Cohorts sampled by launch hour and weighted by each hour's real launch count.\n",
+  "generatedAt": "2026-12-28T15:23:53.866Z"
 }
