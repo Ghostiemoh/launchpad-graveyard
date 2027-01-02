@@ -1,12 +1,11 @@
 {
-  "measuredAt": "2027-01-01T23:18:36.000Z",
+  "measuredAt": "2027-01-02T13:07:07.000Z",
   "minHourUsd": 100,
   "deadAfterHours": 24,
   "launchpads": [
     {
       "launchpad": "pump-fun",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -35,19 +34,20 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "sampled": 5744,
-      "population": 1433870,
-      "dead": 5721,
-      "medianHours": 0.11,
+      "population": 1456699,
+      "dead": 5635,
+      "medianHours": 0.15,
       "at": {
-        "h1": 0.08415712921084727,
-        "h6": 0.0316363459993577,
-        "h24": 0.013744309904525832,
-        "h72": 0.00308470087753203
+        "h1": 0.08713273817803556,
+        "h6": 0.03389019983503827,
+        "h24": 0.014693335226870328,
+        "h72": 0.00325181297991915
       },
-      "neverActive": 0.3768099919532589,
+      "neverActive": 0.3661675719827904,
       "curve": [
         {
           "hours": 0,
@@ -55,1367 +55,1379 @@
         },
         {
           "hours": 0,
-          "survival": 0.6232
+          "survival": 0.6338
         },
         {
           "hours": 0.01,
-          "survival": 0.6189
+          "survival": 0.6296
         },
         {
           "hours": 0.02,
-          "survival": 0.6024
+          "survival": 0.6143
         },
         {
           "hours": 0.03,
-          "survival": 0.5863
+          "survival": 0.5996
         },
         {
           "hours": 0.04,
-          "survival": 0.5737
+          "survival": 0.5893
         },
         {
           "hours": 0.05,
-          "survival": 0.5607
+          "survival": 0.5775
         },
         {
           "hours": 0.06,
-          "survival": 0.5501
+          "survival": 0.5674
         },
         {
           "hours": 0.07,
-          "survival": 0.5316
+          "survival": 0.5496
         },
         {
           "hours": 0.08,
-          "survival": 0.5208
+          "survival": 0.5387
         },
         {
           "hours": 0.09,
-          "survival": 0.5135
+          "survival": 0.5315
         },
         {
           "hours": 0.1,
-          "survival": 0.5047
+          "survival": 0.5227
         },
         {
           "hours": 0.11,
-          "survival": 0.4985
+          "survival": 0.5164
         },
         {
           "hours": 0.12,
-          "survival": 0.4902
+          "survival": 0.5082
         },
         {
           "hours": 0.13,
-          "survival": 0.4878
+          "survival": 0.5058
         },
         {
           "hours": 0.14,
-          "survival": 0.4846
+          "survival": 0.5025
         },
         {
           "hours": 0.15,
-          "survival": 0.4781
+          "survival": 0.4965
         },
         {
           "hours": 0.16,
-          "survival": 0.4733
+          "survival": 0.4922
         },
         {
           "hours": 0.17,
-          "survival": 0.4666
+          "survival": 0.4865
         },
         {
           "hours": 0.18,
-          "survival": 0.4601
+          "survival": 0.4808
         },
         {
           "hours": 0.19,
-          "survival": 0.4546
+          "survival": 0.4757
         },
         {
           "hours": 0.2,
-          "survival": 0.4499
+          "survival": 0.4714
         },
         {
           "hours": 0.21,
-          "survival": 0.448
+          "survival": 0.4699
         },
         {
           "hours": 0.22,
-          "survival": 0.4469
+          "survival": 0.4691
         },
         {
           "hours": 0.23,
-          "survival": 0.4455
+          "survival": 0.4679
         },
         {
           "hours": 0.24,
-          "survival": 0.4447
+          "survival": 0.4671
         },
         {
           "hours": 0.25,
-          "survival": 0.4445
+          "survival": 0.4669
         },
         {
           "hours": 0.26,
-          "survival": 0.4443
+          "survival": 0.4667
         },
         {
           "hours": 0.27,
-          "survival": 0.4404
+          "survival": 0.4628
         },
         {
           "hours": 0.28,
-          "survival": 0.4357
+          "survival": 0.4581
         },
         {
           "hours": 0.29,
-          "survival": 0.4318
+          "survival": 0.4542
         },
         {
           "hours": 0.3,
-          "survival": 0.4269
+          "survival": 0.4493
         },
         {
           "hours": 0.31,
-          "survival": 0.4215
+          "survival": 0.4439
         },
         {
           "hours": 0.32,
-          "survival": 0.4139
+          "survival": 0.4363
         },
         {
           "hours": 0.33,
-          "survival": 0.4064
+          "survival": 0.4276
         },
         {
           "hours": 0.34,
-          "survival": 0.3986
+          "survival": 0.4188
         },
         {
           "hours": 0.35,
-          "survival": 0.3925
+          "survival": 0.4089
         },
         {
           "hours": 0.36,
-          "survival": 0.3892
+          "survival": 0.4027
         },
         {
           "hours": 0.37,
-          "survival": 0.3861
+          "survival": 0.3986
         },
         {
           "hours": 0.38,
-          "survival": 0.3831
+          "survival": 0.3953
         },
         {
           "hours": 0.39,
-          "survival": 0.3797
+          "survival": 0.3919
         },
         {
           "hours": 0.4,
-          "survival": 0.3719
+          "survival": 0.3838
         },
         {
           "hours": 0.41,
-          "survival": 0.3638
+          "survival": 0.3755
         },
         {
           "hours": 0.42,
-          "survival": 0.3509
+          "survival": 0.3622
         },
         {
           "hours": 0.43,
-          "survival": 0.34
+          "survival": 0.351
         },
         {
           "hours": 0.44,
-          "survival": 0.3334
+          "survival": 0.3443
         },
         {
           "hours": 0.45,
-          "survival": 0.326
+          "survival": 0.3366
         },
         {
           "hours": 0.46,
-          "survival": 0.3212
+          "survival": 0.3317
         },
         {
           "hours": 0.47,
-          "survival": 0.314
+          "survival": 0.3243
         },
         {
           "hours": 0.48,
-          "survival": 0.3052
+          "survival": 0.3152
         },
         {
           "hours": 0.49,
-          "survival": 0.2961
+          "survival": 0.3058
         },
         {
           "hours": 0.5,
-          "survival": 0.2876
+          "survival": 0.2971
         },
         {
           "hours": 0.51,
-          "survival": 0.2822
+          "survival": 0.2916
         },
         {
           "hours": 0.52,
-          "survival": 0.2781
+          "survival": 0.2874
         },
         {
           "hours": 0.53,
-          "survival": 0.2772
+          "survival": 0.2864
         },
         {
           "hours": 0.54,
-          "survival": 0.277
+          "survival": 0.2862
         },
         {
           "hours": 0.56,
-          "survival": 0.2768
+          "survival": 0.286
         },
         {
           "hours": 0.58,
-          "survival": 0.2768
+          "survival": 0.286
         },
         {
           "hours": 0.7,
-          "survival": 0.2731
+          "survival": 0.2822
         },
         {
           "hours": 0.71,
-          "survival": 0.2669
+          "survival": 0.2759
         },
         {
           "hours": 0.72,
-          "survival": 0.2617
+          "survival": 0.2705
         },
         {
           "hours": 0.73,
-          "survival": 0.2588
+          "survival": 0.2675
         },
         {
           "hours": 0.74,
-          "survival": 0.2571
+          "survival": 0.2657
         },
         {
           "hours": 0.75,
-          "survival": 0.2568
+          "survival": 0.2654
         },
         {
           "hours": 0.76,
-          "survival": 0.2566
+          "survival": 0.2652
         },
         {
           "hours": 0.77,
-          "survival": 0.2426
+          "survival": 0.2508
         },
         {
           "hours": 0.78,
-          "survival": 0.2245
+          "survival": 0.2322
         },
         {
           "hours": 0.79,
-          "survival": 0.209
+          "survival": 0.2163
         },
         {
           "hours": 0.8,
-          "survival": 0.194
+          "survival": 0.2008
         },
         {
           "hours": 0.81,
-          "survival": 0.1817
+          "survival": 0.1882
         },
         {
           "hours": 0.82,
-          "survival": 0.1724
+          "survival": 0.1786
         },
         {
           "hours": 0.83,
-          "survival": 0.1642
+          "survival": 0.1702
         },
         {
           "hours": 0.84,
-          "survival": 0.1561
+          "survival": 0.1619
         },
         {
           "hours": 0.85,
-          "survival": 0.1473
+          "survival": 0.1529
         },
         {
           "hours": 0.86,
-          "survival": 0.142
+          "survival": 0.1474
         },
         {
           "hours": 0.87,
-          "survival": 0.1383
+          "survival": 0.1435
         },
         {
           "hours": 0.88,
-          "survival": 0.1369
+          "survival": 0.1421
         },
         {
           "hours": 0.89,
-          "survival": 0.1363
+          "survival": 0.1415
         },
         {
           "hours": 0.9,
-          "survival": 0.1342
+          "survival": 0.1394
         },
         {
           "hours": 0.91,
-          "survival": 0.1315
+          "survival": 0.1365
         },
         {
           "hours": 0.92,
-          "survival": 0.1288
+          "survival": 0.1338
         },
         {
           "hours": 0.93,
-          "survival": 0.1264
+          "survival": 0.1313
         },
         {
           "hours": 0.94,
-          "survival": 0.1247
+          "survival": 0.1296
         },
         {
           "hours": 0.95,
-          "survival": 0.119
+          "survival": 0.1237
         },
         {
           "hours": 0.96,
-          "survival": 0.113
+          "survival": 0.1175
         },
         {
           "hours": 0.97,
-          "survival": 0.1052
+          "survival": 0.1096
         },
         {
           "hours": 0.98,
-          "survival": 0.0995
+          "survival": 0.1037
         },
         {
           "hours": 0.99,
-          "survival": 0.0926
+          "survival": 0.0965
         },
         {
           "hours": 1,
-          "survival": 0.0842
+          "survival": 0.0871
         },
         {
           "hours": 1.01,
-          "survival": 0.0796
+          "survival": 0.0823
         },
         {
           "hours": 1.02,
-          "survival": 0.0749
+          "survival": 0.0779
         },
         {
           "hours": 1.03,
-          "survival": 0.0707
+          "survival": 0.0746
         },
         {
           "hours": 1.04,
-          "survival": 0.0673
+          "survival": 0.0715
         },
         {
           "hours": 1.05,
-          "survival": 0.0653
+          "survival": 0.0696
         },
         {
           "hours": 1.06,
-          "survival": 0.0637
+          "survival": 0.0684
         },
         {
           "hours": 1.07,
-          "survival": 0.0616
+          "survival": 0.0663
         },
         {
           "hours": 1.08,
-          "survival": 0.0603
+          "survival": 0.0649
         },
         {
           "hours": 1.09,
-          "survival": 0.0595
+          "survival": 0.0641
         },
         {
           "hours": 1.1,
-          "survival": 0.0576
+          "survival": 0.0622
         },
         {
           "hours": 1.11,
-          "survival": 0.0569
+          "survival": 0.0615
         },
         {
           "hours": 1.12,
-          "survival": 0.0562
+          "survival": 0.0607
         },
         {
           "hours": 1.13,
-          "survival": 0.0559
+          "survival": 0.0605
         },
         {
           "hours": 1.14,
-          "survival": 0.0555
+          "survival": 0.06
         },
         {
           "hours": 1.15,
-          "survival": 0.0552
+          "survival": 0.0597
         },
         {
           "hours": 1.16,
-          "survival": 0.0549
+          "survival": 0.0594
         },
         {
           "hours": 1.18,
-          "survival": 0.0544
+          "survival": 0.0589
         },
         {
           "hours": 1.19,
-          "survival": 0.054
+          "survival": 0.0585
         },
         {
           "hours": 1.2,
-          "survival": 0.0537
+          "survival": 0.0582
         },
         {
           "hours": 1.21,
-          "survival": 0.0536
+          "survival": 0.0581
         },
         {
           "hours": 1.22,
-          "survival": 0.0535
+          "survival": 0.058
         },
         {
           "hours": 1.26,
-          "survival": 0.0533
+          "survival": 0.0578
         },
         {
           "hours": 1.27,
-          "survival": 0.0529
+          "survival": 0.0574
         },
         {
           "hours": 1.29,
-          "survival": 0.0528
+          "survival": 0.0573
         },
         {
           "hours": 1.3,
-          "survival": 0.0526
+          "survival": 0.0571
         },
         {
           "hours": 1.31,
-          "survival": 0.0525
+          "survival": 0.057
         },
         {
           "hours": 1.32,
-          "survival": 0.0523
+          "survival": 0.0568
         },
         {
           "hours": 1.33,
-          "survival": 0.052
+          "survival": 0.0565
         },
         {
           "hours": 1.35,
-          "survival": 0.0518
+          "survival": 0.0561
+        },
+        {
+          "hours": 1.36,
+          "survival": 0.0559
         },
         {
           "hours": 1.37,
-          "survival": 0.0515
+          "survival": 0.0556
         },
         {
           "hours": 1.39,
-          "survival": 0.051
+          "survival": 0.0551
         },
         {
           "hours": 1.42,
-          "survival": 0.0509
+          "survival": 0.0549
         },
         {
           "hours": 1.43,
-          "survival": 0.0507
+          "survival": 0.0548
         },
         {
           "hours": 1.44,
-          "survival": 0.0502
+          "survival": 0.0542
         },
         {
           "hours": 1.45,
-          "survival": 0.0499
+          "survival": 0.054
         },
         {
           "hours": 1.48,
-          "survival": 0.0495
+          "survival": 0.0535
         },
         {
           "hours": 1.49,
-          "survival": 0.0494
+          "survival": 0.0534
         },
         {
           "hours": 1.5,
-          "survival": 0.049
+          "survival": 0.053
         },
         {
           "hours": 1.51,
-          "survival": 0.0488
+          "survival": 0.0528
         },
         {
           "hours": 1.54,
-          "survival": 0.0487
+          "survival": 0.0527
         },
         {
           "hours": 1.7,
-          "survival": 0.0485
+          "survival": 0.0524
         },
         {
           "hours": 1.71,
-          "survival": 0.0481
+          "survival": 0.052
         },
         {
           "hours": 1.72,
-          "survival": 0.048
+          "survival": 0.0519
         },
         {
           "hours": 1.74,
-          "survival": 0.0478
+          "survival": 0.0518
         },
         {
           "hours": 1.77,
-          "survival": 0.0476
+          "survival": 0.0515
         },
         {
           "hours": 1.79,
-          "survival": 0.047
+          "survival": 0.0509
         },
         {
           "hours": 1.8,
-          "survival": 0.0461
+          "survival": 0.0499
         },
         {
           "hours": 1.81,
-          "survival": 0.0459
+          "survival": 0.0497
         },
         {
           "hours": 1.82,
-          "survival": 0.0454
+          "survival": 0.0493
         },
         {
           "hours": 1.92,
-          "survival": 0.0453
+          "survival": 0.0491
         },
         {
           "hours": 1.94,
-          "survival": 0.0452
+          "survival": 0.049
         },
         {
           "hours": 1.95,
-          "survival": 0.0451
+          "survival": 0.0489
         },
         {
           "hours": 1.98,
-          "survival": 0.0449
+          "survival": 0.0487
+        },
+        {
+          "hours": 2,
+          "survival": 0.0484
+        },
+        {
+          "hours": 2.01,
+          "survival": 0.0479
         },
         {
           "hours": 2.02,
-          "survival": 0.0447
+          "survival": 0.0478
         },
         {
           "hours": 2.03,
-          "survival": 0.0443
+          "survival": 0.0475
         },
         {
           "hours": 2.04,
-          "survival": 0.0439
+          "survival": 0.0471
         },
         {
           "hours": 2.05,
-          "survival": 0.0433
+          "survival": 0.0467
         },
         {
           "hours": 2.06,
-          "survival": 0.0431
+          "survival": 0.0465
         },
         {
           "hours": 2.07,
-          "survival": 0.0427
+          "survival": 0.0461
         },
         {
           "hours": 2.08,
-          "survival": 0.0425
+          "survival": 0.0459
         },
         {
           "hours": 2.09,
-          "survival": 0.0423
+          "survival": 0.0456
         },
         {
           "hours": 2.12,
-          "survival": 0.0419
+          "survival": 0.0452
         },
         {
           "hours": 2.13,
-          "survival": 0.0417
+          "survival": 0.045
         },
         {
           "hours": 2.17,
-          "survival": 0.0414
-        },
-        {
-          "hours": 2.21,
-          "survival": 0.0413
+          "survival": 0.0448
         },
         {
           "hours": 2.29,
-          "survival": 0.0411
+          "survival": 0.0447
         },
         {
           "hours": 2.3,
-          "survival": 0.041
+          "survival": 0.0445
         },
         {
           "hours": 2.42,
-          "survival": 0.0409
+          "survival": 0.0444
         },
         {
           "hours": 2.45,
-          "survival": 0.0407
+          "survival": 0.0442
         },
         {
           "hours": 2.46,
-          "survival": 0.0403
+          "survival": 0.0438
         },
         {
           "hours": 2.47,
-          "survival": 0.0399
+          "survival": 0.0433
         },
         {
           "hours": 2.49,
-          "survival": 0.0397
+          "survival": 0.0432
         },
         {
           "hours": 2.78,
-          "survival": 0.0393
+          "survival": 0.0427
         },
         {
           "hours": 2.79,
-          "survival": 0.039
+          "survival": 0.0425
         },
         {
           "hours": 2.8,
-          "survival": 0.0388
+          "survival": 0.0423
         },
         {
           "hours": 2.81,
-          "survival": 0.0387
+          "survival": 0.0422
         },
         {
           "hours": 2.82,
-          "survival": 0.0384
+          "survival": 0.0419
         },
         {
           "hours": 2.84,
-          "survival": 0.0383
+          "survival": 0.0417
         },
         {
           "hours": 3.02,
-          "survival": 0.0381
+          "survival": 0.0415
         },
         {
           "hours": 3.08,
-          "survival": 0.0379
+          "survival": 0.0413
         },
         {
           "hours": 3.09,
-          "survival": 0.0378
+          "survival": 0.0412
         },
         {
           "hours": 3.35,
-          "survival": 0.0376
+          "survival": 0.0408
         },
         {
           "hours": 3.43,
-          "survival": 0.0374
+          "survival": 0.0407
         },
         {
           "hours": 3.45,
-          "survival": 0.0373
+          "survival": 0.0406
         },
         {
           "hours": 3.51,
-          "survival": 0.0371
+          "survival": 0.0403
         },
         {
           "hours": 3.78,
-          "survival": 0.0368
+          "survival": 0.04
         },
         {
           "hours": 3.81,
-          "survival": 0.0367
+          "survival": 0.0399
+        },
+        {
+          "hours": 4.01,
+          "survival": 0.0397
         },
         {
           "hours": 4.02,
-          "survival": 0.0361
+          "survival": 0.039
+        },
+        {
+          "hours": 4.03,
+          "survival": 0.0387
         },
         {
           "hours": 4.04,
-          "survival": 0.0359
+          "survival": 0.0385
         },
         {
           "hours": 4.09,
-          "survival": 0.0357
+          "survival": 0.0383
         },
         {
           "hours": 4.1,
-          "survival": 0.0354
+          "survival": 0.038
         },
         {
           "hours": 4.18,
-          "survival": 0.0352
+          "survival": 0.0378
         },
         {
           "hours": 4.2,
-          "survival": 0.035
+          "survival": 0.0376
         },
         {
           "hours": 4.22,
-          "survival": 0.0349
+          "survival": 0.0375
         },
         {
           "hours": 4.27,
-          "survival": 0.0348
+          "survival": 0.0374
+        },
+        {
+          "hours": 4.33,
+          "survival": 0.0372
         },
         {
           "hours": 4.35,
-          "survival": 0.0346
+          "survival": 0.037
         },
         {
           "hours": 4.47,
-          "survival": 0.0343
+          "survival": 0.0367
         },
         {
           "hours": 4.49,
-          "survival": 0.034
+          "survival": 0.0364
         },
         {
           "hours": 4.73,
-          "survival": 0.0339
+          "survival": 0.0362
         },
         {
           "hours": 4.84,
-          "survival": 0.0337
+          "survival": 0.0361
         },
         {
           "hours": 4.85,
-          "survival": 0.0335
+          "survival": 0.0358
         },
         {
           "hours": 5.01,
-          "survival": 0.0334
+          "survival": 0.0357
         },
         {
           "hours": 5.04,
-          "survival": 0.0332
+          "survival": 0.0355
         },
         {
           "hours": 5.35,
-          "survival": 0.0329
+          "survival": 0.0352
         },
         {
           "hours": 5.46,
-          "survival": 0.0327
+          "survival": 0.035
         },
         {
           "hours": 5.49,
-          "survival": 0.0325
+          "survival": 0.0348
         },
         {
           "hours": 5.51,
-          "survival": 0.0323
+          "survival": 0.0346
         },
         {
           "hours": 5.8,
-          "survival": 0.0322
+          "survival": 0.0345
         },
         {
           "hours": 5.92,
-          "survival": 0.032
+          "survival": 0.0342
         },
         {
           "hours": 6,
-          "survival": 0.0316
+          "survival": 0.0339
         },
         {
           "hours": 6.01,
-          "survival": 0.0315
+          "survival": 0.0338
         },
         {
           "hours": 6.17,
-          "survival": 0.0314
+          "survival": 0.0336
         },
         {
           "hours": 6.19,
-          "survival": 0.0312
-        },
-        {
-          "hours": 6.2,
-          "survival": 0.0311
+          "survival": 0.0334
         },
         {
           "hours": 6.39,
-          "survival": 0.0309
+          "survival": 0.0332
         },
         {
           "hours": 6.43,
-          "survival": 0.0306
+          "survival": 0.0329
         },
         {
           "hours": 6.7,
-          "survival": 0.0304
+          "survival": 0.0326
         },
         {
           "hours": 6.79,
-          "survival": 0.0299
+          "survival": 0.0321
         },
         {
           "hours": 6.81,
-          "survival": 0.0297
+          "survival": 0.032
         },
         {
           "hours": 6.87,
-          "survival": 0.0295
+          "survival": 0.0318
+        },
+        {
+          "hours": 7.01,
+          "survival": 0.0314
         },
         {
           "hours": 7.02,
-          "survival": 0.0293
+          "survival": 0.0312
         },
         {
           "hours": 7.03,
-          "survival": 0.0292
+          "survival": 0.0311
         },
         {
           "hours": 7.18,
-          "survival": 0.0288
+          "survival": 0.0307
         },
         {
           "hours": 7.41,
-          "survival": 0.0287
+          "survival": 0.0306
         },
         {
           "hours": 7.48,
-          "survival": 0.0286
+          "survival": 0.0304
         },
         {
           "hours": 7.73,
-          "survival": 0.0284
+          "survival": 0.0302
         },
         {
           "hours": 7.79,
-          "survival": 0.0282
+          "survival": 0.0301
         },
         {
           "hours": 7.8,
-          "survival": 0.0279
+          "survival": 0.0297
         },
         {
           "hours": 8.03,
-          "survival": 0.0275
+          "survival": 0.0293
         },
         {
           "hours": 8.07,
-          "survival": 0.0273
-        },
-        {
-          "hours": 8.18,
-          "survival": 0.0271
+          "survival": 0.029
         },
         {
           "hours": 8.48,
-          "survival": 0.0271
+          "survival": 0.0289
         },
         {
           "hours": 8.49,
-          "survival": 0.0267
+          "survival": 0.0285
         },
         {
           "hours": 8.8,
-          "survival": 0.0264
+          "survival": 0.0282
         },
         {
           "hours": 8.82,
-          "survival": 0.0262
+          "survival": 0.028
         },
         {
           "hours": 9.07,
-          "survival": 0.0258
+          "survival": 0.0277
         },
         {
           "hours": 9.11,
-          "survival": 0.0257
+          "survival": 0.0276
         },
         {
           "hours": 9.49,
-          "survival": 0.0256
+          "survival": 0.0274
         },
         {
           "hours": 9.8,
-          "survival": 0.025
+          "survival": 0.0268
         },
         {
           "hours": 9.87,
-          "survival": 0.0249
+          "survival": 0.0266
+        },
+        {
+          "hours": 10.01,
+          "survival": 0.0264
         },
         {
           "hours": 10.02,
-          "survival": 0.0247
+          "survival": 0.0262
         },
         {
           "hours": 10.03,
-          "survival": 0.0244
+          "survival": 0.0258
         },
         {
           "hours": 10.09,
-          "survival": 0.0242
+          "survival": 0.0257
         },
         {
           "hours": 10.13,
-          "survival": 0.0241
+          "survival": 0.0255
         },
         {
           "hours": 10.42,
-          "survival": 0.024
+          "survival": 0.0254
         },
         {
           "hours": 10.5,
-          "survival": 0.0238
+          "survival": 0.0252
         },
         {
           "hours": 10.79,
-          "survival": 0.0236
+          "survival": 0.025
         },
         {
           "hours": 10.8,
-          "survival": 0.0233
+          "survival": 0.0247
         },
         {
           "hours": 10.84,
-          "survival": 0.0232
+          "survival": 0.0246
         },
         {
           "hours": 10.95,
-          "survival": 0.023
+          "survival": 0.0243
         },
         {
           "hours": 11.09,
-          "survival": 0.0228
+          "survival": 0.0242
         },
         {
           "hours": 11.48,
-          "survival": 0.0227
+          "survival": 0.024
         },
         {
           "hours": 11.5,
-          "survival": 0.0225
+          "survival": 0.0238
         },
         {
           "hours": 11.78,
-          "survival": 0.0223
+          "survival": 0.0236
         },
         {
           "hours": 11.8,
-          "survival": 0.0217
+          "survival": 0.023
         },
         {
           "hours": 12.17,
-          "survival": 0.0216
+          "survival": 0.0229
         },
         {
           "hours": 12.49,
-          "survival": 0.0214
+          "survival": 0.0227
         },
         {
           "hours": 12.79,
-          "survival": 0.0212
+          "survival": 0.0225
         },
         {
           "hours": 12.83,
-          "survival": 0.0211
+          "survival": 0.0223
         },
         {
           "hours": 13.5,
-          "survival": 0.0207
+          "survival": 0.0219
         },
         {
           "hours": 13.52,
-          "survival": 0.0205
+          "survival": 0.0217
         },
         {
           "hours": 13.72,
-          "survival": 0.0203
+          "survival": 0.0215
         },
         {
           "hours": 13.73,
-          "survival": 0.0201
+          "survival": 0.0213
         },
         {
           "hours": 13.81,
-          "survival": 0.02
+          "survival": 0.0211
         },
         {
           "hours": 13.95,
-          "survival": 0.0198
+          "survival": 0.021
         },
         {
           "hours": 14.03,
-          "survival": 0.0196
+          "survival": 0.0208
         },
         {
           "hours": 14.05,
-          "survival": 0.0194
+          "survival": 0.0206
         },
         {
           "hours": 14.13,
-          "survival": 0.0192
+          "survival": 0.0204
         },
         {
           "hours": 14.51,
-          "survival": 0.0189
+          "survival": 0.0201
         },
         {
           "hours": 15.03,
-          "survival": 0.0187
+          "survival": 0.0198
         },
         {
           "hours": 15.43,
-          "survival": 0.0186
+          "survival": 0.0197
         },
         {
           "hours": 15.45,
-          "survival": 0.0185
+          "survival": 0.0195
         },
         {
           "hours": 15.51,
-          "survival": 0.0183
+          "survival": 0.0193
         },
         {
           "hours": 16.08,
-          "survival": 0.0181
+          "survival": 0.0192
         },
         {
           "hours": 16.09,
-          "survival": 0.0178
+          "survival": 0.0189
         },
         {
           "hours": 16.39,
-          "survival": 0.0176
+          "survival": 0.0186
         },
         {
           "hours": 16.83,
-          "survival": 0.0175
+          "survival": 0.0185
         },
         {
           "hours": 16.85,
-          "survival": 0.0171
+          "survival": 0.0181
         },
         {
           "hours": 17.04,
-          "survival": 0.0168
+          "survival": 0.0178
         },
         {
           "hours": 17.27,
-          "survival": 0.0166
+          "survival": 0.0176
         },
         {
           "hours": 17.3,
-          "survival": 0.0165
+          "survival": 0.0174
         },
         {
           "hours": 17.38,
-          "survival": 0.0163
-        },
-        {
-          "hours": 18.19,
-          "survival": 0.0162
+          "survival": 0.0173
         },
         {
           "hours": 18.52,
-          "survival": 0.0161
+          "survival": 0.0171
         },
         {
           "hours": 18.78,
-          "survival": 0.0158
+          "survival": 0.0168
         },
         {
-          "hours": 20.02,
-          "survival": 0.0156
+          "hours": 19.01,
+          "survival": 0.0165
         },
         {
           "hours": 20.1,
-          "survival": 0.0155
+          "survival": 0.0163
         },
         {
           "hours": 20.73,
-          "survival": 0.0153
+          "survival": 0.0162
         },
         {
           "hours": 21.44,
-          "survival": 0.0152
+          "survival": 0.0161
         },
         {
           "hours": 22.79,
-          "survival": 0.0151
+          "survival": 0.0159
         },
         {
           "hours": 22.86,
-          "survival": 0.015
+          "survival": 0.0158
         },
         {
           "hours": 22.9,
-          "survival": 0.0148
-        },
-        {
-          "hours": 23.05,
-          "survival": 0.0146
+          "survival": 0.0156
         },
         {
           "hours": 23.07,
-          "survival": 0.0143
+          "survival": 0.0153
         },
         {
           "hours": 23.33,
-          "survival": 0.014
+          "survival": 0.015
         },
         {
           "hours": 23.79,
-          "survival": 0.0137
+          "survival": 0.0147
         },
         {
           "hours": 24.07,
-          "survival": 0.0135
+          "survival": 0.0145
         },
         {
           "hours": 24.27,
-          "survival": 0.0133
+          "survival": 0.0142
         },
         {
           "hours": 24.35,
-          "survival": 0.0131
+          "survival": 0.0139
         },
         {
           "hours": 24.44,
-          "survival": 0.0129
+          "survival": 0.0138
         },
         {
           "hours": 24.47,
-          "survival": 0.0127
+          "survival": 0.0136
         },
         {
           "hours": 24.48,
-          "survival": 0.0125
+          "survival": 0.0133
         },
         {
           "hours": 24.51,
-          "survival": 0.0123
+          "survival": 0.0132
         },
         {
           "hours": 24.71,
-          "survival": 0.0122
+          "survival": 0.013
         },
         {
           "hours": 24.77,
-          "survival": 0.012
+          "survival": 0.0128
         },
         {
           "hours": 24.78,
-          "survival": 0.0118
+          "survival": 0.0126
         },
         {
           "hours": 24.79,
-          "survival": 0.0116
+          "survival": 0.0124
         },
         {
           "hours": 24.84,
-          "survival": 0.0113
+          "survival": 0.012
         },
         {
           "hours": 24.96,
-          "survival": 0.0111
+          "survival": 0.0118
         },
         {
           "hours": 25.06,
-          "survival": 0.0109
+          "survival": 0.0116
         },
         {
           "hours": 25.29,
-          "survival": 0.0106
+          "survival": 0.0113
         },
         {
           "hours": 25.34,
-          "survival": 0.0104
+          "survival": 0.011
         },
         {
           "hours": 25.42,
-          "survival": 0.0102
+          "survival": 0.0108
         },
         {
           "hours": 25.46,
-          "survival": 0.0099
+          "survival": 0.0105
         },
         {
           "hours": 25.78,
-          "survival": 0.0098
+          "survival": 0.0103
         },
         {
           "hours": 25.84,
-          "survival": 0.0095
+          "survival": 0.01
         },
         {
           "hours": 26.03,
-          "survival": 0.0093
+          "survival": 0.0099
         },
         {
           "hours": 26.13,
-          "survival": 0.0092
+          "survival": 0.0098
         },
         {
           "hours": 26.46,
-          "survival": 0.009
+          "survival": 0.0095
         },
         {
           "hours": 27.05,
-          "survival": 0.0088
+          "survival": 0.0093
         },
         {
           "hours": 28.22,
-          "survival": 0.0087
+          "survival": 0.0092
         },
         {
           "hours": 28.39,
-          "survival": 0.0086
+          "survival": 0.009
         },
         {
           "hours": 28.73,
-          "survival": 0.0084
+          "survival": 0.0088
         },
         {
           "hours": 29.11,
-          "survival": 0.0083
+          "survival": 0.0087
         },
         {
           "hours": 30.07,
-          "survival": 0.0081
+          "survival": 0.0086
         },
         {
           "hours": 30.79,
-          "survival": 0.0079
+          "survival": 0.0084
         },
         {
           "hours": 31.1,
-          "survival": 0.0078
+          "survival": 0.0082
         },
         {
           "hours": 31.42,
-          "survival": 0.0077
+          "survival": 0.0081
         },
         {
           "hours": 31.77,
-          "survival": 0.0075
+          "survival": 0.0079
         },
         {
           "hours": 32.49,
-          "survival": 0.0072
+          "survival": 0.0076
         },
         {
           "hours": 32.97,
-          "survival": 0.007
+          "survival": 0.0073
         },
         {
           "hours": 34.77,
-          "survival": 0.0068
+          "survival": 0.0072
         },
         {
           "hours": 34.79,
-          "survival": 0.0067
+          "survival": 0.007
         },
         {
           "hours": 34.98,
-          "survival": 0.0064
+          "survival": 0.0067
         },
         {
           "hours": 35.77,
-          "survival": 0.0062
+          "survival": 0.0065
         },
         {
           "hours": 36.33,
-          "survival": 0.0061
+          "survival": 0.0063
         },
         {
           "hours": 36.42,
-          "survival": 0.0059
+          "survival": 0.0062
         },
         {
           "hours": 36.45,
-          "survival": 0.0058
+          "survival": 0.0061
         },
         {
           "hours": 47.45,
-          "survival": 0.0057
+          "survival": 0.0059
         },
         {
           "hours": 49.94,
-          "survival": 0.0056
+          "survival": 0.0058
         },
         {
           "hours": 50.3,
-          "survival": 0.0054
+          "survival": 0.0056
         },
         {
           "hours": 52.23,
-          "survival": 0.0053
+          "survival": 0.0055
         },
         {
           "hours": 53.12,
-          "survival": 0.0051
+          "survival": 0.0053
         },
         {
           "hours": 55.46,
-          "survival": 0.0048
+          "survival": 0.005
         },
         {
           "hours": 57.92,
-          "survival": 0.0045
+          "survival": 0.0047
         },
         {
           "hours": 62.1,
-          "survival": 0.0043
+          "survival": 0.0045
         },
         {
           "hours": 64.3,
-          "survival": 0.0039
+          "survival": 0.0041
         },
         {
           "hours": 64.45,
-          "survival": 0.0035
+          "survival": 0.0037
         },
         {
           "hours": 64.78,
-          "survival": 0.0033
+          "survival": 0.0035
         },
         {
           "hours": 68.81,
-          "survival": 0.0031
+          "survival": 0.0033
         },
         {
           "hours": 81.53,
-          "survival": 0.0029
+          "survival": 0.003
         },
         {
           "hours": 83.06,
-          "survival": 0.0026
+          "survival": 0.0027
         },
         {
           "hours": 83.2,
-          "survival": 0.0024
+          "survival": 0.0025
         },
         {
           "hours": 100,
@@ -1423,31 +1435,23 @@
         },
         {
           "hours": 103.83,
-          "survival": 0.0017
+          "survival": 0.0016
         },
         {
           "hours": 110.91,
-          "survival": 0.0013
-        },
-        {
-          "hours": 118.16,
-          "survival": 0.0011
-        },
-        {
-          "hours": 120.16,
-          "survival": 0.0009
+          "survival": 0.0012
         },
         {
           "hours": 121.19,
-          "survival": 0.0006
+          "survival": 0.0009
         },
         {
           "hours": 165.93,
-          "survival": 0.0005
+          "survival": 0.0007
         },
         {
           "hours": 183.89,
-          "survival": 0.0002
+          "survival": 0.0003
         },
         {
           "hours": 186.09,
@@ -1458,7 +1462,6 @@
     {
       "launchpad": "letsbonk-fun",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -1487,19 +1490,20 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
-      "sampled": 946,
-      "population": 2080,
-      "dead": 946,
-      "medianHours": 0.15,
+      "sampled": 811,
+      "population": 1077,
+      "dead": 798,
+      "medianHours": 0.52,
       "at": {
-        "h1": 0.08329326923076925,
-        "h6": 0.009074519230769231,
-        "h24": 0.0033653846153846156,
+        "h1": 0.0554344225233339,
+        "h6": 0.014743197479610072,
+        "h24": 0.006604952470865311,
         "h72": 0
       },
-      "neverActive": 0.4453125,
+      "neverActive": 0.16469359331476324,
       "curve": [
         {
           "hours": 0,
@@ -1507,611 +1511,583 @@
         },
         {
           "hours": 0,
-          "survival": 0.5547
+          "survival": 0.8353
         },
         {
           "hours": 0.01,
-          "survival": 0.5496
+          "survival": 0.8254
         },
         {
           "hours": 0.02,
-          "survival": 0.5466
+          "survival": 0.8204
         },
         {
           "hours": 0.03,
-          "survival": 0.5404
+          "survival": 0.8104
         },
         {
           "hours": 0.04,
-          "survival": 0.5356
+          "survival": 0.801
         },
         {
           "hours": 0.05,
-          "survival": 0.533
+          "survival": 0.7982
         },
         {
           "hours": 0.06,
-          "survival": 0.5265
+          "survival": 0.7874
         },
         {
           "hours": 0.07,
-          "survival": 0.5217
+          "survival": 0.7818
         },
         {
           "hours": 0.08,
-          "survival": 0.5165
+          "survival": 0.7743
         },
         {
           "hours": 0.09,
-          "survival": 0.5139
+          "survival": 0.7691
         },
         {
           "hours": 0.1,
-          "survival": 0.512
+          "survival": 0.7663
         },
         {
           "hours": 0.11,
-          "survival": 0.5095
+          "survival": 0.7624
         },
         {
           "hours": 0.12,
-          "survival": 0.5061
+          "survival": 0.7558
         },
         {
           "hours": 0.13,
-          "survival": 0.5032
+          "survival": 0.753
         },
         {
           "hours": 0.14,
-          "survival": 0.5013
+          "survival": 0.7492
         },
         {
           "hours": 0.15,
-          "survival": 0.4984
+          "survival": 0.7436
         },
         {
           "hours": 0.16,
-          "survival": 0.4969
+          "survival": 0.7407
         },
         {
           "hours": 0.17,
-          "survival": 0.495
+          "survival": 0.7379
         },
         {
           "hours": 0.18,
-          "survival": 0.4897
-        },
-        {
-          "hours": 0.19,
-          "survival": 0.4892
+          "survival": 0.7275
         },
         {
           "hours": 0.2,
-          "survival": 0.4847
+          "survival": 0.7213
         },
         {
           "hours": 0.21,
-          "survival": 0.4781
+          "survival": 0.7092
         },
         {
           "hours": 0.22,
-          "survival": 0.4731
+          "survival": 0.7004
         },
         {
           "hours": 0.23,
-          "survival": 0.4678
+          "survival": 0.6901
         },
         {
           "hours": 0.24,
-          "survival": 0.4515
+          "survival": 0.6873
         },
         {
           "hours": 0.25,
-          "survival": 0.447
+          "survival": 0.682
         },
         {
           "hours": 0.26,
-          "survival": 0.4439
+          "survival": 0.6759
         },
         {
           "hours": 0.27,
-          "survival": 0.4394
+          "survival": 0.6698
         },
         {
           "hours": 0.28,
-          "survival": 0.4365
+          "survival": 0.6641
         },
         {
           "hours": 0.29,
-          "survival": 0.4318
+          "survival": 0.6565
         },
         {
           "hours": 0.3,
-          "survival": 0.4276
+          "survival": 0.6498
         },
         {
           "hours": 0.31,
-          "survival": 0.4233
+          "survival": 0.6423
         },
         {
           "hours": 0.32,
-          "survival": 0.4189
+          "survival": 0.6337
         },
         {
           "hours": 0.33,
-          "survival": 0.4165
+          "survival": 0.63
         },
         {
           "hours": 0.34,
-          "survival": 0.4099
+          "survival": 0.6171
         },
         {
           "hours": 0.35,
-          "survival": 0.4076
+          "survival": 0.6152
         },
         {
           "hours": 0.36,
-          "survival": 0.405
+          "survival": 0.61
         },
         {
           "hours": 0.37,
-          "survival": 0.4008
+          "survival": 0.6033
         },
         {
           "hours": 0.38,
-          "survival": 0.3947
+          "survival": 0.5995
         },
         {
           "hours": 0.39,
-          "survival": 0.3851
+          "survival": 0.5877
         },
         {
           "hours": 0.4,
-          "survival": 0.3832
+          "survival": 0.5839
         },
         {
           "hours": 0.41,
-          "survival": 0.3798
+          "survival": 0.5773
         },
         {
           "hours": 0.42,
-          "survival": 0.3755
+          "survival": 0.5736
         },
         {
           "hours": 0.43,
-          "survival": 0.3725
+          "survival": 0.5692
         },
         {
           "hours": 0.44,
-          "survival": 0.3689
+          "survival": 0.5621
         },
         {
           "hours": 0.45,
-          "survival": 0.366
+          "survival": 0.5563
         },
         {
           "hours": 0.46,
-          "survival": 0.3641
+          "survival": 0.5526
         },
         {
           "hours": 0.47,
-          "survival": 0.3609
+          "survival": 0.5463
         },
         {
           "hours": 0.48,
-          "survival": 0.3591
+          "survival": 0.5444
         },
         {
           "hours": 0.49,
-          "survival": 0.3504
+          "survival": 0.5283
         },
         {
           "hours": 0.5,
-          "survival": 0.3459
+          "survival": 0.5203
         },
         {
           "hours": 0.51,
-          "survival": 0.3361
+          "survival": 0.5012
         },
         {
           "hours": 0.52,
-          "survival": 0.3276
+          "survival": 0.4844
         },
         {
           "hours": 0.53,
-          "survival": 0.3224
+          "survival": 0.4741
         },
         {
           "hours": 0.54,
-          "survival": 0.3116
+          "survival": 0.454
         },
         {
           "hours": 0.55,
-          "survival": 0.3038
+          "survival": 0.4414
         },
         {
           "hours": 0.56,
-          "survival": 0.2996
+          "survival": 0.4331
         },
         {
           "hours": 0.57,
-          "survival": 0.2979
+          "survival": 0.4297
         },
         {
           "hours": 0.58,
-          "survival": 0.2941
+          "survival": 0.4221
         },
         {
           "hours": 0.59,
-          "survival": 0.2897
+          "survival": 0.4135
         },
         {
           "hours": 0.6,
-          "survival": 0.2877
+          "survival": 0.4096
         },
         {
           "hours": 0.61,
-          "survival": 0.2841
+          "survival": 0.4027
         },
         {
           "hours": 0.62,
-          "survival": 0.276
+          "survival": 0.3877
         },
         {
           "hours": 0.63,
-          "survival": 0.2704
+          "survival": 0.3785
         },
         {
           "hours": 0.64,
-          "survival": 0.2665
+          "survival": 0.3708
         },
         {
           "hours": 0.65,
-          "survival": 0.265
+          "survival": 0.368
         },
         {
           "hours": 0.67,
-          "survival": 0.257
+          "survival": 0.3522
         },
         {
           "hours": 0.68,
-          "survival": 0.2537
+          "survival": 0.3482
         },
         {
           "hours": 0.69,
-          "survival": 0.2522
+          "survival": 0.3452
         },
         {
           "hours": 0.7,
-          "survival": 0.242
+          "survival": 0.3261
         },
         {
           "hours": 0.71,
-          "survival": 0.2361
+          "survival": 0.3164
         },
         {
           "hours": 0.72,
-          "survival": 0.2257
+          "survival": 0.296
         },
         {
           "hours": 0.73,
-          "survival": 0.2214
+          "survival": 0.2919
         },
         {
           "hours": 0.74,
-          "survival": 0.2169
+          "survival": 0.2847
         },
         {
           "hours": 0.75,
-          "survival": 0.2141
+          "survival": 0.2793
         },
         {
           "hours": 0.76,
-          "survival": 0.2014
+          "survival": 0.2588
         },
         {
           "hours": 0.77,
-          "survival": 0.1957
+          "survival": 0.2525
         },
         {
           "hours": 0.78,
-          "survival": 0.1925
+          "survival": 0.2478
         },
         {
           "hours": 0.79,
-          "survival": 0.1838
+          "survival": 0.2307
         },
         {
           "hours": 0.8,
-          "survival": 0.1828
+          "survival": 0.2288
         },
         {
           "hours": 0.81,
-          "survival": 0.1793
+          "survival": 0.2236
         },
         {
           "hours": 0.82,
-          "survival": 0.1749
+          "survival": 0.2174
         },
         {
           "hours": 0.83,
-          "survival": 0.17
+          "survival": 0.2092
         },
         {
           "hours": 0.84,
-          "survival": 0.1695
+          "survival": 0.2083
         },
         {
           "hours": 0.85,
-          "survival": 0.1666
+          "survival": 0.2073
         },
         {
           "hours": 0.86,
-          "survival": 0.1632
+          "survival": 0.2055
         },
         {
           "hours": 0.87,
-          "survival": 0.1593
+          "survival": 0.1977
         },
         {
           "hours": 0.88,
-          "survival": 0.1513
+          "survival": 0.1821
         },
         {
           "hours": 0.89,
-          "survival": 0.1458
+          "survival": 0.1747
         },
         {
           "hours": 0.9,
-          "survival": 0.1389
+          "survival": 0.1611
         },
         {
           "hours": 0.91,
-          "survival": 0.133
+          "survival": 0.1496
         },
         {
           "hours": 0.92,
-          "survival": 0.1272
+          "survival": 0.1381
         },
         {
           "hours": 0.93,
-          "survival": 0.1224
+          "survival": 0.1288
         },
         {
           "hours": 0.94,
-          "survival": 0.1195
+          "survival": 0.1231
         },
         {
           "hours": 0.95,
-          "survival": 0.1141
+          "survival": 0.1125
         },
         {
           "hours": 0.96,
-          "survival": 0.1081
+          "survival": 0.1025
         },
         {
           "hours": 0.97,
-          "survival": 0.1039
+          "survival": 0.0959
         },
         {
           "hours": 0.98,
-          "survival": 0.0987
+          "survival": 0.0856
         },
         {
           "hours": 0.99,
-          "survival": 0.0922
+          "survival": 0.0729
         },
         {
           "hours": 1,
-          "survival": 0.0833
+          "survival": 0.0554
         },
         {
           "hours": 1.01,
-          "survival": 0.0815
+          "survival": 0.0534
         },
         {
           "hours": 1.02,
-          "survival": 0.0739
+          "survival": 0.0501
         },
         {
           "hours": 1.03,
-          "survival": 0.072
+          "survival": 0.0473
         },
         {
           "hours": 1.06,
-          "survival": 0.0702
+          "survival": 0.0464
         },
         {
           "hours": 1.07,
-          "survival": 0.0692
+          "survival": 0.0445
         },
         {
           "hours": 1.08,
-          "survival": 0.0687
+          "survival": 0.0434
         },
         {
           "hours": 1.09,
-          "survival": 0.0682
-        },
-        {
-          "hours": 1.1,
-          "survival": 0.067
+          "survival": 0.0425
         },
         {
           "hours": 1.15,
-          "survival": 0.0665
-        },
-        {
-          "hours": 1.17,
-          "survival": 0.0457
+          "survival": 0.0415
         },
         {
           "hours": 1.2,
-          "survival": 0.0309
+          "survival": 0.0406
         },
         {
           "hours": 1.25,
-          "survival": 0.0304
+          "survival": 0.0396
         },
         {
           "hours": 1.32,
-          "survival": 0.0299
+          "survival": 0.0387
         },
         {
           "hours": 1.35,
-          "survival": 0.0294
+          "survival": 0.0377
         },
         {
           "hours": 1.52,
-          "survival": 0.0288
-        },
-        {
-          "hours": 1.57,
-          "survival": 0.023
+          "survival": 0.0366
         },
         {
           "hours": 1.62,
-          "survival": 0.0225
+          "survival": 0.0356
         },
         {
           "hours": 1.63,
-          "survival": 0.022
+          "survival": 0.0347
         },
         {
           "hours": 1.71,
-          "survival": 0.0215
+          "survival": 0.0337
         },
         {
           "hours": 1.74,
-          "survival": 0.0209
-        },
-        {
-          "hours": 1.86,
-          "survival": 0.0197
+          "survival": 0.0326
         },
         {
           "hours": 1.88,
-          "survival": 0.0188
+          "survival": 0.0307
         },
         {
           "hours": 1.91,
-          "survival": 0.0174
+          "survival": 0.0281
         },
         {
           "hours": 1.96,
-          "survival": 0.0168
+          "survival": 0.0269
         },
         {
           "hours": 2.15,
-          "survival": 0.0163
+          "survival": 0.0259
         },
         {
           "hours": 2.63,
-          "survival": 0.0159
+          "survival": 0.025
         },
         {
           "hours": 2.88,
-          "survival": 0.0154
+          "survival": 0.0241
         },
         {
           "hours": 2.91,
-          "survival": 0.0149
+          "survival": 0.0231
         },
         {
           "hours": 2.92,
-          "survival": 0.0143
+          "survival": 0.0219
         },
         {
           "hours": 2.94,
-          "survival": 0.0138
+          "survival": 0.021
         },
         {
           "hours": 3.52,
-          "survival": 0.0133
-        },
-        {
-          "hours": 3.54,
-          "survival": 0.0118
+          "survival": 0.0201
         },
         {
           "hours": 3.91,
-          "survival": 0.0113
+          "survival": 0.0191
         },
         {
           "hours": 3.92,
-          "survival": 0.0108
+          "survival": 0.0182
         },
         {
           "hours": 4.01,
-          "survival": 0.0103
+          "survival": 0.0172
         },
         {
           "hours": 4.48,
-          "survival": 0.0099
+          "survival": 0.0163
         },
         {
           "hours": 5.57,
-          "survival": 0.0091
+          "survival": 0.0147
         },
         {
           "hours": 6.48,
-          "survival": 0.0086
+          "survival": 0.0138
         },
         {
           "hours": 7.03,
-          "survival": 0.0081
+          "survival": 0.0129
         },
         {
           "hours": 10.09,
-          "survival": 0.0076
+          "survival": 0.0119
         },
         {
           "hours": 11.52,
-          "survival": 0.0072
+          "survival": 0.011
         },
         {
           "hours": 12.37,
-          "survival": 0.0067
-        },
-        {
-          "hours": 14.33,
-          "survival": 0.0051
+          "survival": 0.01
         },
         {
           "hours": 14.97,
-          "survival": 0.0043
+          "survival": 0.0085
         },
         {
           "hours": 20.74,
-          "survival": 0.0038
+          "survival": 0.0075
         },
         {
           "hours": 21.11,
-          "survival": 0.0034
+          "survival": 0.0066
         },
         {
           "hours": 28.02,
-          "survival": 0.0029
+          "survival": 0.0057
         },
         {
           "hours": 32.86,
-          "survival": 0.0024
+          "survival": 0.0047
         },
         {
           "hours": 37.63,
-          "survival": 0.0019
+          "survival": 0.0038
         },
         {
           "hours": 41.42,
-          "survival": 0.0014
+          "survival": 0.0028
         },
         {
           "hours": 42.55,
-          "survival": 0.001
+          "survival": 0.0019
         },
         {
           "hours": 53.44,
-          "survival": 0.0005
+          "survival": 0.0009
         },
         {
           "hours": 58,
@@ -2122,7 +2098,6 @@
     {
       "launchpad": "raydium-launchlab",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -2151,19 +2126,20 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
-      "sampled": 5343,
-      "population": 22237,
-      "dead": 5317,
-      "medianHours": 0.47,
+      "sampled": 5361,
+      "population": 22549,
+      "dead": 5246,
+      "medianHours": 0.48,
       "at": {
-        "h1": 0.10777729377840187,
-        "h6": 0.04624924905296863,
-        "h24": 0.020745039577124015,
-        "h72": 0.007612051985029881
+        "h1": 0.11126880534864214,
+        "h6": 0.04719127729369597,
+        "h24": 0.021182200041194265,
+        "h72": 0.007874910211851409
       },
-      "neverActive": 0.11302634541769872,
+      "neverActive": 0.10681374072922681,
       "curve": [
         {
           "hours": 0,
@@ -2171,1891 +2147,1855 @@
         },
         {
           "hours": 0,
-          "survival": 0.887
+          "survival": 0.8932
         },
         {
           "hours": 0.01,
-          "survival": 0.8848
+          "survival": 0.8911
         },
         {
           "hours": 0.02,
-          "survival": 0.8799
+          "survival": 0.8864
         },
         {
           "hours": 0.03,
-          "survival": 0.874
+          "survival": 0.8804
         },
         {
           "hours": 0.04,
-          "survival": 0.8656
+          "survival": 0.8723
         },
         {
           "hours": 0.05,
-          "survival": 0.8582
+          "survival": 0.8651
         },
         {
           "hours": 0.06,
-          "survival": 0.8523
+          "survival": 0.8593
         },
         {
           "hours": 0.07,
-          "survival": 0.849
+          "survival": 0.8562
         },
         {
           "hours": 0.08,
-          "survival": 0.841
+          "survival": 0.8482
         },
         {
           "hours": 0.09,
-          "survival": 0.8298
+          "survival": 0.8374
         },
         {
           "hours": 0.1,
-          "survival": 0.8214
+          "survival": 0.8291
         },
         {
           "hours": 0.11,
-          "survival": 0.8158
+          "survival": 0.8233
         },
         {
           "hours": 0.12,
-          "survival": 0.8107
+          "survival": 0.8184
         },
         {
           "hours": 0.13,
-          "survival": 0.8042
+          "survival": 0.8117
         },
         {
           "hours": 0.14,
-          "survival": 0.7965
+          "survival": 0.8041
         },
         {
           "hours": 0.15,
-          "survival": 0.7858
+          "survival": 0.7938
         },
         {
           "hours": 0.16,
-          "survival": 0.7792
+          "survival": 0.7874
         },
         {
           "hours": 0.17,
-          "survival": 0.7713
+          "survival": 0.7794
         },
         {
           "hours": 0.18,
-          "survival": 0.7611
+          "survival": 0.7695
         },
         {
           "hours": 0.19,
-          "survival": 0.7538
+          "survival": 0.7623
         },
         {
           "hours": 0.2,
-          "survival": 0.7461
+          "survival": 0.7547
         },
         {
           "hours": 0.21,
-          "survival": 0.7358
+          "survival": 0.7445
         },
         {
           "hours": 0.22,
-          "survival": 0.7302
+          "survival": 0.7389
         },
         {
           "hours": 0.23,
-          "survival": 0.7243
+          "survival": 0.7332
         },
         {
           "hours": 0.24,
-          "survival": 0.7178
+          "survival": 0.7268
         },
         {
           "hours": 0.25,
-          "survival": 0.702
+          "survival": 0.7111
         },
         {
           "hours": 0.26,
-          "survival": 0.6929
+          "survival": 0.7021
         },
         {
           "hours": 0.27,
-          "survival": 0.6817
+          "survival": 0.6915
         },
         {
           "hours": 0.28,
-          "survival": 0.6749
+          "survival": 0.6848
         },
         {
           "hours": 0.29,
-          "survival": 0.6657
+          "survival": 0.6758
         },
         {
           "hours": 0.3,
-          "survival": 0.6511
+          "survival": 0.6614
         },
         {
           "hours": 0.31,
-          "survival": 0.6433
+          "survival": 0.6538
         },
         {
           "hours": 0.32,
-          "survival": 0.6322
+          "survival": 0.6428
         },
         {
           "hours": 0.33,
-          "survival": 0.6223
+          "survival": 0.6327
         },
         {
           "hours": 0.34,
-          "survival": 0.6112
+          "survival": 0.6216
         },
         {
           "hours": 0.35,
-          "survival": 0.5994
+          "survival": 0.6099
         },
         {
           "hours": 0.36,
-          "survival": 0.5887
+          "survival": 0.5992
         },
         {
           "hours": 0.37,
-          "survival": 0.581
+          "survival": 0.5916
         },
         {
           "hours": 0.38,
-          "survival": 0.5742
+          "survival": 0.5849
         },
         {
           "hours": 0.39,
-          "survival": 0.5614
+          "survival": 0.5724
         },
         {
           "hours": 0.4,
-          "survival": 0.5537
+          "survival": 0.5648
         },
         {
           "hours": 0.41,
-          "survival": 0.5412
+          "survival": 0.5523
         },
         {
           "hours": 0.42,
-          "survival": 0.5326
+          "survival": 0.5435
         },
         {
           "hours": 0.43,
-          "survival": 0.5254
+          "survival": 0.5359
         },
         {
           "hours": 0.44,
-          "survival": 0.5177
+          "survival": 0.5282
         },
         {
           "hours": 0.45,
-          "survival": 0.5125
+          "survival": 0.523
         },
         {
           "hours": 0.46,
-          "survival": 0.5047
+          "survival": 0.5156
         },
         {
           "hours": 0.47,
-          "survival": 0.4942
+          "survival": 0.5053
         },
         {
           "hours": 0.48,
-          "survival": 0.481
+          "survival": 0.4922
         },
         {
           "hours": 0.49,
-          "survival": 0.4722
+          "survival": 0.4838
         },
         {
           "hours": 0.5,
-          "survival": 0.4669
+          "survival": 0.4784
         },
         {
           "hours": 0.51,
-          "survival": 0.4595
+          "survival": 0.4711
         },
         {
           "hours": 0.52,
-          "survival": 0.4533
+          "survival": 0.4648
         },
         {
           "hours": 0.53,
-          "survival": 0.4445
+          "survival": 0.456
         },
         {
           "hours": 0.54,
-          "survival": 0.4373
+          "survival": 0.4489
         },
         {
           "hours": 0.55,
-          "survival": 0.4303
+          "survival": 0.4418
         },
         {
           "hours": 0.56,
-          "survival": 0.4217
+          "survival": 0.4331
         },
         {
           "hours": 0.57,
-          "survival": 0.4148
+          "survival": 0.4261
         },
         {
           "hours": 0.58,
-          "survival": 0.4092
+          "survival": 0.4204
         },
         {
           "hours": 0.59,
-          "survival": 0.4032
+          "survival": 0.4141
         },
         {
           "hours": 0.6,
-          "survival": 0.3967
+          "survival": 0.4075
         },
         {
           "hours": 0.61,
-          "survival": 0.3908
+          "survival": 0.4016
         },
         {
           "hours": 0.62,
-          "survival": 0.3791
+          "survival": 0.3894
         },
         {
           "hours": 0.63,
-          "survival": 0.373
+          "survival": 0.3836
         },
         {
           "hours": 0.64,
-          "survival": 0.3656
+          "survival": 0.376
         },
         {
           "hours": 0.65,
-          "survival": 0.3584
+          "survival": 0.3686
         },
         {
           "hours": 0.66,
-          "survival": 0.3515
+          "survival": 0.3616
         },
         {
           "hours": 0.67,
-          "survival": 0.3452
+          "survival": 0.3554
         },
         {
           "hours": 0.68,
-          "survival": 0.3381
+          "survival": 0.3478
         },
         {
           "hours": 0.69,
-          "survival": 0.3297
+          "survival": 0.3388
         },
         {
           "hours": 0.7,
-          "survival": 0.3216
+          "survival": 0.3306
         },
         {
           "hours": 0.71,
-          "survival": 0.3164
+          "survival": 0.3255
         },
         {
           "hours": 0.72,
-          "survival": 0.3107
+          "survival": 0.3195
         },
         {
           "hours": 0.73,
-          "survival": 0.3048
+          "survival": 0.3136
         },
         {
           "hours": 0.74,
-          "survival": 0.2998
+          "survival": 0.308
         },
         {
           "hours": 0.75,
-          "survival": 0.2928
+          "survival": 0.301
         },
         {
           "hours": 0.76,
-          "survival": 0.2858
+          "survival": 0.294
         },
         {
           "hours": 0.77,
-          "survival": 0.2746
+          "survival": 0.2826
         },
         {
           "hours": 0.78,
-          "survival": 0.2654
+          "survival": 0.2729
         },
         {
           "hours": 0.79,
-          "survival": 0.256
+          "survival": 0.2634
         },
         {
           "hours": 0.8,
-          "survival": 0.2491
+          "survival": 0.2567
         },
         {
           "hours": 0.81,
-          "survival": 0.2423
+          "survival": 0.2498
         },
         {
           "hours": 0.82,
-          "survival": 0.2326
+          "survival": 0.2399
         },
         {
           "hours": 0.83,
-          "survival": 0.2238
+          "survival": 0.2311
         },
         {
           "hours": 0.84,
-          "survival": 0.2173
+          "survival": 0.2245
         },
         {
           "hours": 0.85,
-          "survival": 0.2117
+          "survival": 0.2184
         },
         {
           "hours": 0.86,
-          "survival": 0.2053
+          "survival": 0.2119
         },
         {
           "hours": 0.87,
-          "survival": 0.1973
+          "survival": 0.2038
         },
         {
           "hours": 0.88,
-          "survival": 0.1908
+          "survival": 0.1972
         },
         {
           "hours": 0.89,
-          "survival": 0.185
+          "survival": 0.1912
         },
         {
           "hours": 0.9,
-          "survival": 0.177
+          "survival": 0.1832
         },
         {
           "hours": 0.91,
-          "survival": 0.1687
+          "survival": 0.1746
         },
         {
           "hours": 0.92,
-          "survival": 0.1627
+          "survival": 0.1683
         },
         {
           "hours": 0.93,
-          "survival": 0.1553
+          "survival": 0.1606
         },
         {
           "hours": 0.94,
-          "survival": 0.1487
+          "survival": 0.1539
         },
         {
           "hours": 0.95,
-          "survival": 0.1442
+          "survival": 0.1491
         },
         {
           "hours": 0.96,
-          "survival": 0.1385
+          "survival": 0.1435
         },
         {
           "hours": 0.97,
-          "survival": 0.1297
+          "survival": 0.1344
         },
         {
           "hours": 0.98,
-          "survival": 0.1245
+          "survival": 0.1287
         },
         {
           "hours": 0.99,
-          "survival": 0.115
+          "survival": 0.1189
         },
         {
           "hours": 1,
-          "survival": 0.1078
+          "survival": 0.1113
         },
         {
           "hours": 1.01,
-          "survival": 0.1028
+          "survival": 0.107
         },
         {
           "hours": 1.02,
-          "survival": 0.0981
+          "survival": 0.1022
         },
         {
           "hours": 1.03,
-          "survival": 0.0955
+          "survival": 0.0995
         },
         {
           "hours": 1.04,
-          "survival": 0.0944
+          "survival": 0.0984
         },
         {
           "hours": 1.05,
-          "survival": 0.0935
+          "survival": 0.0975
         },
         {
           "hours": 1.06,
-          "survival": 0.0929
+          "survival": 0.0969
         },
         {
           "hours": 1.07,
-          "survival": 0.0904
+          "survival": 0.0944
         },
         {
           "hours": 1.08,
-          "survival": 0.0898
+          "survival": 0.0938
         },
         {
           "hours": 1.09,
-          "survival": 0.0894
+          "survival": 0.0933
         },
         {
           "hours": 1.1,
-          "survival": 0.089
+          "survival": 0.0929
         },
         {
           "hours": 1.11,
-          "survival": 0.0878
+          "survival": 0.0917
         },
         {
           "hours": 1.12,
-          "survival": 0.0876
+          "survival": 0.0915
         },
         {
           "hours": 1.13,
-          "survival": 0.0864
+          "survival": 0.0904
         },
         {
           "hours": 1.14,
-          "survival": 0.0858
+          "survival": 0.0898
         },
         {
           "hours": 1.15,
-          "survival": 0.0839
+          "survival": 0.0878
         },
         {
           "hours": 1.16,
-          "survival": 0.0822
+          "survival": 0.086
         },
         {
           "hours": 1.17,
-          "survival": 0.0814
+          "survival": 0.0851
         },
         {
           "hours": 1.18,
-          "survival": 0.0809
+          "survival": 0.0846
         },
         {
           "hours": 1.19,
-          "survival": 0.0807
+          "survival": 0.0844
         },
         {
           "hours": 1.2,
-          "survival": 0.0798
+          "survival": 0.0834
         },
         {
           "hours": 1.21,
-          "survival": 0.0796
+          "survival": 0.0833
         },
         {
           "hours": 1.22,
-          "survival": 0.0795
+          "survival": 0.0831
         },
         {
           "hours": 1.23,
-          "survival": 0.079
+          "survival": 0.0827
         },
         {
           "hours": 1.24,
-          "survival": 0.0789
+          "survival": 0.0825
         },
         {
           "hours": 1.25,
-          "survival": 0.0789
+          "survival": 0.0825
         },
         {
           "hours": 1.26,
-          "survival": 0.0785
+          "survival": 0.0821
         },
         {
           "hours": 1.27,
-          "survival": 0.0784
+          "survival": 0.082
         },
         {
           "hours": 1.28,
-          "survival": 0.0781
+          "survival": 0.0818
         },
         {
           "hours": 1.29,
-          "survival": 0.078
+          "survival": 0.0818
         },
         {
           "hours": 1.3,
-          "survival": 0.0775
+          "survival": 0.0812
         },
         {
           "hours": 1.31,
-          "survival": 0.0768
-        },
-        {
-          "hours": 1.33,
-          "survival": 0.0768
+          "survival": 0.0805
         },
         {
           "hours": 1.35,
-          "survival": 0.0756
+          "survival": 0.0793
         },
         {
           "hours": 1.36,
-          "survival": 0.0755
+          "survival": 0.0792
         },
         {
           "hours": 1.37,
-          "survival": 0.0749
+          "survival": 0.0785
         },
         {
           "hours": 1.38,
-          "survival": 0.0745
+          "survival": 0.0781
         },
         {
           "hours": 1.39,
-          "survival": 0.0744
+          "survival": 0.078
         },
         {
           "hours": 1.4,
-          "survival": 0.0743
+          "survival": 0.0779
         },
         {
           "hours": 1.41,
-          "survival": 0.0741
+          "survival": 0.0777
         },
         {
           "hours": 1.42,
-          "survival": 0.0739
+          "survival": 0.0775
         },
         {
           "hours": 1.43,
-          "survival": 0.0734
-        },
-        {
-          "hours": 1.45,
-          "survival": 0.0733
+          "survival": 0.077
         },
         {
           "hours": 1.46,
-          "survival": 0.0733
+          "survival": 0.077
         },
         {
           "hours": 1.47,
-          "survival": 0.0733
+          "survival": 0.0769
         },
         {
           "hours": 1.49,
-          "survival": 0.0729
+          "survival": 0.0765
         },
         {
           "hours": 1.5,
-          "survival": 0.0722
+          "survival": 0.0758
         },
         {
           "hours": 1.52,
-          "survival": 0.072
+          "survival": 0.0757
         },
         {
           "hours": 1.53,
-          "survival": 0.0717
+          "survival": 0.0754
         },
         {
           "hours": 1.54,
-          "survival": 0.0713
+          "survival": 0.075
         },
         {
           "hours": 1.56,
-          "survival": 0.0711
+          "survival": 0.0748
         },
         {
           "hours": 1.58,
-          "survival": 0.0708
+          "survival": 0.0745
         },
         {
           "hours": 1.61,
-          "survival": 0.0703
+          "survival": 0.074
         },
         {
           "hours": 1.63,
-          "survival": 0.0702
+          "survival": 0.0738
         },
         {
           "hours": 1.65,
-          "survival": 0.0701
+          "survival": 0.0738
         },
         {
           "hours": 1.66,
-          "survival": 0.0699
+          "survival": 0.0736
         },
         {
           "hours": 1.69,
-          "survival": 0.0695
+          "survival": 0.0731
         },
         {
           "hours": 1.71,
-          "survival": 0.0691
+          "survival": 0.0727
         },
         {
           "hours": 1.72,
-          "survival": 0.069
+          "survival": 0.0726
         },
         {
           "hours": 1.73,
-          "survival": 0.0685
+          "survival": 0.0721
         },
         {
           "hours": 1.75,
-          "survival": 0.0684
+          "survival": 0.072
         },
         {
           "hours": 1.77,
-          "survival": 0.0682
+          "survival": 0.0717
         },
         {
           "hours": 1.78,
-          "survival": 0.068
+          "survival": 0.0717
         },
         {
           "hours": 1.81,
-          "survival": 0.068
+          "survival": 0.0716
         },
         {
           "hours": 1.82,
-          "survival": 0.0676
+          "survival": 0.0713
         },
         {
           "hours": 1.87,
-          "survival": 0.0675
+          "survival": 0.0711
         },
         {
           "hours": 1.88,
-          "survival": 0.0673
+          "survival": 0.0709
         },
         {
           "hours": 1.92,
-          "survival": 0.0671
+          "survival": 0.0707
         },
         {
           "hours": 1.97,
-          "survival": 0.0668
+          "survival": 0.0704
         },
         {
           "hours": 2,
-          "survival": 0.0664
+          "survival": 0.07
         },
         {
           "hours": 2.01,
-          "survival": 0.0653
+          "survival": 0.0688
         },
         {
           "hours": 2.04,
-          "survival": 0.0652
+          "survival": 0.0687
         },
         {
           "hours": 2.06,
-          "survival": 0.0646
+          "survival": 0.0681
         },
         {
           "hours": 2.09,
-          "survival": 0.0642
+          "survival": 0.0676
         },
         {
           "hours": 2.1,
-          "survival": 0.0637
+          "survival": 0.0671
         },
         {
           "hours": 2.11,
-          "survival": 0.0633
+          "survival": 0.0667
+        },
+        {
+          "hours": 2.12,
+          "survival": 0.0665
         },
         {
           "hours": 2.13,
-          "survival": 0.0631
+          "survival": 0.0662
         },
         {
           "hours": 2.19,
-          "survival": 0.063
+          "survival": 0.0662
         },
         {
           "hours": 2.21,
-          "survival": 0.0629
+          "survival": 0.0661
         },
         {
           "hours": 2.24,
-          "survival": 0.0624
+          "survival": 0.0656
         },
         {
           "hours": 2.25,
-          "survival": 0.0624
+          "survival": 0.0655
         },
         {
           "hours": 2.26,
-          "survival": 0.0623
+          "survival": 0.0655
         },
         {
           "hours": 2.27,
-          "survival": 0.0621
+          "survival": 0.0652
         },
         {
           "hours": 2.28,
-          "survival": 0.062
+          "survival": 0.0651
         },
         {
           "hours": 2.29,
-          "survival": 0.0619
+          "survival": 0.065
         },
         {
           "hours": 2.31,
-          "survival": 0.0612
+          "survival": 0.0643
         },
         {
           "hours": 2.33,
-          "survival": 0.0604
+          "survival": 0.0634
         },
         {
           "hours": 2.34,
-          "survival": 0.0603
+          "survival": 0.0633
         },
         {
           "hours": 2.35,
-          "survival": 0.0595
-        },
-        {
-          "hours": 2.37,
-          "survival": 0.0593
+          "survival": 0.0624
         },
         {
           "hours": 2.38,
-          "survival": 0.0593
+          "survival": 0.0618
         },
         {
           "hours": 2.43,
-          "survival": 0.0589
+          "survival": 0.0614
         },
         {
           "hours": 2.44,
-          "survival": 0.0588
-        },
-        {
-          "hours": 2.45,
-          "survival": 0.0587
+          "survival": 0.0613
         },
         {
           "hours": 2.47,
-          "survival": 0.0585
+          "survival": 0.0611
         },
         {
           "hours": 2.49,
-          "survival": 0.0583
+          "survival": 0.0608
         },
         {
           "hours": 2.51,
-          "survival": 0.0581
+          "survival": 0.0607
         },
         {
           "hours": 2.54,
-          "survival": 0.058
+          "survival": 0.0605
         },
         {
           "hours": 2.57,
-          "survival": 0.0578
+          "survival": 0.0603
         },
         {
           "hours": 2.65,
-          "survival": 0.0573
+          "survival": 0.0598
         },
         {
           "hours": 2.67,
-          "survival": 0.0572
+          "survival": 0.0597
         },
         {
           "hours": 2.7,
-          "survival": 0.057
+          "survival": 0.0595
         },
         {
           "hours": 2.71,
-          "survival": 0.0569
+          "survival": 0.0594
         },
         {
           "hours": 2.72,
-          "survival": 0.0568
+          "survival": 0.0593
         },
         {
           "hours": 2.77,
-          "survival": 0.0566
+          "survival": 0.0591
         },
         {
           "hours": 2.81,
-          "survival": 0.0564
+          "survival": 0.0589
         },
         {
           "hours": 2.82,
-          "survival": 0.0561
+          "survival": 0.0586
         },
         {
           "hours": 2.83,
-          "survival": 0.0558
+          "survival": 0.0582
         },
         {
           "hours": 2.84,
-          "survival": 0.0553
+          "survival": 0.0578
         },
         {
           "hours": 2.89,
-          "survival": 0.0553
+          "survival": 0.0577
         },
         {
           "hours": 2.9,
-          "survival": 0.055
+          "survival": 0.0575
         },
         {
           "hours": 2.93,
-          "survival": 0.0547
+          "survival": 0.0571
         },
         {
           "hours": 2.95,
-          "survival": 0.0547
+          "survival": 0.0571
         },
         {
           "hours": 2.97,
-          "survival": 0.0542
+          "survival": 0.0566
         },
         {
           "hours": 2.99,
-          "survival": 0.0542
+          "survival": 0.0565
         },
         {
           "hours": 3,
-          "survival": 0.054
+          "survival": 0.0564
         },
         {
           "hours": 3.03,
-          "survival": 0.0537
+          "survival": 0.056
         },
         {
           "hours": 3.23,
-          "survival": 0.0536
+          "survival": 0.0559
         },
         {
           "hours": 3.27,
-          "survival": 0.0535
+          "survival": 0.0559
         },
         {
           "hours": 3.31,
-          "survival": 0.0534
+          "survival": 0.0558
         },
         {
           "hours": 3.33,
-          "survival": 0.0529
+          "survival": 0.0552
         },
         {
           "hours": 3.34,
-          "survival": 0.0524
+          "survival": 0.0548
         },
         {
           "hours": 3.39,
-          "survival": 0.0524
+          "survival": 0.0547
         },
         {
           "hours": 3.47,
-          "survival": 0.0522
+          "survival": 0.0545
         },
         {
           "hours": 3.51,
-          "survival": 0.052
+          "survival": 0.0543
         },
         {
           "hours": 3.55,
-          "survival": 0.0519
+          "survival": 0.0542
         },
         {
           "hours": 3.56,
-          "survival": 0.0518
+          "survival": 0.0541
         },
         {
           "hours": 3.59,
-          "survival": 0.0517
+          "survival": 0.054
         },
         {
           "hours": 3.64,
-          "survival": 0.0517
+          "survival": 0.054
         },
         {
           "hours": 3.65,
-          "survival": 0.0516
+          "survival": 0.0538
         },
         {
           "hours": 3.68,
-          "survival": 0.0515
+          "survival": 0.0538
         },
         {
           "hours": 3.76,
-          "survival": 0.0514
+          "survival": 0.0537
         },
         {
           "hours": 3.78,
-          "survival": 0.0513
+          "survival": 0.0536
         },
         {
           "hours": 3.79,
-          "survival": 0.051
+          "survival": 0.0533
         },
         {
           "hours": 3.81,
-          "survival": 0.0509
+          "survival": 0.0531
         },
         {
           "hours": 3.88,
-          "survival": 0.0507
+          "survival": 0.053
         },
         {
           "hours": 3.97,
-          "survival": 0.0505
+          "survival": 0.0527
         },
         {
           "hours": 4.02,
-          "survival": 0.0501
+          "survival": 0.0523
         },
         {
           "hours": 4.21,
-          "survival": 0.0496
+          "survival": 0.0519
         },
         {
           "hours": 4.29,
-          "survival": 0.0495
+          "survival": 0.0517
         },
         {
           "hours": 4.33,
-          "survival": 0.0494
+          "survival": 0.0516
         },
         {
           "hours": 4.35,
-          "survival": 0.0492
+          "survival": 0.0514
         },
         {
           "hours": 4.37,
-          "survival": 0.049
+          "survival": 0.0511
         },
         {
           "hours": 4.47,
-          "survival": 0.0488
+          "survival": 0.051
         },
         {
           "hours": 4.58,
-          "survival": 0.0486
+          "survival": 0.0508
         },
         {
           "hours": 4.59,
-          "survival": 0.0486
-        },
-        {
-          "hours": 4.6,
-          "survival": 0.0485
+          "survival": 0.0507
         },
         {
           "hours": 4.63,
-          "survival": 0.0484
+          "survival": 0.0507
         },
         {
           "hours": 4.71,
-          "survival": 0.0484
+          "survival": 0.0506
         },
         {
           "hours": 4.76,
-          "survival": 0.0483
+          "survival": 0.0505
         },
         {
           "hours": 4.84,
-          "survival": 0.0483
+          "survival": 0.0505
         },
         {
           "hours": 4.85,
-          "survival": 0.0482
+          "survival": 0.0504
         },
         {
           "hours": 4.89,
-          "survival": 0.0482
+          "survival": 0.0504
         },
         {
           "hours": 4.92,
-          "survival": 0.0478
+          "survival": 0.05
         },
         {
           "hours": 4.93,
-          "survival": 0.0474
+          "survival": 0.0496
         },
         {
           "hours": 4.99,
-          "survival": 0.0473
+          "survival": 0.0494
+        },
+        {
+          "hours": 5.05,
+          "survival": 0.0492
         },
         {
           "hours": 5.11,
-          "survival": 0.0472
+          "survival": 0.0491
+        },
+        {
+          "hours": 5.22,
+          "survival": 0.0485
         },
         {
           "hours": 5.27,
-          "survival": 0.0468
+          "survival": 0.048
         },
         {
           "hours": 5.32,
-          "survival": 0.0467
+          "survival": 0.048
         },
         {
           "hours": 5.36,
-          "survival": 0.0467
+          "survival": 0.0479
         },
         {
           "hours": 5.42,
-          "survival": 0.0466
+          "survival": 0.0479
         },
         {
           "hours": 5.5,
-          "survival": 0.0465
+          "survival": 0.0477
+        },
+        {
+          "hours": 5.69,
+          "survival": 0.0474
         },
         {
           "hours": 5.82,
-          "survival": 0.0464
+          "survival": 0.0473
         },
         {
           "hours": 5.85,
-          "survival": 0.0463
+          "survival": 0.0473
         },
         {
           "hours": 5.89,
-          "survival": 0.0463
+          "survival": 0.0472
         },
         {
           "hours": 5.98,
-          "survival": 0.0462
+          "survival": 0.0472
         },
         {
           "hours": 6.02,
-          "survival": 0.0459
+          "survival": 0.0468
         },
         {
           "hours": 6.03,
-          "survival": 0.0457
+          "survival": 0.0467
         },
         {
           "hours": 6.23,
-          "survival": 0.0457
+          "survival": 0.0466
         },
         {
           "hours": 6.25,
-          "survival": 0.0455
+          "survival": 0.0465
         },
         {
           "hours": 6.29,
-          "survival": 0.0452
+          "survival": 0.0461
         },
         {
           "hours": 6.47,
-          "survival": 0.0451
+          "survival": 0.0461
         },
         {
           "hours": 6.61,
-          "survival": 0.0451
+          "survival": 0.046
         },
         {
           "hours": 6.71,
-          "survival": 0.0448
+          "survival": 0.0457
         },
         {
           "hours": 6.76,
-          "survival": 0.0448
+          "survival": 0.0457
         },
         {
           "hours": 6.77,
-          "survival": 0.0447
+          "survival": 0.0456
         },
         {
           "hours": 6.99,
-          "survival": 0.0445
+          "survival": 0.0454
         },
         {
           "hours": 7.11,
-          "survival": 0.0435
+          "survival": 0.0444
         },
         {
           "hours": 7.5,
-          "survival": 0.0433
+          "survival": 0.0442
         },
         {
           "hours": 7.53,
-          "survival": 0.0432
+          "survival": 0.0441
         },
         {
           "hours": 7.66,
-          "survival": 0.0429
+          "survival": 0.0437
         },
         {
           "hours": 7.73,
-          "survival": 0.0428
+          "survival": 0.0437
         },
         {
           "hours": 7.82,
-          "survival": 0.0428
+          "survival": 0.0436
         },
         {
           "hours": 7.85,
-          "survival": 0.0427
+          "survival": 0.0436
         },
         {
           "hours": 8.24,
-          "survival": 0.0423
+          "survival": 0.0432
         },
         {
           "hours": 8.25,
-          "survival": 0.0411
+          "survival": 0.0419
         },
         {
           "hours": 8.41,
-          "survival": 0.041
+          "survival": 0.0418
         },
         {
           "hours": 8.44,
-          "survival": 0.0407
+          "survival": 0.0415
         },
         {
           "hours": 8.51,
-          "survival": 0.0403
+          "survival": 0.0411
         },
         {
           "hours": 8.89,
-          "survival": 0.0402
+          "survival": 0.041
         },
         {
           "hours": 9.09,
-          "survival": 0.04
+          "survival": 0.0408
         },
         {
           "hours": 9.1,
-          "survival": 0.0399
+          "survival": 0.0407
         },
         {
           "hours": 9.14,
-          "survival": 0.0395
+          "survival": 0.0403
         },
         {
           "hours": 9.24,
-          "survival": 0.0391
+          "survival": 0.0399
         },
         {
           "hours": 9.46,
-          "survival": 0.0388
+          "survival": 0.0396
         },
         {
           "hours": 9.51,
-          "survival": 0.0388
+          "survival": 0.0395
         },
         {
           "hours": 9.54,
-          "survival": 0.0387
+          "survival": 0.0395
         },
         {
           "hours": 9.67,
-          "survival": 0.0384
+          "survival": 0.0392
         },
         {
           "hours": 9.73,
-          "survival": 0.0384
+          "survival": 0.0392
         },
         {
           "hours": 9.81,
-          "survival": 0.0383
+          "survival": 0.039
         },
         {
           "hours": 10.02,
-          "survival": 0.0379
+          "survival": 0.0387
         },
         {
           "hours": 10.11,
-          "survival": 0.0378
+          "survival": 0.0385
         },
         {
           "hours": 10.14,
-          "survival": 0.0377
+          "survival": 0.0385
         },
         {
           "hours": 10.23,
-          "survival": 0.0376
+          "survival": 0.0384
         },
         {
           "hours": 10.3,
-          "survival": 0.0375
+          "survival": 0.0383
         },
         {
           "hours": 10.32,
-          "survival": 0.0372
+          "survival": 0.0379
         },
         {
           "hours": 10.36,
-          "survival": 0.0371
+          "survival": 0.0379
         },
         {
           "hours": 10.41,
-          "survival": 0.0371
+          "survival": 0.0378
         },
         {
           "hours": 10.49,
-          "survival": 0.0369
+          "survival": 0.0377
         },
         {
           "hours": 10.62,
-          "survival": 0.0369
+          "survival": 0.0376
         },
         {
           "hours": 10.81,
-          "survival": 0.0368
+          "survival": 0.0375
         },
         {
           "hours": 11,
-          "survival": 0.0365
+          "survival": 0.0372
         },
         {
           "hours": 11.15,
-          "survival": 0.0364
+          "survival": 0.0371
         },
         {
           "hours": 11.26,
-          "survival": 0.0345
-        },
-        {
-          "hours": 11.55,
-          "survival": 0.0344
+          "survival": 0.0351
         },
         {
           "hours": 11.62,
-          "survival": 0.0342
+          "survival": 0.0349
         },
         {
           "hours": 11.71,
-          "survival": 0.0341
+          "survival": 0.0348
         },
         {
           "hours": 11.75,
-          "survival": 0.0339
+          "survival": 0.0346
         },
         {
           "hours": 12.21,
-          "survival": 0.0339
+          "survival": 0.0346
         },
         {
           "hours": 12.25,
-          "survival": 0.0338
+          "survival": 0.0345
         },
         {
           "hours": 12.59,
-          "survival": 0.0336
+          "survival": 0.0343
         },
         {
           "hours": 12.75,
-          "survival": 0.0334
+          "survival": 0.0341
         },
         {
           "hours": 12.76,
-          "survival": 0.0333
+          "survival": 0.034
         },
         {
           "hours": 12.77,
-          "survival": 0.033
+          "survival": 0.0337
         },
         {
           "hours": 12.78,
-          "survival": 0.0328
+          "survival": 0.0335
         },
         {
           "hours": 12.79,
-          "survival": 0.0326
+          "survival": 0.0333
         },
         {
           "hours": 13.21,
-          "survival": 0.0323
+          "survival": 0.033
         },
         {
           "hours": 13.23,
-          "survival": 0.0321
+          "survival": 0.0328
         },
         {
           "hours": 13.83,
-          "survival": 0.032
+          "survival": 0.0326
         },
         {
           "hours": 13.91,
-          "survival": 0.0315
+          "survival": 0.0322
         },
         {
           "hours": 14.1,
-          "survival": 0.0315
+          "survival": 0.0321
         },
         {
           "hours": 14.17,
-          "survival": 0.0314
+          "survival": 0.032
         },
         {
           "hours": 14.49,
-          "survival": 0.0312
+          "survival": 0.0319
         },
         {
           "hours": 14.51,
-          "survival": 0.0312
+          "survival": 0.0319
         },
         {
           "hours": 14.71,
-          "survival": 0.0311
-        },
-        {
-          "hours": 15.47,
-          "survival": 0.031
+          "survival": 0.0317
         },
         {
           "hours": 15.93,
-          "survival": 0.0307
+          "survival": 0.0315
         },
         {
           "hours": 16.02,
-          "survival": 0.0307
+          "survival": 0.0314
         },
         {
           "hours": 16.24,
-          "survival": 0.0302
+          "survival": 0.0309
         },
         {
           "hours": 16.41,
-          "survival": 0.0301
+          "survival": 0.0308
         },
         {
           "hours": 16.51,
-          "survival": 0.0297
+          "survival": 0.0304
         },
         {
           "hours": 16.63,
-          "survival": 0.0294
+          "survival": 0.0301
         },
         {
           "hours": 16.83,
-          "survival": 0.0291
+          "survival": 0.0297
         },
         {
           "hours": 16.94,
-          "survival": 0.0287
+          "survival": 0.0293
         },
         {
           "hours": 17.12,
-          "survival": 0.0285
+          "survival": 0.0292
         },
         {
           "hours": 17.31,
-          "survival": 0.0277
+          "survival": 0.0283
         },
         {
           "hours": 17.55,
-          "survival": 0.0275
+          "survival": 0.0281
         },
         {
           "hours": 18.23,
-          "survival": 0.0274
+          "survival": 0.028
         },
         {
           "hours": 18.53,
-          "survival": 0.0273
+          "survival": 0.0279
         },
         {
           "hours": 18.83,
-          "survival": 0.0272
+          "survival": 0.0278
         },
         {
           "hours": 19.05,
-          "survival": 0.0269
+          "survival": 0.0275
         },
         {
           "hours": 19.16,
-          "survival": 0.0266
+          "survival": 0.0272
         },
         {
           "hours": 19.28,
-          "survival": 0.0264
+          "survival": 0.027
         },
         {
           "hours": 19.31,
-          "survival": 0.0242
+          "survival": 0.0247
         },
         {
           "hours": 19.39,
-          "survival": 0.0239
+          "survival": 0.0244
         },
         {
           "hours": 19.86,
-          "survival": 0.0235
+          "survival": 0.024
         },
         {
           "hours": 19.91,
-          "survival": 0.0234
+          "survival": 0.0238
         },
         {
           "hours": 20.02,
-          "survival": 0.0231
+          "survival": 0.0235
         },
         {
           "hours": 20.56,
-          "survival": 0.0231
+          "survival": 0.0235
         },
         {
           "hours": 20.88,
-          "survival": 0.023
+          "survival": 0.0234
         },
         {
           "hours": 20.92,
-          "survival": 0.0228
+          "survival": 0.0232
         },
         {
           "hours": 20.95,
-          "survival": 0.0227
+          "survival": 0.0231
         },
         {
           "hours": 21.15,
-          "survival": 0.0226
-        },
-        {
-          "hours": 21.33,
-          "survival": 0.0225
+          "survival": 0.023
         },
         {
           "hours": 21.41,
-          "survival": 0.0223
+          "survival": 0.0228
         },
         {
           "hours": 21.5,
-          "survival": 0.0222
+          "survival": 0.0227
         },
         {
           "hours": 21.85,
-          "survival": 0.0219
+          "survival": 0.0224
         },
         {
           "hours": 22.07,
-          "survival": 0.0217
+          "survival": 0.0222
         },
         {
           "hours": 22.52,
-          "survival": 0.0216
+          "survival": 0.0221
         },
         {
           "hours": 22.56,
-          "survival": 0.0214
+          "survival": 0.0219
         },
         {
           "hours": 23.12,
-          "survival": 0.0211
+          "survival": 0.0215
         },
         {
           "hours": 23.16,
-          "survival": 0.0209
+          "survival": 0.0214
         },
         {
           "hours": 23.4,
-          "survival": 0.0208
+          "survival": 0.0212
         },
         {
           "hours": 23.88,
-          "survival": 0.0207
+          "survival": 0.0212
         },
         {
           "hours": 24.24,
-          "survival": 0.0205
+          "survival": 0.021
         },
         {
           "hours": 24.29,
-          "survival": 0.0201
+          "survival": 0.0205
         },
         {
           "hours": 24.56,
-          "survival": 0.0197
+          "survival": 0.0201
         },
         {
           "hours": 24.61,
-          "survival": 0.0196
+          "survival": 0.02
         },
         {
           "hours": 24.83,
-          "survival": 0.0195
+          "survival": 0.0199
         },
         {
           "hours": 25.06,
-          "survival": 0.0193
+          "survival": 0.0196
         },
         {
           "hours": 25.19,
-          "survival": 0.019
+          "survival": 0.0193
         },
         {
           "hours": 25.47,
-          "survival": 0.0188
+          "survival": 0.0192
         },
         {
           "hours": 25.52,
-          "survival": 0.0186
+          "survival": 0.019
         },
         {
           "hours": 25.96,
-          "survival": 0.0185
+          "survival": 0.0189
         },
         {
           "hours": 26.01,
-          "survival": 0.0182
+          "survival": 0.0186
         },
         {
           "hours": 26.06,
-          "survival": 0.018
+          "survival": 0.0183
         },
         {
           "hours": 26.65,
-          "survival": 0.0179
+          "survival": 0.0182
         },
         {
           "hours": 26.71,
-          "survival": 0.0178
+          "survival": 0.0182
         },
         {
           "hours": 27.33,
-          "survival": 0.0156
+          "survival": 0.0158
         },
         {
           "hours": 27.49,
-          "survival": 0.0156
+          "survival": 0.0158
         },
         {
           "hours": 27.78,
-          "survival": 0.0154
+          "survival": 0.0156
         },
         {
           "hours": 27.91,
-          "survival": 0.0154
+          "survival": 0.0156
         },
         {
           "hours": 29.05,
-          "survival": 0.0152
+          "survival": 0.0154
         },
         {
           "hours": 30.05,
-          "survival": 0.015
+          "survival": 0.0152
         },
         {
           "hours": 30.94,
-          "survival": 0.0149
-        },
-        {
-          "hours": 31.75,
-          "survival": 0.0148
+          "survival": 0.0151
         },
         {
           "hours": 31.95,
-          "survival": 0.0146
+          "survival": 0.0149
         },
         {
           "hours": 31.97,
-          "survival": 0.0145
+          "survival": 0.0149
         },
         {
           "hours": 32.06,
-          "survival": 0.0144
+          "survival": 0.0147
         },
         {
           "hours": 32.76,
-          "survival": 0.0144
+          "survival": 0.0147
         },
         {
           "hours": 33.39,
-          "survival": 0.014
+          "survival": 0.0143
         },
         {
           "hours": 33.49,
-          "survival": 0.0139
+          "survival": 0.0142
         },
         {
           "hours": 33.76,
-          "survival": 0.0138
+          "survival": 0.014
         },
         {
           "hours": 34.33,
-          "survival": 0.0135
+          "survival": 0.0138
         },
         {
           "hours": 34.69,
-          "survival": 0.0132
+          "survival": 0.0135
         },
         {
           "hours": 35.7,
-          "survival": 0.0131
+          "survival": 0.0133
         },
         {
           "hours": 37.16,
-          "survival": 0.0129
+          "survival": 0.0132
         },
         {
           "hours": 37.59,
-          "survival": 0.0128
+          "survival": 0.0131
         },
         {
           "hours": 37.76,
-          "survival": 0.0128
+          "survival": 0.013
         },
         {
           "hours": 39,
-          "survival": 0.0118
+          "survival": 0.012
         },
         {
           "hours": 39.13,
-          "survival": 0.0118
+          "survival": 0.012
         },
         {
           "hours": 39.49,
-          "survival": 0.0116
+          "survival": 0.0118
         },
         {
           "hours": 39.58,
-          "survival": 0.0116
+          "survival": 0.0118
         },
         {
           "hours": 41.13,
-          "survival": 0.0115
+          "survival": 0.0117
         },
         {
           "hours": 43.26,
-          "survival": 0.0114
+          "survival": 0.0116
         },
         {
           "hours": 44.07,
-          "survival": 0.0114
+          "survival": 0.0116
         },
         {
           "hours": 46.14,
-          "survival": 0.0112
+          "survival": 0.0114
         },
         {
           "hours": 46.69,
-          "survival": 0.0109
+          "survival": 0.011
         },
         {
           "hours": 47.61,
-          "survival": 0.0106
+          "survival": 0.0108
         },
         {
           "hours": 47.84,
-          "survival": 0.0105
-        },
-        {
-          "hours": 48.71,
-          "survival": 0.0103
+          "survival": 0.0106
         },
         {
           "hours": 49.05,
-          "survival": 0.0101
-        },
-        {
-          "hours": 49.62,
-          "survival": 0.01
+          "survival": 0.0104
         },
         {
           "hours": 49.69,
-          "survival": 0.01
+          "survival": 0.0103
         },
         {
           "hours": 49.88,
-          "survival": 0.0098
+          "survival": 0.0101
         },
         {
           "hours": 51.11,
-          "survival": 0.0093
+          "survival": 0.0096
         },
         {
           "hours": 53.08,
-          "survival": 0.0091
+          "survival": 0.0095
         },
         {
           "hours": 53.31,
-          "survival": 0.009
+          "survival": 0.0094
         },
         {
           "hours": 53.46,
-          "survival": 0.0089
+          "survival": 0.0093
         },
         {
           "hours": 55.26,
-          "survival": 0.0085
+          "survival": 0.0089
         },
         {
           "hours": 55.78,
-          "survival": 0.0082
+          "survival": 0.0085
         },
         {
           "hours": 56.22,
-          "survival": 0.0082
+          "survival": 0.0085
         },
         {
           "hours": 56.28,
-          "survival": 0.0081
+          "survival": 0.0084
         },
         {
           "hours": 59.75,
-          "survival": 0.008
+          "survival": 0.0083
         },
         {
           "hours": 60.21,
-          "survival": 0.0079
+          "survival": 0.0082
         },
         {
           "hours": 62.69,
-          "survival": 0.0078
+          "survival": 0.008
         },
         {
           "hours": 63.56,
-          "survival": 0.0077
+          "survival": 0.008
         },
         {
           "hours": 65.15,
-          "survival": 0.0077
+          "survival": 0.0079
         },
         {
           "hours": 67.06,
-          "survival": 0.0076
+          "survival": 0.0079
         },
         {
           "hours": 74.2,
-          "survival": 0.0073
+          "survival": 0.0076
         },
         {
           "hours": 77.16,
-          "survival": 0.0072
+          "survival": 0.0074
         },
         {
           "hours": 78.31,
-          "survival": 0.0071
+          "survival": 0.0073
         },
         {
           "hours": 81.38,
-          "survival": 0.0071
+          "survival": 0.0073
         },
         {
           "hours": 82.31,
-          "survival": 0.0068
+          "survival": 0.007
         },
         {
           "hours": 88.37,
-          "survival": 0.0068
+          "survival": 0.007
         },
         {
           "hours": 93.18,
-          "survival": 0.0067
+          "survival": 0.0068
         },
         {
           "hours": 93.6,
-          "survival": 0.0062
+          "survival": 0.0063
         },
         {
           "hours": 96.87,
-          "survival": 0.0061
+          "survival": 0.0063
         },
         {
           "hours": 99.35,
-          "survival": 0.0059
+          "survival": 0.006
         },
         {
           "hours": 102.75,
-          "survival": 0.0058
-        },
-        {
-          "hours": 108.02,
-          "survival": 0.0056
+          "survival": 0.0059
         },
         {
           "hours": 119.54,
-          "survival": 0.0055
+          "survival": 0.0058
         },
         {
           "hours": 120.53,
-          "survival": 0.0054
+          "survival": 0.0057
         },
         {
           "hours": 128.47,
-          "survival": 0.0051
+          "survival": 0.0053
         },
         {
           "hours": 129.76,
-          "survival": 0.005
-        },
-        {
-          "hours": 131.71,
-          "survival": 0.0049
+          "survival": 0.0053
         },
         {
           "hours": 133.05,
-          "survival": 0.0047
-        },
-        {
-          "hours": 147.07,
-          "survival": 0.0046
+          "survival": 0.0051
         },
         {
           "hours": 149.65,
-          "survival": 0.0043
+          "survival": 0.0048
         },
         {
           "hours": 155.07,
-          "survival": 0.0041
+          "survival": 0.0045
         },
         {
           "hours": 165.31,
-          "survival": 0.004
+          "survival": 0.0044
         },
         {
           "hours": 171.57,
-          "survival": 0.0039
+          "survival": 0.0043
         },
         {
           "hours": 185.96,
-          "survival": 0.0038
+          "survival": 0.0043
         },
         {
           "hours": 203.58,
-          "survival": 0.0037
+          "survival": 0.0041
         },
         {
           "hours": 211.9,
-          "survival": 0.0037
+          "survival": 0.004
         },
         {
           "hours": 212.12,
-          "survival": 0.0033
+          "survival": 0.0037
         },
         {
           "hours": 212.88,
-          "survival": 0.0031
+          "survival": 0.0035
         },
         {
           "hours": 215.62,
-          "survival": 0.0028
+          "survival": 0.0032
         },
         {
           "hours": 229.35,
-          "survival": 0.0019
+          "survival": 0.0021
         },
         {
           "hours": 286.03,
-          "survival": 0.0016
+          "survival": 0.0017
         },
         {
           "hours": 294.43,
-          "survival": 0.0014
+          "survival": 0.0015
+        },
+        {
+          "hours": 308.31,
+          "survival": 0.0013
         },
         {
           "hours": 333.99,
-          "survival": 0.0013
+          "survival": 0.0012
         },
         {
           "hours": 340.43,
@@ -4063,7 +4003,7 @@
         },
         {
           "hours": 366.81,
-          "survival": 0.0009
+          "survival": 0.0008
         },
         {
           "hours": 612.19,
@@ -4074,7 +4014,6 @@
     {
       "launchpad": "meteora-dbc",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -4103,19 +4042,20 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
       "sampled": 5760,
-      "population": 61316,
-      "dead": 5743,
-      "medianHours": 0.26,
+      "population": 61138,
+      "dead": 5658,
+      "medianHours": 0.28,
       "at": {
-        "h1": 0.14170617803143018,
-        "h6": 0.011146687598200308,
-        "h24": 0.005980292920087079,
-        "h72": 0.0032678036560475333
+        "h1": 0.14375200495982599,
+        "h6": 0.011536457345966698,
+        "h24": 0.006337389756465574,
+        "h72": 0.003324856236941552
       },
-      "neverActive": 0.4354552645312806,
+      "neverActive": 0.42892104746638754,
       "curve": [
         {
           "hours": 0,
@@ -4123,523 +4063,523 @@
         },
         {
           "hours": 0,
-          "survival": 0.5645
+          "survival": 0.5711
         },
         {
           "hours": 0.01,
-          "survival": 0.5637
+          "survival": 0.5702
         },
         {
           "hours": 0.02,
-          "survival": 0.5618
+          "survival": 0.5687
         },
         {
           "hours": 0.03,
-          "survival": 0.5601
+          "survival": 0.5672
         },
         {
           "hours": 0.04,
-          "survival": 0.5579
+          "survival": 0.5649
         },
         {
           "hours": 0.05,
-          "survival": 0.5563
+          "survival": 0.5633
         },
         {
           "hours": 0.06,
-          "survival": 0.5545
+          "survival": 0.5614
         },
         {
           "hours": 0.07,
-          "survival": 0.5514
+          "survival": 0.5593
         },
         {
           "hours": 0.08,
-          "survival": 0.5505
+          "survival": 0.5583
         },
         {
           "hours": 0.09,
-          "survival": 0.5481
+          "survival": 0.5558
         },
         {
           "hours": 0.1,
-          "survival": 0.5462
+          "survival": 0.5539
         },
         {
           "hours": 0.11,
-          "survival": 0.5443
+          "survival": 0.552
         },
         {
           "hours": 0.12,
-          "survival": 0.5423
+          "survival": 0.5499
         },
         {
           "hours": 0.13,
-          "survival": 0.5399
+          "survival": 0.5474
         },
         {
           "hours": 0.14,
-          "survival": 0.5364
+          "survival": 0.5441
         },
         {
           "hours": 0.15,
-          "survival": 0.5337
+          "survival": 0.5413
         },
         {
           "hours": 0.16,
-          "survival": 0.5298
+          "survival": 0.5378
         },
         {
           "hours": 0.17,
-          "survival": 0.5265
+          "survival": 0.5346
         },
         {
           "hours": 0.18,
-          "survival": 0.5244
+          "survival": 0.5328
         },
         {
           "hours": 0.19,
-          "survival": 0.522
+          "survival": 0.5306
         },
         {
           "hours": 0.2,
-          "survival": 0.5191
+          "survival": 0.5276
         },
         {
           "hours": 0.21,
-          "survival": 0.5159
+          "survival": 0.5242
         },
         {
           "hours": 0.22,
-          "survival": 0.5112
+          "survival": 0.5194
         },
         {
           "hours": 0.23,
-          "survival": 0.5088
+          "survival": 0.5172
         },
         {
           "hours": 0.24,
-          "survival": 0.506
+          "survival": 0.5146
         },
         {
           "hours": 0.25,
-          "survival": 0.5013
+          "survival": 0.5098
         },
         {
           "hours": 0.26,
-          "survival": 0.4966
+          "survival": 0.505
         },
         {
           "hours": 0.27,
-          "survival": 0.493
+          "survival": 0.5013
         },
         {
           "hours": 0.28,
-          "survival": 0.4887
+          "survival": 0.4972
         },
         {
           "hours": 0.29,
-          "survival": 0.4823
+          "survival": 0.4915
         },
         {
           "hours": 0.3,
-          "survival": 0.4763
+          "survival": 0.4853
         },
         {
           "hours": 0.31,
-          "survival": 0.4713
+          "survival": 0.4805
         },
         {
           "hours": 0.32,
-          "survival": 0.4681
+          "survival": 0.4767
         },
         {
           "hours": 0.33,
-          "survival": 0.4638
+          "survival": 0.4725
         },
         {
           "hours": 0.34,
-          "survival": 0.4615
+          "survival": 0.4704
         },
         {
           "hours": 0.35,
-          "survival": 0.4562
+          "survival": 0.465
         },
         {
           "hours": 0.36,
-          "survival": 0.4524
+          "survival": 0.4615
         },
         {
           "hours": 0.37,
-          "survival": 0.4467
+          "survival": 0.4556
         },
         {
           "hours": 0.38,
-          "survival": 0.4409
+          "survival": 0.45
         },
         {
           "hours": 0.39,
-          "survival": 0.4342
+          "survival": 0.4432
         },
         {
           "hours": 0.4,
-          "survival": 0.4289
+          "survival": 0.4378
         },
         {
           "hours": 0.41,
-          "survival": 0.423
+          "survival": 0.4321
         },
         {
           "hours": 0.42,
-          "survival": 0.4159
+          "survival": 0.425
         },
         {
           "hours": 0.43,
-          "survival": 0.4115
+          "survival": 0.4206
         },
         {
           "hours": 0.44,
-          "survival": 0.4051
+          "survival": 0.4142
         },
         {
           "hours": 0.45,
-          "survival": 0.3998
+          "survival": 0.4091
         },
         {
           "hours": 0.46,
-          "survival": 0.3947
+          "survival": 0.4039
         },
         {
           "hours": 0.47,
-          "survival": 0.3884
+          "survival": 0.3976
         },
         {
           "hours": 0.48,
-          "survival": 0.383
+          "survival": 0.3918
         },
         {
           "hours": 0.49,
-          "survival": 0.3775
+          "survival": 0.3863
         },
         {
           "hours": 0.5,
-          "survival": 0.3717
+          "survival": 0.3807
         },
         {
           "hours": 0.51,
-          "survival": 0.3661
+          "survival": 0.3751
         },
         {
           "hours": 0.52,
-          "survival": 0.3594
+          "survival": 0.3684
         },
         {
           "hours": 0.53,
-          "survival": 0.3551
+          "survival": 0.3643
         },
         {
           "hours": 0.54,
-          "survival": 0.3497
+          "survival": 0.3587
         },
         {
           "hours": 0.55,
-          "survival": 0.3453
+          "survival": 0.3543
         },
         {
           "hours": 0.56,
-          "survival": 0.339
+          "survival": 0.3479
         },
         {
           "hours": 0.57,
-          "survival": 0.3343
+          "survival": 0.3431
         },
         {
           "hours": 0.58,
-          "survival": 0.3297
+          "survival": 0.3384
         },
         {
           "hours": 0.59,
-          "survival": 0.3246
+          "survival": 0.3335
         },
         {
           "hours": 0.6,
-          "survival": 0.3204
+          "survival": 0.3292
         },
         {
           "hours": 0.61,
-          "survival": 0.3145
+          "survival": 0.323
         },
         {
           "hours": 0.62,
-          "survival": 0.3095
+          "survival": 0.3181
         },
         {
           "hours": 0.63,
-          "survival": 0.3055
+          "survival": 0.3141
         },
         {
           "hours": 0.64,
-          "survival": 0.3018
+          "survival": 0.3102
         },
         {
           "hours": 0.65,
-          "survival": 0.2982
+          "survival": 0.3066
         },
         {
           "hours": 0.66,
-          "survival": 0.2951
+          "survival": 0.3035
         },
         {
           "hours": 0.67,
-          "survival": 0.2927
+          "survival": 0.3006
         },
         {
           "hours": 0.68,
-          "survival": 0.2865
+          "survival": 0.2942
         },
         {
           "hours": 0.69,
-          "survival": 0.2823
+          "survival": 0.2898
         },
         {
           "hours": 0.7,
-          "survival": 0.2787
+          "survival": 0.2861
         },
         {
           "hours": 0.71,
-          "survival": 0.2755
+          "survival": 0.2827
         },
         {
           "hours": 0.72,
-          "survival": 0.271
+          "survival": 0.2781
         },
         {
           "hours": 0.73,
-          "survival": 0.2679
+          "survival": 0.2748
         },
         {
           "hours": 0.74,
-          "survival": 0.2633
+          "survival": 0.2701
         },
         {
           "hours": 0.75,
-          "survival": 0.2568
+          "survival": 0.2632
         },
         {
           "hours": 0.76,
-          "survival": 0.2503
+          "survival": 0.2564
         },
         {
           "hours": 0.77,
-          "survival": 0.2459
+          "survival": 0.2518
         },
         {
           "hours": 0.78,
-          "survival": 0.2414
+          "survival": 0.2471
         },
         {
           "hours": 0.79,
-          "survival": 0.2374
+          "survival": 0.2429
         },
         {
           "hours": 0.8,
-          "survival": 0.2328
+          "survival": 0.2379
         },
         {
           "hours": 0.81,
-          "survival": 0.2286
+          "survival": 0.2334
         },
         {
           "hours": 0.82,
-          "survival": 0.2234
+          "survival": 0.228
         },
         {
           "hours": 0.83,
-          "survival": 0.2179
+          "survival": 0.2223
         },
         {
           "hours": 0.84,
-          "survival": 0.2138
+          "survival": 0.2178
         },
         {
           "hours": 0.85,
-          "survival": 0.2101
+          "survival": 0.214
         },
         {
           "hours": 0.86,
-          "survival": 0.2049
+          "survival": 0.2088
         },
         {
           "hours": 0.87,
-          "survival": 0.1991
+          "survival": 0.2026
         },
         {
           "hours": 0.88,
-          "survival": 0.1955
+          "survival": 0.1991
         },
         {
           "hours": 0.89,
-          "survival": 0.1921
+          "survival": 0.1955
         },
         {
           "hours": 0.9,
-          "survival": 0.1879
+          "survival": 0.191
         },
         {
           "hours": 0.91,
-          "survival": 0.1832
+          "survival": 0.1861
         },
         {
           "hours": 0.92,
-          "survival": 0.1799
+          "survival": 0.1826
         },
         {
           "hours": 0.93,
-          "survival": 0.1766
+          "survival": 0.1791
         },
         {
           "hours": 0.94,
-          "survival": 0.1725
+          "survival": 0.1748
         },
         {
           "hours": 0.95,
-          "survival": 0.1679
+          "survival": 0.1697
         },
         {
           "hours": 0.96,
-          "survival": 0.1628
+          "survival": 0.1644
         },
         {
           "hours": 0.97,
-          "survival": 0.1559
+          "survival": 0.1576
         },
         {
           "hours": 0.98,
-          "survival": 0.1516
+          "survival": 0.1537
         },
         {
           "hours": 0.99,
-          "survival": 0.1466
+          "survival": 0.1487
         },
         {
           "hours": 1,
-          "survival": 0.1417
+          "survival": 0.1438
         },
         {
           "hours": 1.01,
-          "survival": 0.1351
+          "survival": 0.1375
         },
         {
           "hours": 1.02,
-          "survival": 0.1313
+          "survival": 0.1335
         },
         {
           "hours": 1.03,
-          "survival": 0.1276
+          "survival": 0.1296
         },
         {
           "hours": 1.04,
-          "survival": 0.1231
+          "survival": 0.1249
         },
         {
           "hours": 1.05,
-          "survival": 0.1186
+          "survival": 0.1203
         },
         {
           "hours": 1.06,
-          "survival": 0.1163
+          "survival": 0.1178
         },
         {
           "hours": 1.07,
-          "survival": 0.114
+          "survival": 0.1154
         },
         {
           "hours": 1.08,
-          "survival": 0.1098
+          "survival": 0.1111
         },
         {
           "hours": 1.09,
-          "survival": 0.1057
+          "survival": 0.1069
         },
         {
           "hours": 1.1,
-          "survival": 0.1027
+          "survival": 0.1039
         },
         {
           "hours": 1.11,
-          "survival": 0.0998
+          "survival": 0.101
         },
         {
           "hours": 1.12,
-          "survival": 0.0966
+          "survival": 0.0978
         },
         {
           "hours": 1.13,
-          "survival": 0.0933
+          "survival": 0.0943
         },
         {
           "hours": 1.14,
-          "survival": 0.0871
+          "survival": 0.088
         },
         {
           "hours": 1.15,
-          "survival": 0.0835
+          "survival": 0.084
         },
         {
           "hours": 1.16,
-          "survival": 0.0815
+          "survival": 0.0818
         },
         {
           "hours": 1.17,
-          "survival": 0.0776
+          "survival": 0.0777
         },
         {
           "hours": 1.18,
-          "survival": 0.0754
+          "survival": 0.0756
         },
         {
           "hours": 1.19,
-          "survival": 0.0721
+          "survival": 0.0723
         },
         {
           "hours": 1.2,
-          "survival": 0.0687
+          "survival": 0.0693
         },
         {
           "hours": 1.21,
-          "survival": 0.066
+          "survival": 0.0666
         },
         {
           "hours": 1.22,
-          "survival": 0.0633
+          "survival": 0.0637
         },
         {
           "hours": 1.23,
-          "survival": 0.0614
+          "survival": 0.062
         },
         {
           "hours": 1.24,
-          "survival": 0.0601
+          "survival": 0.0606
         },
         {
           "hours": 1.25,
-          "survival": 0.0575
+          "survival": 0.0579
         },
         {
           "hours": 1.26,
-          "survival": 0.055
+          "survival": 0.0553
         },
         {
           "hours": 1.27,
-          "survival": 0.0522
+          "survival": 0.0524
         },
         {
           "hours": 1.28,
-          "survival": 0.0509
+          "survival": 0.0513
         },
         {
           "hours": 1.29,
-          "survival": 0.0491
+          "survival": 0.0494
         },
         {
           "hours": 1.3,
@@ -4647,487 +4587,479 @@
         },
         {
           "hours": 1.31,
-          "survival": 0.0458
+          "survival": 0.0461
         },
         {
           "hours": 1.32,
-          "survival": 0.0443
+          "survival": 0.0446
         },
         {
           "hours": 1.33,
-          "survival": 0.0415
+          "survival": 0.0418
         },
         {
           "hours": 1.34,
-          "survival": 0.0406
+          "survival": 0.0409
         },
         {
           "hours": 1.35,
-          "survival": 0.0388
+          "survival": 0.0391
         },
         {
           "hours": 1.36,
-          "survival": 0.037
+          "survival": 0.0374
         },
         {
           "hours": 1.37,
-          "survival": 0.0359
+          "survival": 0.0362
         },
         {
           "hours": 1.38,
-          "survival": 0.0351
+          "survival": 0.0354
         },
         {
           "hours": 1.39,
-          "survival": 0.0338
+          "survival": 0.0342
         },
         {
           "hours": 1.4,
-          "survival": 0.0329
+          "survival": 0.0332
         },
         {
           "hours": 1.41,
-          "survival": 0.0321
+          "survival": 0.0325
         },
         {
           "hours": 1.42,
-          "survival": 0.0317
+          "survival": 0.032
         },
         {
           "hours": 1.43,
-          "survival": 0.0308
+          "survival": 0.0311
         },
         {
           "hours": 1.44,
-          "survival": 0.0298
+          "survival": 0.0303
         },
         {
           "hours": 1.45,
-          "survival": 0.029
+          "survival": 0.0295
         },
         {
           "hours": 1.46,
-          "survival": 0.0285
+          "survival": 0.0289
         },
         {
           "hours": 1.47,
-          "survival": 0.0276
+          "survival": 0.028
         },
         {
           "hours": 1.48,
-          "survival": 0.0271
+          "survival": 0.0276
         },
         {
           "hours": 1.49,
-          "survival": 0.0267
+          "survival": 0.0271
         },
         {
           "hours": 1.5,
-          "survival": 0.0256
+          "survival": 0.0259
         },
         {
           "hours": 1.51,
-          "survival": 0.0251
+          "survival": 0.0255
         },
         {
           "hours": 1.52,
-          "survival": 0.024
+          "survival": 0.0243
         },
         {
           "hours": 1.53,
-          "survival": 0.0237
+          "survival": 0.0239
         },
         {
           "hours": 1.54,
-          "survival": 0.0234
+          "survival": 0.0238
         },
         {
           "hours": 1.55,
-          "survival": 0.0229
+          "survival": 0.0233
         },
         {
           "hours": 1.56,
-          "survival": 0.0225
+          "survival": 0.0229
         },
         {
           "hours": 1.57,
-          "survival": 0.0224
+          "survival": 0.0228
         },
         {
           "hours": 1.6,
-          "survival": 0.0222
+          "survival": 0.0226
         },
         {
           "hours": 1.62,
-          "survival": 0.022
+          "survival": 0.0224
         },
         {
           "hours": 1.63,
-          "survival": 0.0219
+          "survival": 0.0223
         },
         {
           "hours": 1.64,
-          "survival": 0.0218
+          "survival": 0.0221
         },
         {
           "hours": 1.65,
-          "survival": 0.0216
+          "survival": 0.022
         },
         {
           "hours": 1.69,
-          "survival": 0.0213
+          "survival": 0.0216
         },
         {
           "hours": 1.7,
-          "survival": 0.0212
+          "survival": 0.0215
         },
         {
           "hours": 1.72,
-          "survival": 0.0209
+          "survival": 0.0213
         },
         {
           "hours": 1.73,
-          "survival": 0.0205
+          "survival": 0.0209
         },
         {
           "hours": 1.75,
-          "survival": 0.02
+          "survival": 0.0205
         },
         {
           "hours": 1.77,
-          "survival": 0.0196
+          "survival": 0.02
         },
         {
           "hours": 1.8,
-          "survival": 0.0195
+          "survival": 0.0199
         },
         {
           "hours": 1.84,
-          "survival": 0.0193
+          "survival": 0.0197
         },
         {
           "hours": 1.89,
-          "survival": 0.0191
+          "survival": 0.0195
         },
         {
           "hours": 1.91,
-          "survival": 0.0189
+          "survival": 0.0193
         },
         {
           "hours": 1.93,
-          "survival": 0.0188
+          "survival": 0.0191
         },
         {
           "hours": 1.95,
-          "survival": 0.0187
+          "survival": 0.019
         },
         {
           "hours": 1.97,
-          "survival": 0.0184
+          "survival": 0.0188
         },
         {
           "hours": 2,
-          "survival": 0.0182
+          "survival": 0.0185
         },
         {
           "hours": 2.01,
-          "survival": 0.0178
+          "survival": 0.0181
         },
         {
           "hours": 2.04,
-          "survival": 0.0177
+          "survival": 0.018
         },
         {
           "hours": 2.05,
-          "survival": 0.0174
+          "survival": 0.0177
         },
         {
           "hours": 2.06,
-          "survival": 0.0172
-        },
-        {
-          "hours": 2.11,
-          "survival": 0.017
+          "survival": 0.0175
         },
         {
           "hours": 2.15,
-          "survival": 0.0167
+          "survival": 0.0171
         },
         {
           "hours": 2.16,
-          "survival": 0.0165
-        },
-        {
-          "hours": 2.21,
-          "survival": 0.0162
+          "survival": 0.0169
         },
         {
           "hours": 2.28,
-          "survival": 0.0157
+          "survival": 0.0164
         },
         {
           "hours": 2.3,
-          "survival": 0.0156
+          "survival": 0.0163
         },
         {
           "hours": 2.34,
-          "survival": 0.0154
+          "survival": 0.016
         },
         {
           "hours": 2.41,
-          "survival": 0.0152
+          "survival": 0.0159
         },
         {
           "hours": 2.46,
-          "survival": 0.0151
+          "survival": 0.0157
         },
         {
           "hours": 2.54,
-          "survival": 0.0149
+          "survival": 0.0156
         },
         {
           "hours": 2.55,
-          "survival": 0.0147
+          "survival": 0.0153
         },
         {
           "hours": 2.57,
-          "survival": 0.0145
+          "survival": 0.0151
         },
         {
           "hours": 2.78,
-          "survival": 0.0144
+          "survival": 0.015
         },
         {
           "hours": 2.82,
-          "survival": 0.0142
+          "survival": 0.0148
         },
         {
           "hours": 2.97,
-          "survival": 0.0141
+          "survival": 0.0147
         },
         {
           "hours": 2.98,
-          "survival": 0.0139
+          "survival": 0.0145
         },
         {
           "hours": 3,
-          "survival": 0.0137
+          "survival": 0.0143
         },
         {
           "hours": 3.09,
-          "survival": 0.0136
+          "survival": 0.0141
         },
         {
           "hours": 3.38,
-          "survival": 0.0134
+          "survival": 0.0139
         },
         {
           "hours": 3.54,
-          "survival": 0.0131
+          "survival": 0.0137
         },
         {
           "hours": 3.55,
-          "survival": 0.0129
+          "survival": 0.0134
         },
         {
           "hours": 3.63,
-          "survival": 0.0127
+          "survival": 0.0132
         },
         {
           "hours": 3.87,
-          "survival": 0.0126
+          "survival": 0.0131
         },
         {
           "hours": 4.37,
-          "survival": 0.0125
+          "survival": 0.013
         },
         {
           "hours": 4.38,
-          "survival": 0.0124
+          "survival": 0.0128
         },
         {
           "hours": 4.41,
-          "survival": 0.0122
+          "survival": 0.0127
         },
         {
           "hours": 4.54,
-          "survival": 0.0121
+          "survival": 0.0125
         },
         {
           "hours": 5.39,
-          "survival": 0.0119
+          "survival": 0.0124
         },
         {
           "hours": 5.43,
-          "survival": 0.0117
+          "survival": 0.0121
         },
         {
           "hours": 5.62,
-          "survival": 0.0115
+          "survival": 0.0119
         },
         {
           "hours": 5.7,
-          "survival": 0.0113
+          "survival": 0.0117
         },
         {
           "hours": 5.9,
-          "survival": 0.0111
+          "survival": 0.0115
         },
         {
           "hours": 6.34,
-          "survival": 0.0109
+          "survival": 0.0113
         },
         {
           "hours": 6.44,
-          "survival": 0.0107
+          "survival": 0.0111
         },
         {
           "hours": 6.52,
-          "survival": 0.0105
+          "survival": 0.0108
         },
         {
           "hours": 6.64,
-          "survival": 0.0103
+          "survival": 0.0106
         },
         {
           "hours": 7.03,
-          "survival": 0.0101
+          "survival": 0.0104
         },
         {
           "hours": 7.46,
-          "survival": 0.0099
+          "survival": 0.0102
         },
         {
           "hours": 7.55,
-          "survival": 0.0097
+          "survival": 0.01
         },
         {
           "hours": 7.6,
-          "survival": 0.0095
+          "survival": 0.0098
         },
         {
           "hours": 8.06,
-          "survival": 0.0093
+          "survival": 0.0096
         },
         {
           "hours": 8.66,
-          "survival": 0.0092
+          "survival": 0.0095
         },
         {
           "hours": 10.04,
-          "survival": 0.0091
+          "survival": 0.0093
         },
         {
           "hours": 10.77,
-          "survival": 0.0089
+          "survival": 0.0091
         },
         {
           "hours": 12.7,
-          "survival": 0.0087
+          "survival": 0.0089
         },
         {
           "hours": 13.07,
-          "survival": 0.0086
+          "survival": 0.0088
         },
         {
           "hours": 13.38,
-          "survival": 0.0084
+          "survival": 0.0086
         },
         {
           "hours": 13.96,
-          "survival": 0.0083
+          "survival": 0.0085
         },
         {
           "hours": 14.38,
-          "survival": 0.0081
+          "survival": 0.0083
         },
         {
           "hours": 14.85,
-          "survival": 0.0079
+          "survival": 0.0081
         },
         {
           "hours": 15.96,
-          "survival": 0.0078
+          "survival": 0.008
         },
         {
           "hours": 16.22,
-          "survival": 0.0077
+          "survival": 0.0078
         },
         {
           "hours": 16.85,
-          "survival": 0.0075
+          "survival": 0.0077
         },
         {
           "hours": 18.7,
-          "survival": 0.0072
+          "survival": 0.0074
         },
         {
           "hours": 18.84,
-          "survival": 0.007
+          "survival": 0.0072
         },
         {
           "hours": 20.65,
-          "survival": 0.0068
+          "survival": 0.007
         },
         {
           "hours": 22.45,
-          "survival": 0.0066
-        },
-        {
-          "hours": 23.12,
-          "survival": 0.0063
+          "survival": 0.0067
         },
         {
           "hours": 23.77,
-          "survival": 0.0063
+          "survival": 0.0067
         },
         {
           "hours": 23.99,
-          "survival": 0.006
+          "survival": 0.0063
         },
         {
           "hours": 24.14,
-          "survival": 0.0058
+          "survival": 0.0062
         },
         {
           "hours": 24.21,
-          "survival": 0.0056
+          "survival": 0.006
         },
         {
           "hours": 25.24,
-          "survival": 0.0055
+          "survival": 0.0058
         },
         {
           "hours": 26.04,
-          "survival": 0.0053
+          "survival": 0.0056
         },
         {
           "hours": 27.17,
-          "survival": 0.0051
+          "survival": 0.0054
         },
         {
           "hours": 27.42,
-          "survival": 0.0049
+          "survival": 0.0052
         },
         {
           "hours": 29.07,
-          "survival": 0.0048
+          "survival": 0.0051
+        },
+        {
+          "hours": 31.36,
+          "survival": 0.0049
         },
         {
           "hours": 35.23,
-          "survival": 0.0046
+          "survival": 0.0047
         },
         {
           "hours": 38.44,
-          "survival": 0.0044
+          "survival": 0.0045
         },
         {
           "hours": 40.56,
-          "survival": 0.0043
+          "survival": 0.0044
         },
         {
           "hours": 41.75,
-          "survival": 0.0041
+          "survival": 0.0042
         },
         {
           "hours": 42.16,
@@ -5135,15 +5067,15 @@
         },
         {
           "hours": 52.86,
-          "survival": 0.0039
+          "survival": 0.004
         },
         {
           "hours": 61.2,
-          "survival": 0.0037
+          "survival": 0.0038
         },
         {
           "hours": 63.22,
-          "survival": 0.0035
+          "survival": 0.0036
         },
         {
           "hours": 66.55,
@@ -5159,7 +5091,7 @@
         },
         {
           "hours": 74.62,
-          "survival": 0.0027
+          "survival": 0.0028
         },
         {
           "hours": 79.3,
@@ -5167,7 +5099,7 @@
         },
         {
           "hours": 95.15,
-          "survival": 0.0024
+          "survival": 0.0025
         },
         {
           "hours": 145.48,
@@ -5187,7 +5119,7 @@
         },
         {
           "hours": 398.82,
-          "survival": 0.001
+          "survival": 0.0011
         },
         {
           "hours": 429.82,
@@ -5198,7 +5130,6 @@
     {
       "launchpad": "bags-fm",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -5227,19 +5158,20 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
-      "sampled": 3449,
-      "population": 4340,
-      "dead": 3442,
+      "sampled": 3480,
+      "population": 4356,
+      "dead": 3422,
       "medianHours": 0.53,
       "at": {
-        "h1": 0.16470508770417722,
-        "h6": 0.04103219819642202,
-        "h24": 0.015894967064132147,
-        "h72": 0.004848592259957892
+        "h1": 0.1696227065448171,
+        "h6": 0.04356597252241065,
+        "h24": 0.017109170632244666,
+        "h72": 0.005061935638671306
       },
-      "neverActive": 0.20118087557603687,
+      "neverActive": 0.20136019283746556,
       "curve": [
         {
           "hours": 0,
@@ -5247,143 +5179,143 @@
         },
         {
           "hours": 0,
-          "survival": 0.7988
+          "survival": 0.7986
         },
         {
           "hours": 0.01,
-          "survival": 0.7961
+          "survival": 0.796
         },
         {
           "hours": 0.02,
-          "survival": 0.7928
+          "survival": 0.7924
         },
         {
           "hours": 0.03,
-          "survival": 0.7923
+          "survival": 0.7917
         },
         {
           "hours": 0.04,
-          "survival": 0.7904
+          "survival": 0.79
         },
         {
           "hours": 0.05,
-          "survival": 0.7878
+          "survival": 0.7874
         },
         {
           "hours": 0.06,
-          "survival": 0.7849
+          "survival": 0.7846
         },
         {
           "hours": 0.07,
-          "survival": 0.7829
+          "survival": 0.7825
         },
         {
           "hours": 0.08,
-          "survival": 0.7763
+          "survival": 0.776
         },
         {
           "hours": 0.09,
-          "survival": 0.7737
+          "survival": 0.7734
         },
         {
           "hours": 0.1,
-          "survival": 0.7717
+          "survival": 0.7714
         },
         {
           "hours": 0.11,
-          "survival": 0.768
+          "survival": 0.7676
         },
         {
           "hours": 0.12,
-          "survival": 0.7648
+          "survival": 0.7645
         },
         {
           "hours": 0.13,
-          "survival": 0.7583
+          "survival": 0.758
         },
         {
           "hours": 0.14,
-          "survival": 0.7537
+          "survival": 0.7534
         },
         {
           "hours": 0.15,
-          "survival": 0.7484
+          "survival": 0.7481
         },
         {
           "hours": 0.16,
-          "survival": 0.7435
+          "survival": 0.7432
         },
         {
           "hours": 0.17,
-          "survival": 0.7388
+          "survival": 0.7385
         },
         {
           "hours": 0.18,
-          "survival": 0.7346
+          "survival": 0.7343
         },
         {
           "hours": 0.19,
-          "survival": 0.7305
+          "survival": 0.7302
         },
         {
           "hours": 0.2,
-          "survival": 0.724
+          "survival": 0.7238
         },
         {
           "hours": 0.21,
-          "survival": 0.7168
+          "survival": 0.7163
         },
         {
           "hours": 0.22,
-          "survival": 0.7098
+          "survival": 0.7096
         },
         {
           "hours": 0.23,
-          "survival": 0.7033
+          "survival": 0.7031
         },
         {
           "hours": 0.24,
-          "survival": 0.6965
+          "survival": 0.6962
         },
         {
           "hours": 0.25,
-          "survival": 0.6884
+          "survival": 0.6881
         },
         {
           "hours": 0.26,
-          "survival": 0.6817
+          "survival": 0.6815
         },
         {
           "hours": 0.27,
-          "survival": 0.6739
+          "survival": 0.6735
         },
         {
           "hours": 0.28,
-          "survival": 0.6681
+          "survival": 0.6677
         },
         {
           "hours": 0.29,
-          "survival": 0.6618
+          "survival": 0.6614
         },
         {
           "hours": 0.3,
-          "survival": 0.6544
+          "survival": 0.6539
         },
         {
           "hours": 0.31,
-          "survival": 0.6463
+          "survival": 0.6459
         },
         {
           "hours": 0.32,
-          "survival": 0.6404
+          "survival": 0.6401
         },
         {
           "hours": 0.33,
-          "survival": 0.6321
+          "survival": 0.6318
         },
         {
           "hours": 0.34,
-          "survival": 0.6251
+          "survival": 0.6249
         },
         {
           "hours": 0.35,
@@ -5391,7 +5323,7 @@
         },
         {
           "hours": 0.36,
-          "survival": 0.6093
+          "survival": 0.6094
         },
         {
           "hours": 0.37,
@@ -5403,1190 +5335,1193 @@
         },
         {
           "hours": 0.39,
-          "survival": 0.5895
+          "survival": 0.5896
         },
         {
           "hours": 0.4,
-          "survival": 0.5793
+          "survival": 0.5795
         },
         {
           "hours": 0.41,
-          "survival": 0.5736
+          "survival": 0.5738
         },
         {
           "hours": 0.42,
-          "survival": 0.5658
+          "survival": 0.566
         },
         {
           "hours": 0.43,
-          "survival": 0.5603
+          "survival": 0.5605
         },
         {
           "hours": 0.44,
-          "survival": 0.5553
+          "survival": 0.5555
         },
         {
           "hours": 0.45,
-          "survival": 0.5497
+          "survival": 0.5499
         },
         {
           "hours": 0.46,
-          "survival": 0.5424
+          "survival": 0.5428
         },
         {
           "hours": 0.47,
-          "survival": 0.5358
+          "survival": 0.5361
         },
         {
           "hours": 0.48,
-          "survival": 0.5313
+          "survival": 0.5317
         },
         {
           "hours": 0.49,
-          "survival": 0.5214
+          "survival": 0.5217
         },
         {
           "hours": 0.5,
-          "survival": 0.5146
+          "survival": 0.5149
         },
         {
           "hours": 0.51,
-          "survival": 0.509
+          "survival": 0.5093
         },
         {
           "hours": 0.52,
-          "survival": 0.5008
+          "survival": 0.501
         },
         {
           "hours": 0.53,
-          "survival": 0.4918
+          "survival": 0.492
         },
         {
           "hours": 0.54,
-          "survival": 0.4838
+          "survival": 0.484
         },
         {
           "hours": 0.55,
-          "survival": 0.477
+          "survival": 0.4771
         },
         {
           "hours": 0.56,
-          "survival": 0.4725
+          "survival": 0.4729
         },
         {
           "hours": 0.57,
-          "survival": 0.4644
+          "survival": 0.4647
         },
         {
           "hours": 0.58,
-          "survival": 0.4575
+          "survival": 0.4578
         },
         {
           "hours": 0.59,
-          "survival": 0.45
+          "survival": 0.4503
         },
         {
           "hours": 0.6,
-          "survival": 0.4446
+          "survival": 0.4451
         },
         {
           "hours": 0.61,
-          "survival": 0.4376
+          "survival": 0.4385
         },
         {
           "hours": 0.62,
-          "survival": 0.432
+          "survival": 0.4329
         },
         {
           "hours": 0.63,
-          "survival": 0.4265
+          "survival": 0.4274
         },
         {
           "hours": 0.64,
-          "survival": 0.4176
+          "survival": 0.4185
         },
         {
           "hours": 0.65,
-          "survival": 0.4121
+          "survival": 0.4128
         },
         {
           "hours": 0.66,
-          "survival": 0.4036
+          "survival": 0.4043
         },
         {
           "hours": 0.67,
-          "survival": 0.3974
+          "survival": 0.3981
         },
         {
           "hours": 0.68,
-          "survival": 0.3886
+          "survival": 0.3899
         },
         {
           "hours": 0.69,
-          "survival": 0.3816
+          "survival": 0.3831
         },
         {
           "hours": 0.7,
-          "survival": 0.3746
+          "survival": 0.376
         },
         {
           "hours": 0.71,
-          "survival": 0.3704
+          "survival": 0.3719
         },
         {
           "hours": 0.72,
-          "survival": 0.3624
+          "survival": 0.3636
         },
         {
           "hours": 0.73,
-          "survival": 0.3541
+          "survival": 0.3552
         },
         {
           "hours": 0.74,
-          "survival": 0.3484
+          "survival": 0.3494
         },
         {
           "hours": 0.75,
-          "survival": 0.3437
+          "survival": 0.3451
         },
         {
           "hours": 0.76,
-          "survival": 0.3379
+          "survival": 0.3396
         },
         {
           "hours": 0.77,
-          "survival": 0.3306
+          "survival": 0.3329
         },
         {
           "hours": 0.78,
-          "survival": 0.3238
+          "survival": 0.3269
         },
         {
           "hours": 0.79,
-          "survival": 0.3142
+          "survival": 0.3179
         },
         {
           "hours": 0.8,
-          "survival": 0.3066
+          "survival": 0.3108
         },
         {
           "hours": 0.81,
-          "survival": 0.2991
+          "survival": 0.3033
         },
         {
           "hours": 0.82,
-          "survival": 0.2896
+          "survival": 0.2937
         },
         {
           "hours": 0.83,
-          "survival": 0.2793
+          "survival": 0.2833
         },
         {
           "hours": 0.84,
-          "survival": 0.2741
+          "survival": 0.2781
         },
         {
           "hours": 0.85,
-          "survival": 0.268
+          "survival": 0.2719
         },
         {
           "hours": 0.86,
-          "survival": 0.2588
+          "survival": 0.2625
         },
         {
           "hours": 0.87,
-          "survival": 0.2498
+          "survival": 0.2537
         },
         {
           "hours": 0.88,
-          "survival": 0.2436
+          "survival": 0.2474
         },
         {
           "hours": 0.89,
-          "survival": 0.2351
+          "survival": 0.239
         },
         {
           "hours": 0.9,
-          "survival": 0.2303
+          "survival": 0.2342
         },
         {
           "hours": 0.91,
-          "survival": 0.2249
+          "survival": 0.2291
         },
         {
           "hours": 0.92,
-          "survival": 0.2201
+          "survival": 0.2243
         },
         {
           "hours": 0.93,
-          "survival": 0.2137
+          "survival": 0.2181
         },
         {
           "hours": 0.94,
-          "survival": 0.203
+          "survival": 0.2072
         },
         {
           "hours": 0.95,
-          "survival": 0.1966
+          "survival": 0.2009
         },
         {
           "hours": 0.96,
-          "survival": 0.1915
+          "survival": 0.1958
         },
         {
           "hours": 0.97,
-          "survival": 0.1834
+          "survival": 0.1876
         },
         {
           "hours": 0.98,
-          "survival": 0.1783
+          "survival": 0.1828
         },
         {
           "hours": 0.99,
-          "survival": 0.1699
+          "survival": 0.1742
         },
         {
           "hours": 1,
-          "survival": 0.1647
+          "survival": 0.1696
         },
         {
           "hours": 1.01,
-          "survival": 0.1599
+          "survival": 0.1647
         },
         {
           "hours": 1.02,
-          "survival": 0.1548
+          "survival": 0.1595
         },
         {
           "hours": 1.03,
-          "survival": 0.1504
+          "survival": 0.1551
         },
         {
           "hours": 1.04,
-          "survival": 0.1452
+          "survival": 0.1497
         },
         {
           "hours": 1.05,
-          "survival": 0.1381
+          "survival": 0.1425
         },
         {
           "hours": 1.06,
-          "survival": 0.1322
+          "survival": 0.1365
         },
         {
           "hours": 1.07,
-          "survival": 0.1281
+          "survival": 0.1322
         },
         {
           "hours": 1.08,
-          "survival": 0.1233
+          "survival": 0.1278
         },
         {
           "hours": 1.09,
-          "survival": 0.1183
+          "survival": 0.1227
         },
         {
           "hours": 1.1,
-          "survival": 0.1126
+          "survival": 0.1168
         },
         {
           "hours": 1.11,
-          "survival": 0.1087
+          "survival": 0.1128
         },
         {
           "hours": 1.12,
-          "survival": 0.1062
+          "survival": 0.1103
         },
         {
           "hours": 1.13,
-          "survival": 0.1028
+          "survival": 0.1067
         },
         {
           "hours": 1.14,
-          "survival": 0.101
+          "survival": 0.1049
         },
         {
           "hours": 1.15,
-          "survival": 0.0964
+          "survival": 0.1001
         },
         {
           "hours": 1.16,
-          "survival": 0.0936
+          "survival": 0.0972
         },
         {
           "hours": 1.17,
-          "survival": 0.092
+          "survival": 0.0956
         },
         {
           "hours": 1.18,
-          "survival": 0.0896
+          "survival": 0.0931
         },
         {
           "hours": 1.19,
-          "survival": 0.0883
+          "survival": 0.0918
         },
         {
           "hours": 1.2,
-          "survival": 0.0876
+          "survival": 0.0911
         },
         {
           "hours": 1.21,
-          "survival": 0.0861
+          "survival": 0.0895
         },
         {
           "hours": 1.22,
-          "survival": 0.0851
+          "survival": 0.0892
         },
         {
           "hours": 1.23,
-          "survival": 0.0839
+          "survival": 0.0879
         },
         {
           "hours": 1.24,
-          "survival": 0.0834
+          "survival": 0.0874
         },
         {
           "hours": 1.25,
-          "survival": 0.0829
+          "survival": 0.0869
         },
         {
           "hours": 1.27,
-          "survival": 0.0809
+          "survival": 0.0848
         },
         {
           "hours": 1.3,
-          "survival": 0.0805
+          "survival": 0.0844
         },
         {
           "hours": 1.33,
-          "survival": 0.0802
+          "survival": 0.0842
         },
         {
           "hours": 1.35,
-          "survival": 0.08
+          "survival": 0.0839
         },
         {
           "hours": 1.41,
-          "survival": 0.0798
+          "survival": 0.0836
         },
         {
           "hours": 1.43,
-          "survival": 0.0793
+          "survival": 0.0832
         },
         {
           "hours": 1.47,
-          "survival": 0.0791
+          "survival": 0.0829
         },
         {
           "hours": 1.48,
-          "survival": 0.0788
+          "survival": 0.0827
         },
         {
           "hours": 1.49,
-          "survival": 0.0786
+          "survival": 0.0825
         },
         {
           "hours": 1.5,
-          "survival": 0.0779
+          "survival": 0.0818
         },
         {
           "hours": 1.52,
-          "survival": 0.0775
+          "survival": 0.0813
         },
         {
           "hours": 1.53,
-          "survival": 0.0768
+          "survival": 0.0806
         },
         {
           "hours": 1.54,
-          "survival": 0.0763
+          "survival": 0.0801
         },
         {
           "hours": 1.55,
-          "survival": 0.0754
+          "survival": 0.0791
         },
         {
           "hours": 1.56,
-          "survival": 0.0751
+          "survival": 0.0789
         },
         {
           "hours": 1.57,
-          "survival": 0.0745
+          "survival": 0.0782
         },
         {
           "hours": 1.6,
-          "survival": 0.0743
+          "survival": 0.078
         },
         {
           "hours": 1.61,
-          "survival": 0.074
+          "survival": 0.0777
         },
         {
           "hours": 1.62,
-          "survival": 0.0736
+          "survival": 0.0773
         },
         {
           "hours": 1.65,
-          "survival": 0.0734
+          "survival": 0.077
         },
         {
           "hours": 1.73,
-          "survival": 0.0731
+          "survival": 0.0768
         },
         {
           "hours": 1.74,
-          "survival": 0.0727
+          "survival": 0.0763
         },
         {
           "hours": 1.75,
-          "survival": 0.0713
+          "survival": 0.0749
         },
         {
           "hours": 1.77,
-          "survival": 0.0711
+          "survival": 0.0747
         },
         {
           "hours": 1.8,
-          "survival": 0.0706
+          "survival": 0.0741
         },
         {
           "hours": 1.81,
-          "survival": 0.0703
+          "survival": 0.0739
         },
         {
           "hours": 1.83,
-          "survival": 0.0695
+          "survival": 0.0731
         },
         {
           "hours": 1.86,
-          "survival": 0.0693
+          "survival": 0.0728
         },
         {
           "hours": 1.87,
-          "survival": 0.0688
+          "survival": 0.0724
         },
         {
           "hours": 1.9,
-          "survival": 0.0686
+          "survival": 0.0721
         },
         {
           "hours": 1.92,
-          "survival": 0.0684
+          "survival": 0.0719
         },
         {
           "hours": 1.94,
-          "survival": 0.0664
+          "survival": 0.0698
         },
         {
           "hours": 1.99,
-          "survival": 0.0661
+          "survival": 0.0695
         },
         {
           "hours": 2.01,
-          "survival": 0.0658
+          "survival": 0.0692
         },
         {
           "hours": 2.03,
-          "survival": 0.0656
+          "survival": 0.069
         },
         {
           "hours": 2.06,
-          "survival": 0.0653
+          "survival": 0.0687
         },
         {
           "hours": 2.13,
-          "survival": 0.0648
+          "survival": 0.0682
         },
         {
           "hours": 2.14,
-          "survival": 0.0632
+          "survival": 0.0665
         },
         {
           "hours": 2.17,
-          "survival": 0.0626
+          "survival": 0.066
         },
         {
           "hours": 2.21,
-          "survival": 0.0624
+          "survival": 0.0657
         },
         {
           "hours": 2.22,
-          "survival": 0.0622
+          "survival": 0.0654
         },
         {
           "hours": 2.24,
-          "survival": 0.0619
+          "survival": 0.0651
         },
         {
           "hours": 2.25,
-          "survival": 0.0616
+          "survival": 0.0649
         },
         {
           "hours": 2.26,
-          "survival": 0.0614
+          "survival": 0.0646
         },
         {
           "hours": 2.32,
-          "survival": 0.0611
+          "survival": 0.0644
         },
         {
           "hours": 2.4,
-          "survival": 0.0607
+          "survival": 0.0639
         },
         {
           "hours": 2.44,
-          "survival": 0.0603
+          "survival": 0.0635
         },
         {
           "hours": 2.48,
-          "survival": 0.06
+          "survival": 0.0633
         },
         {
           "hours": 2.5,
-          "survival": 0.0598
+          "survival": 0.063
         },
         {
           "hours": 2.59,
-          "survival": 0.0595
+          "survival": 0.0627
         },
         {
           "hours": 2.67,
-          "survival": 0.0592
+          "survival": 0.0624
         },
         {
           "hours": 2.69,
-          "survival": 0.0582
+          "survival": 0.0613
         },
         {
           "hours": 2.74,
-          "survival": 0.0579
+          "survival": 0.061
         },
         {
           "hours": 2.76,
-          "survival": 0.0576
+          "survival": 0.0608
         },
         {
           "hours": 2.86,
-          "survival": 0.0563
+          "survival": 0.0594
         },
         {
           "hours": 2.97,
-          "survival": 0.056
+          "survival": 0.0591
         },
         {
           "hours": 2.99,
-          "survival": 0.0558
+          "survival": 0.0589
         },
         {
           "hours": 3.1,
-          "survival": 0.0555
+          "survival": 0.0586
         },
         {
           "hours": 3.12,
-          "survival": 0.0552
+          "survival": 0.0583
         },
         {
           "hours": 3.16,
-          "survival": 0.0546
+          "survival": 0.0576
         },
         {
           "hours": 3.17,
-          "survival": 0.0544
+          "survival": 0.0574
         },
         {
           "hours": 3.52,
-          "survival": 0.0539
+          "survival": 0.0569
         },
         {
           "hours": 3.55,
-          "survival": 0.0536
+          "survival": 0.0566
         },
         {
           "hours": 3.62,
-          "survival": 0.0534
+          "survival": 0.0564
         },
         {
           "hours": 3.64,
-          "survival": 0.0531
+          "survival": 0.0561
         },
         {
           "hours": 3.83,
-          "survival": 0.0529
+          "survival": 0.0559
         },
         {
           "hours": 3.89,
-          "survival": 0.0527
+          "survival": 0.0556
         },
         {
           "hours": 3.97,
-          "survival": 0.0524
+          "survival": 0.0553
         },
         {
           "hours": 3.99,
-          "survival": 0.0516
+          "survival": 0.0546
         },
         {
           "hours": 4.06,
-          "survival": 0.0513
+          "survival": 0.0543
         },
         {
           "hours": 4.07,
-          "survival": 0.0511
+          "survival": 0.054
         },
         {
           "hours": 4.15,
-          "survival": 0.0508
+          "survival": 0.0537
         },
         {
           "hours": 4.27,
-          "survival": 0.0504
+          "survival": 0.0533
         },
         {
           "hours": 4.38,
-          "survival": 0.05
+          "survival": 0.0529
         },
         {
           "hours": 4.39,
-          "survival": 0.0497
+          "survival": 0.0526
         },
         {
           "hours": 4.41,
-          "survival": 0.0495
+          "survival": 0.0523
         },
         {
           "hours": 4.52,
-          "survival": 0.0484
+          "survival": 0.0512
         },
         {
           "hours": 4.55,
-          "survival": 0.0481
+          "survival": 0.0509
         },
         {
           "hours": 4.56,
-          "survival": 0.0477
+          "survival": 0.0504
         },
         {
           "hours": 4.57,
-          "survival": 0.0473
+          "survival": 0.0501
         },
         {
           "hours": 4.62,
-          "survival": 0.0469
+          "survival": 0.0497
         },
         {
           "hours": 4.64,
-          "survival": 0.0467
+          "survival": 0.0494
         },
         {
           "hours": 4.82,
-          "survival": 0.0464
+          "survival": 0.0492
         },
         {
           "hours": 5.06,
-          "survival": 0.0462
+          "survival": 0.0489
         },
         {
           "hours": 5.08,
-          "survival": 0.0459
+          "survival": 0.0487
         },
         {
           "hours": 5.1,
-          "survival": 0.0457
+          "survival": 0.0484
         },
         {
           "hours": 5.11,
-          "survival": 0.0455
+          "survival": 0.0482
         },
         {
           "hours": 5.25,
-          "survival": 0.0445
+          "survival": 0.0472
         },
         {
           "hours": 5.29,
-          "survival": 0.0443
+          "survival": 0.0469
         },
         {
           "hours": 5.32,
-          "survival": 0.044
+          "survival": 0.0466
         },
         {
           "hours": 5.35,
-          "survival": 0.0435
+          "survival": 0.0461
         },
         {
           "hours": 5.43,
-          "survival": 0.0433
+          "survival": 0.0459
         },
         {
           "hours": 5.44,
-          "survival": 0.043
+          "survival": 0.0457
         },
         {
           "hours": 5.5,
-          "survival": 0.0426
+          "survival": 0.0452
         },
         {
           "hours": 5.54,
-          "survival": 0.0422
+          "survival": 0.0448
         },
         {
           "hours": 5.64,
-          "survival": 0.0415
+          "survival": 0.044
         },
         {
           "hours": 5.8,
-          "survival": 0.0413
+          "survival": 0.0438
         },
         {
           "hours": 5.87,
-          "survival": 0.041
+          "survival": 0.0436
         },
         {
           "hours": 6.19,
-          "survival": 0.0408
+          "survival": 0.0433
         },
         {
           "hours": 6.24,
-          "survival": 0.0406
+          "survival": 0.0431
         },
         {
           "hours": 6.32,
-          "survival": 0.0396
+          "survival": 0.0421
         },
         {
           "hours": 6.39,
-          "survival": 0.039
+          "survival": 0.0414
         },
         {
           "hours": 6.41,
-          "survival": 0.0387
+          "survival": 0.0412
         },
         {
           "hours": 6.84,
-          "survival": 0.0385
+          "survival": 0.0409
         },
         {
           "hours": 7.16,
-          "survival": 0.0383
+          "survival": 0.0407
         },
         {
           "hours": 7.19,
-          "survival": 0.038
+          "survival": 0.0404
         },
         {
           "hours": 7.24,
-          "survival": 0.0378
+          "survival": 0.0402
         },
         {
           "hours": 7.27,
-          "survival": 0.0375
+          "survival": 0.0399
         },
         {
           "hours": 7.94,
-          "survival": 0.0373
+          "survival": 0.0397
         },
         {
           "hours": 8.03,
-          "survival": 0.0371
+          "survival": 0.0395
         },
         {
           "hours": 8.12,
-          "survival": 0.0369
+          "survival": 0.0392
         },
         {
           "hours": 8.23,
-          "survival": 0.0364
+          "survival": 0.0387
         },
         {
           "hours": 8.3,
-          "survival": 0.0361
+          "survival": 0.0385
         },
         {
           "hours": 8.57,
-          "survival": 0.0359
+          "survival": 0.0382
         },
         {
           "hours": 8.58,
-          "survival": 0.0349
+          "survival": 0.0372
         },
         {
           "hours": 9.32,
-          "survival": 0.0347
+          "survival": 0.037
         },
         {
           "hours": 9.33,
-          "survival": 0.0344
+          "survival": 0.0367
         },
         {
           "hours": 9.38,
-          "survival": 0.0342
+          "survival": 0.0365
         },
         {
           "hours": 9.4,
-          "survival": 0.0339
+          "survival": 0.0362
         },
         {
           "hours": 9.72,
-          "survival": 0.0331
+          "survival": 0.0353
         },
         {
           "hours": 9.73,
-          "survival": 0.0329
+          "survival": 0.0351
         },
         {
           "hours": 9.77,
-          "survival": 0.0326
+          "survival": 0.0348
         },
         {
           "hours": 9.97,
-          "survival": 0.0306
+          "survival": 0.0327
         },
         {
           "hours": 10.58,
-          "survival": 0.0303
+          "survival": 0.0324
         },
         {
           "hours": 11.01,
-          "survival": 0.0301
+          "survival": 0.0321
         },
         {
           "hours": 11.11,
-          "survival": 0.0298
+          "survival": 0.0319
         },
         {
           "hours": 11.74,
-          "survival": 0.0296
+          "survival": 0.0316
         },
         {
           "hours": 11.76,
-          "survival": 0.0286
+          "survival": 0.0306
         },
         {
           "hours": 11.93,
-          "survival": 0.0283
+          "survival": 0.0303
         },
         {
           "hours": 12.12,
-          "survival": 0.0281
+          "survival": 0.0301
         },
         {
           "hours": 12.17,
-          "survival": 0.0278
+          "survival": 0.0298
         },
         {
           "hours": 12.64,
-          "survival": 0.0276
+          "survival": 0.0296
         },
         {
           "hours": 13,
-          "survival": 0.0273
+          "survival": 0.0293
         },
         {
           "hours": 13.57,
-          "survival": 0.0271
+          "survival": 0.029
         },
         {
           "hours": 13.84,
-          "survival": 0.0269
+          "survival": 0.0288
         },
         {
           "hours": 14.2,
-          "survival": 0.0266
+          "survival": 0.0285
         },
         {
           "hours": 14.33,
-          "survival": 0.0262
+          "survival": 0.0281
         },
         {
           "hours": 14.68,
-          "survival": 0.0254
+          "survival": 0.0273
         },
         {
           "hours": 14.78,
-          "survival": 0.0251
+          "survival": 0.0269
         },
         {
           "hours": 14.86,
-          "survival": 0.0248
+          "survival": 0.0266
         },
         {
           "hours": 14.88,
-          "survival": 0.0245
+          "survival": 0.0262
         },
         {
           "hours": 15.23,
-          "survival": 0.0241
+          "survival": 0.0259
         },
         {
           "hours": 15.34,
-          "survival": 0.0238
+          "survival": 0.0256
         },
         {
           "hours": 16.08,
-          "survival": 0.0236
+          "survival": 0.0253
         },
         {
           "hours": 16.35,
-          "survival": 0.0226
+          "survival": 0.0243
         },
         {
           "hours": 16.71,
-          "survival": 0.0222
+          "survival": 0.0238
         },
         {
           "hours": 17.39,
-          "survival": 0.022
+          "survival": 0.0236
         },
         {
           "hours": 17.42,
-          "survival": 0.0217
+          "survival": 0.0233
         },
         {
           "hours": 17.46,
-          "survival": 0.0212
+          "survival": 0.0228
         },
         {
           "hours": 18.15,
-          "survival": 0.0209
+          "survival": 0.0225
         },
         {
           "hours": 18.28,
-          "survival": 0.0207
+          "survival": 0.0222
         },
         {
           "hours": 18.33,
-          "survival": 0.0199
+          "survival": 0.0214
         },
         {
           "hours": 18.4,
-          "survival": 0.0192
+          "survival": 0.0206
+        },
+        {
+          "hours": 18.75,
+          "survival": 0.0204
         },
         {
           "hours": 18.85,
-          "survival": 0.0184
-        },
-        {
-          "hours": 20.31,
-          "survival": 0.0182
+          "survival": 0.0196
         },
         {
           "hours": 21.43,
-          "survival": 0.0177
+          "survival": 0.019
         },
         {
           "hours": 21.62,
-          "survival": 0.0173
+          "survival": 0.0186
         },
         {
           "hours": 21.65,
-          "survival": 0.0169
+          "survival": 0.0182
         },
         {
           "hours": 23.14,
-          "survival": 0.0167
+          "survival": 0.0179
         },
         {
           "hours": 23.19,
-          "survival": 0.0164
+          "survival": 0.0177
         },
         {
           "hours": 23.2,
-          "survival": 0.0162
+          "survival": 0.0174
         },
         {
           "hours": 23.37,
-          "survival": 0.0159
+          "survival": 0.0171
         },
         {
           "hours": 24.87,
-          "survival": 0.0151
+          "survival": 0.0162
         },
         {
           "hours": 25.82,
-          "survival": 0.0148
+          "survival": 0.0159
         },
         {
           "hours": 26.83,
-          "survival": 0.0144
+          "survival": 0.0155
         },
         {
           "hours": 27.12,
-          "survival": 0.0139
+          "survival": 0.0149
         },
         {
           "hours": 27.4,
-          "survival": 0.0136
+          "survival": 0.0146
         },
         {
           "hours": 28.12,
-          "survival": 0.0133
+          "survival": 0.0143
         },
         {
           "hours": 28.63,
-          "survival": 0.0129
+          "survival": 0.0139
         },
         {
           "hours": 28.65,
-          "survival": 0.0126
+          "survival": 0.0135
         },
         {
           "hours": 29.65,
-          "survival": 0.0123
+          "survival": 0.0132
         },
         {
           "hours": 31.38,
-          "survival": 0.0118
+          "survival": 0.0127
         },
         {
           "hours": 32.08,
-          "survival": 0.0115
+          "survival": 0.0125
         },
         {
           "hours": 32.41,
-          "survival": 0.0113
+          "survival": 0.0122
         },
         {
           "hours": 32.62,
-          "survival": 0.0111
+          "survival": 0.012
         },
         {
           "hours": 32.82,
-          "survival": 0.0108
+          "survival": 0.0117
         },
         {
           "hours": 33.71,
-          "survival": 0.0106
+          "survival": 0.0115
         },
         {
           "hours": 34.22,
-          "survival": 0.0104
+          "survival": 0.0112
         },
         {
           "hours": 34.7,
-          "survival": 0.0098
+          "survival": 0.0106
         },
         {
           "hours": 37.24,
-          "survival": 0.0096
+          "survival": 0.0104
         },
         {
           "hours": 38.48,
-          "survival": 0.0092
+          "survival": 0.01
         },
         {
           "hours": 40.5,
-          "survival": 0.009
+          "survival": 0.0098
         },
         {
           "hours": 44.02,
-          "survival": 0.0087
+          "survival": 0.0095
         },
         {
           "hours": 44.77,
-          "survival": 0.0085
+          "survival": 0.0092
         },
         {
           "hours": 45.69,
-          "survival": 0.0082
+          "survival": 0.009
         },
         {
           "hours": 46.2,
-          "survival": 0.0079
+          "survival": 0.0087
         },
         {
           "hours": 46.35,
-          "survival": 0.0076
+          "survival": 0.0084
         },
         {
           "hours": 49.13,
-          "survival": 0.0073
+          "survival": 0.008
         },
         {
           "hours": 50.03,
-          "survival": 0.007
+          "survival": 0.0077
         },
         {
           "hours": 50.51,
-          "survival": 0.0068
+          "survival": 0.0074
         },
         {
           "hours": 51.88,
-          "survival": 0.0065
+          "survival": 0.0072
         },
         {
           "hours": 53.18,
-          "survival": 0.0062
+          "survival": 0.0068
         },
         {
           "hours": 54.9,
-          "survival": 0.0059
+          "survival": 0.0065
         },
         {
           "hours": 55.48,
-          "survival": 0.0056
+          "survival": 0.0063
         },
         {
           "hours": 58.55,
-          "survival": 0.0054
+          "survival": 0.0059
         },
         {
           "hours": 58.77,
-          "survival": 0.0051
+          "survival": 0.0056
         },
         {
           "hours": 67.09,
-          "survival": 0.0048
+          "survival": 0.0054
+        },
+        {
+          "hours": 69.34,
+          "survival": 0.0051
         },
         {
           "hours": 77.49,
-          "survival": 0.0045
+          "survival": 0.0047
         },
         {
           "hours": 77.64,
-          "survival": 0.0042
+          "survival": 0.0044
         },
         {
           "hours": 79.26,
-          "survival": 0.0039
+          "survival": 0.0041
         },
         {
           "hours": 85.26,
-          "survival": 0.0034
+          "survival": 0.0036
         },
         {
           "hours": 85.64,
-          "survival": 0.0029
+          "survival": 0.003
         },
         {
           "hours": 104.87,
-          "survival": 0.0024
+          "survival": 0.0025
         },
         {
           "hours": 136.09,
-          "survival": 0.0021
+          "survival": 0.0022
         },
         {
           "hours": 158.19,
-          "survival": 0.0016
+          "survival": 0.0017
         },
         {
           "hours": 177.73,
-          "survival": 0.0013
+          "survival": 0.0014
         },
         {
           "hours": 302.6,
-          "survival": 0.001
+          "survival": 0.0011
         },
         {
           "hours": 310.42,
-          "survival": 0.0006
+          "survival": 0.0007
         }
       ]
     },
     {
       "launchpad": "moonshot",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -6615,19 +6550,20 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
-      "sampled": 341,
-      "population": 342,
-      "dead": 340,
+      "sampled": 331,
+      "population": 332,
+      "dead": 326,
       "medianHours": 0,
       "at": {
-        "h1": 0.06451612903225815,
-        "h6": 0.046920821114369564,
-        "h24": 0.03225806451612907,
-        "h72": 0.01290322580645163
+        "h1": 0.06632793188684431,
+        "h6": 0.047377094204888795,
+        "h24": 0.03474320241691845,
+        "h72": 0.013897280966767381
       },
-      "neverActive": 0.7390029325513197,
+      "neverActive": 0.7220543806646526,
       "curve": [
         {
           "hours": 0,
@@ -6635,239 +6571,239 @@
         },
         {
           "hours": 0,
-          "survival": 0.261
+          "survival": 0.2779
         },
         {
           "hours": 0.01,
-          "survival": 0.2551
+          "survival": 0.2716
         },
         {
           "hours": 0.02,
-          "survival": 0.2522
+          "survival": 0.2685
         },
         {
           "hours": 0.05,
-          "survival": 0.2493
+          "survival": 0.2653
         },
         {
           "hours": 0.08,
-          "survival": 0.2463
+          "survival": 0.2622
         },
         {
           "hours": 0.09,
-          "survival": 0.2434
+          "survival": 0.259
         },
         {
           "hours": 0.12,
-          "survival": 0.2405
+          "survival": 0.2558
         },
         {
           "hours": 0.14,
-          "survival": 0.2375
+          "survival": 0.2527
         },
         {
           "hours": 0.15,
-          "survival": 0.2346
+          "survival": 0.2495
         },
         {
           "hours": 0.16,
-          "survival": 0.2317
+          "survival": 0.2464
         },
         {
           "hours": 0.19,
-          "survival": 0.2287
+          "survival": 0.2432
         },
         {
           "hours": 0.2,
-          "survival": 0.2258
+          "survival": 0.24
         },
         {
           "hours": 0.27,
-          "survival": 0.2229
+          "survival": 0.2369
         },
         {
           "hours": 0.28,
-          "survival": 0.217
+          "survival": 0.2306
         },
         {
           "hours": 0.29,
-          "survival": 0.2111
+          "survival": 0.2243
         },
         {
           "hours": 0.32,
-          "survival": 0.2082
+          "survival": 0.2211
         },
         {
           "hours": 0.33,
-          "survival": 0.1994
+          "survival": 0.2116
         },
         {
           "hours": 0.34,
-          "survival": 0.1965
+          "survival": 0.2085
         },
         {
           "hours": 0.35,
-          "survival": 0.1935
+          "survival": 0.2053
         },
         {
           "hours": 0.36,
-          "survival": 0.1877
+          "survival": 0.199
         },
         {
           "hours": 0.39,
-          "survival": 0.1848
+          "survival": 0.1958
         },
         {
           "hours": 0.4,
-          "survival": 0.1789
+          "survival": 0.1895
         },
         {
           "hours": 0.41,
-          "survival": 0.176
+          "survival": 0.1863
         },
         {
           "hours": 0.42,
-          "survival": 0.173
+          "survival": 0.1832
         },
         {
           "hours": 0.43,
-          "survival": 0.1672
+          "survival": 0.1769
         },
         {
           "hours": 0.46,
-          "survival": 0.1642
+          "survival": 0.1737
         },
         {
           "hours": 0.47,
-          "survival": 0.1584
+          "survival": 0.1674
         },
         {
           "hours": 0.49,
-          "survival": 0.1554
+          "survival": 0.1642
         },
         {
           "hours": 0.5,
-          "survival": 0.1525
+          "survival": 0.1611
         },
         {
           "hours": 0.53,
-          "survival": 0.1496
+          "survival": 0.1579
         },
         {
           "hours": 0.54,
-          "survival": 0.1466
+          "survival": 0.1548
         },
         {
           "hours": 0.57,
-          "survival": 0.1408
+          "survival": 0.1484
         },
         {
           "hours": 0.58,
-          "survival": 0.132
+          "survival": 0.139
         },
         {
           "hours": 0.59,
-          "survival": 0.129
+          "survival": 0.1358
         },
         {
           "hours": 0.61,
-          "survival": 0.1261
+          "survival": 0.1327
         },
         {
           "hours": 0.62,
-          "survival": 0.1232
+          "survival": 0.1295
         },
         {
           "hours": 0.63,
-          "survival": 0.1202
+          "survival": 0.1263
         },
         {
           "hours": 0.65,
-          "survival": 0.1173
+          "survival": 0.1232
         },
         {
           "hours": 0.66,
-          "survival": 0.1085
+          "survival": 0.1137
         },
         {
           "hours": 0.68,
-          "survival": 0.1026
+          "survival": 0.1074
         },
         {
           "hours": 0.76,
-          "survival": 0.0997
+          "survival": 0.1042
         },
         {
           "hours": 0.77,
-          "survival": 0.0968
+          "survival": 0.1011
         },
         {
           "hours": 0.78,
-          "survival": 0.0938
+          "survival": 0.0979
         },
         {
           "hours": 0.82,
-          "survival": 0.0909
+          "survival": 0.0948
         },
         {
           "hours": 0.84,
-          "survival": 0.088
+          "survival": 0.0916
         },
         {
           "hours": 0.91,
-          "survival": 0.085
+          "survival": 0.0884
         },
         {
           "hours": 0.92,
-          "survival": 0.0821
+          "survival": 0.0853
         },
         {
           "hours": 0.93,
-          "survival": 0.0792
+          "survival": 0.0821
         },
         {
           "hours": 0.94,
-          "survival": 0.0762
+          "survival": 0.079
         },
         {
           "hours": 0.96,
-          "survival": 0.0704
+          "survival": 0.0726
         },
         {
           "hours": 0.97,
-          "survival": 0.0674
+          "survival": 0.0695
         },
         {
           "hours": 1,
-          "survival": 0.0645
+          "survival": 0.0663
         },
         {
           "hours": 1.44,
-          "survival": 0.0616
+          "survival": 0.0632
         },
         {
           "hours": 1.55,
-          "survival": 0.0587
+          "survival": 0.06
         },
         {
           "hours": 2.68,
-          "survival": 0.0557
+          "survival": 0.0569
         },
         {
           "hours": 3.82,
-          "survival": 0.0528
+          "survival": 0.0537
         },
         {
           "hours": 3.85,
-          "survival": 0.0499
+          "survival": 0.0505
         },
         {
           "hours": 4.55,
-          "survival": 0.0469
+          "survival": 0.0474
         },
         {
           "hours": 7.77,
-          "survival": 0.044
+          "survival": 0.0442
         },
         {
           "hours": 9.36,
@@ -6875,47 +6811,43 @@
         },
         {
           "hours": 10.23,
-          "survival": 0.0381
-        },
-        {
-          "hours": 11.5,
-          "survival": 0.0352
+          "survival": 0.0379
         },
         {
           "hours": 22.34,
-          "survival": 0.0323
+          "survival": 0.0347
         },
         {
           "hours": 26.72,
-          "survival": 0.029
+          "survival": 0.0313
         },
         {
           "hours": 38.52,
-          "survival": 0.0258
+          "survival": 0.0278
         },
         {
           "hours": 47.85,
-          "survival": 0.0226
+          "survival": 0.0243
         },
         {
           "hours": 48.61,
-          "survival": 0.0161
+          "survival": 0.0174
         },
         {
           "hours": 60.12,
-          "survival": 0.0129
+          "survival": 0.0139
         },
         {
           "hours": 77.05,
-          "survival": 0.0097
+          "survival": 0.0104
         },
         {
           "hours": 86.99,
-          "survival": 0.0065
+          "survival": 0.0069
         },
         {
           "hours": 92.35,
-          "survival": 0.0032
+          "survival": 0.0035
         },
         {
           "hours": 149.52,
@@ -6926,7 +6858,6 @@
     {
       "launchpad": "moonit",
       "launchDates": [
-        "2026-12-02",
         "2026-12-03",
         "2026-12-04",
         "2026-12-05",
@@ -6955,11 +6886,12 @@
         "2026-12-28",
         "2026-12-29",
         "2026-12-30",
-        "2026-12-31"
+        "2026-12-31",
+        "2027-01-01"
       ],
-      "sampled": 348,
-      "population": 446,
-      "dead": 348,
+      "sampled": 357,
+      "population": 455,
+      "dead": 344,
       "medianHours": 0,
       "at": {
         "h1": 0,
@@ -6967,7 +6899,7 @@
         "h24": 0,
         "h72": 0
       },
-      "neverActive": 0.9977578475336323,
+      "neverActive": 0.9692307692307692,
       "curve": [
         {
           "hours": 0,
@@ -6975,7 +6907,7 @@
         },
         {
           "hours": 0,
-          "survival": 0.0022
+          "survival": 0.0308
         },
         {
           "hours": 0.45,
