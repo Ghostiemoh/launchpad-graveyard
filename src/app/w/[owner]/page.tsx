@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: PageProps<"/w/[owner]">): Pro
   return {
     title: `Wallet graveyard ${short(owner)} · Launchpad Graveyard`,
     description: r ? summary(r) : "Every launchpad token in a Solana wallet, scored with CoinGecko data.",
+    alternates: { canonical: `/w/${owner}` },
   };
 }
 

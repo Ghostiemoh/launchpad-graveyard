@@ -7,6 +7,7 @@ import { loadReport } from "@/lib/load";
 export const metadata: Metadata = {
   title: "Daily report · Launchpad Graveyard",
   description: "Yesterday's Solana launchpad survival numbers, as a short note and a ready-to-post thread. Data from CoinGecko.",
+  alternates: { canonical: "/report" },
 };
 
 export default async function Report() {
